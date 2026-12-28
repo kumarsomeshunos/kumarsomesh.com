@@ -16,7 +16,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 - **Type:** Web app (static website)
 - **Purpose:** Show Somesh Kumar's projects, videos, writing and current interests in one fast place
 - **Target Users:** Recruiters, clients, other developers and curious visitors
-- **Stage:** Prototype, not deployed
+- **Stage:** Live on Amplify, music still dummy
 
 ---
 
@@ -66,8 +66,8 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   ├── blogs/<slug>/         One folder per post
 │   ├── videos/<slug>/        One folder per video
 │   ├── now/kinds.json        Title and short texts for books, movies, music, games
-│   ├── now/books.json        Words shown with each book. The books come from Hardcover
-│   └── now/<kind>/<slug>/    movies, music, games (dummy)
+│   ├── now/books.json, movies.json, games.json   Words shown with each. The items come from outside apps
+│   └── now/music/<slug>/    Dummy albums, until music has a source
 │       ├── details.json      Title, date, summary, links and so on
 │       ├── content.md        The full text
 │       ├── thumbnail.webp    1280x800, or 1280x720 for videos
@@ -75,7 +75,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 └── src/
     ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
     ├── models/               Models: one file per kind of content, and types.ts
-    ├── services/             One file per outside app: youtube, hardcover, github, resend
+    ├── services/             One file per outside app: youtube, hardcover, jellyfin, steam, github, resend
     ├── components/           Views: one component per file, styles beside it
     │   ├── layout/           Header, notification, footer
     │   ├── cards/            Cards and the pages made of them
@@ -113,6 +113,9 @@ src/services ──────┘
 **How each source joins in**
 
 - **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out. With no key or no books, the Books pages disappear.
+- **Movies and shows** come only from Jellyfin: watched movies, and shows with at least one watched episode, dated by the latest one. Anything watched there becomes public here.
+- **Their pictures** go through the site, at `/now/movies/<slug>/picture`, so the address of the Jellyfin server never appears on a page or in this repository. Each is made the first time it is asked for and then kept, because Jellyfin is too slow with pictures to make them all during a build.
+- **Games** come only from Steam: every game with playing time. Name and time are checked hourly, the store's text and picture weekly, because Steam limits those requests. A game that has left the store is left out.
 - **Videos** come from `data/videos` and, with a key, from YouTube. If a folder has the same `youtube` id as an upload, the folder wins, so it can hold a better address, a longer text or `draft: true` to hide the video.
 - **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. Commit messages are public on this page. The old site's 44 commits are kept in the file because they are no longer on GitHub.
 
@@ -154,6 +157,7 @@ Defined in `src/models/types.ts`.
 | `/updates` | Page | Every change to the site, by day | None |
 | `/contact` | Page | Contact form, email and social links | None |
 | `sendMessage` | Server action | Checks the contact form and emails it | None, hidden field against spam |
+| `/now/movies/[slug]/picture` | Image | A movie or show's picture, passed on from Jellyfin | None |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
 
 Any other address returns a 404.
@@ -187,16 +191,16 @@ Kept in `.env`, which is never committed. The same values have to be set whereve
 | `HARDCOVER_API` | Shows books | No | No Books pages |
 | `RESEND_API_KEY` | Delivers contact form messages | For the form | The form asks people to email instead |
 | `GITHUB_TOKEN` | Raises GitHub's limit of 60 requests an hour, which a shared host can use up | No | Asks without a token |
-| `JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER_ID` | Movies and shows. Tested, not connected yet | No | Dummy movies |
-| `STEAM_API_KEY`, `STEAM_ID` | Games. Tested, not connected yet | No | Dummy games |
-| `LASTFM_API_KEY`, `LASTFM_USERNAME` | Music. Refused by Last.fm: the key's owner needs a Pro subscription (error 33) | No | Dummy music |
+| `JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER_ID` | Shows movies and shows | No | No Movies pages |
+| `STEAM_API_KEY`, `STEAM_ID` | Shows games | No | No Games pages |
+| `LASTFM_API_KEY`, `LASTFM_USERNAME` | Not used. Last.fm refuses the key: its owner needs a Pro subscription (error 33) | No | Nothing |
 | `YOUTUBE_API_KEY` | Shows new videos without adding a folder | No | Only the videos in `data/videos` show |
 
 ---
 
 ## External Integrations
 
-YouTube and Resend are ready and wait for a key. Jellyfin, Steam and Last.fm are planned for the Now section, replacing the dummy items:
+YouTube and Resend are ready and wait for a key. Music has no source yet:
 
 | Service | Purpose | Auth | Failure Mode |
 | ------- | ------- | ---- | ------------ |
@@ -204,9 +208,8 @@ YouTube and Resend are ready and wait for a key. Jellyfin, Steam and Last.fm are
 | GitHub | Commits for the updates page | Optional token | Existing pages stay, a new build stops |
 | Resend | Contact form email | API key | The visitor is asked to email instead and keeps their text |
 | YouTube Data API v3 | New videos | API key | Existing pages stay, a new build stops |
-| Jellyfin (planned) | Movies and shows | To be decided | To be decided |
-| Steam (planned) | Games | To be decided | To be decided |
-| Last.fm (planned) | Music | To be decided | To be decided |
+| Jellyfin | Watched movies and shows, and their pictures | API key and user id | Existing pages stay, a new build stops |
+| Steam (Web API and store) | Played games, store text and pictures | API key; none for the store | Existing pages stay, a new build stops |
 
 ---
 
@@ -218,7 +221,7 @@ No automated tests yet. `npm run build` checks types and fails if an item has a 
 
 ## Deployment & Infrastructure
 
-AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. No deploy has succeeded yet. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
+AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. Live at https://kumarsomesh-com.amplify.app since 2026-12-28. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
 
 On this computer: `npm run dev` for development; `npm run build` then `npm run start` for the real thing.
 
@@ -226,7 +229,7 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 
 ## Technical Debt
 
-- [ ] Movies, music and games are dummy content. Replace them before the site goes live.
+- [ ] Music is dummy content. Replace it before sharing the site widely.
 - [ ] `amplify.jsonc` holds Amplify's Next.js adapter at 1.1.0. Version 1.1.1 writes routing rules Amplify refuses, so the deploy step fails ([issue 229](https://github.com/aws-amplifygen3/amplifygen3/issues/229)). Move to the first version after 1.1.1.
 - [ ] The YouTube and Resend connections were only tested with stand-in answers, because there are no keys yet.
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
@@ -247,6 +250,7 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 ## Out of Scope
 
 - [ ] **Full-page banner.** Waiting for an example from the owner.
+- [ ] **Backlog: music source.** Last.fm needs a Pro subscription. Other options are ListenBrainz, Spotify, or music played through Jellyfin.
 
 ---
 
@@ -261,3 +265,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Split the code into models, services and views. Books now come from Hardcover. Added the contact page and form, updates page, notification banner, sticky menu and a home layout file. |
 | 2026-12-28 | Explained every key in `.env`. Tested the Jellyfin, Steam, Last.fm and GitHub keys: all work except Last.fm. |
 | 2026-12-28 | Added `amplify.jsonc` to get past a bug in the Amplify adapter that made every deploy fail. |
+| 2026-12-28 | Movies and shows now come from Jellyfin, and games from Steam. Music moved to the backlog. |
