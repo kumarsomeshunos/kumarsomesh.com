@@ -1,0 +1,15 @@
+{
+  "title": "FaceID in Campus",
+  "date": "2024-09-28",
+  "summary": "I found a flaw in our college's FaceID system that lets anyone upload images to other students' accounts.",
+  "description": "I found a flaw in our college’s FaceID system that lets anyone upload images to other students’ accounts using a common API key. This could allow unauthorized access to the campus!",
+  "imageAlt": "An illustrated computer with a face on its screen, a padlock and a shield.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "tags": [
+    "Vulnerability",
+    "FaceID",
+    "College"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "I Finally Built a Boilerplate for AI Context Files (Because I Was Tired of Repeating Myself)",
+  "date": "2026-04-21",
+  "summary": "Two files, one paragraph of setup, and zero brain cycles wasted on remembering what you broke last week.",
+  "description": "I've written a boilerplate for building applications with Cursor, Copilot, or Claude; the thing I'd been meaning to set up for a very long time, and finally did.",
+  "imageAlt": "Two glowing cards, one labelled \"Architecture.md\", beside a brain marked AI.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "tags": [
+    "Development",
+    "Templates",
+    "AI",
+    "Editor",
+    "Claude",
+    "Productivity"
+  ]
+}
