@@ -117,7 +117,7 @@ src/services ──────┘
 - **Their posters** go through the site, at `/now/movies/<slug>/poster`, so the address of the Jellyfin server never appears on a page or in this repository. Each is made the first time it is asked for and then kept, because Jellyfin is too slow with posters to make them all during a build. They are shown as they are, about 50 KB each, because Amplify's image resizing answers 403 for pictures that aren't files from the build. `next start` doesn't show this, so check pictures on the live site.
 - **Games** come only from Steam: every game with playing time. Name and time are checked hourly, the store's text and poster weekly, in one request for all games. A game without a poster in the store is left out.
 - **Videos** come from `data/videos` and, with a key, from YouTube. If a folder has the same `youtube` id as an upload, the folder wins, so it can hold a better address, a longer text or `draft: true` to hide the video.
-- **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. Commit messages are public on this page. The old site's 44 commits are kept in the file because they are no longer on GitHub.
+- **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. Commit messages are public on this page. The commits of the six older website repositories, back to September 2023, were copied into the file once, because most of those repositories are private: `portfolio-website-backend`, `portfolio-website-frontend`, `personal-website-frontend`, `kumarsomesh.com-backend`, `kumarsomesh.com-X` and `kumarsomesh.com-XI`. Credits, session links and details of the admin sign-in were left out.
 
 **To add content:** add a folder (its name becomes the address), or a line to a list file.
 
@@ -268,3 +268,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Movies and shows now come from Jellyfin, and games from Steam. Music moved to the backlog. |
 | 2026-12-28 | Fixed movie pictures on Amplify by showing them without its image resizing. |
 | 2026-12-28 | Movies, shows and games now show their posters whole, like the book covers. |
+| 2026-12-28 | Added the history of the older website repositories to the updates page, back to September 2023. |
