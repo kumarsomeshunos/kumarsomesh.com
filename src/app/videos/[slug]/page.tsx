@@ -13,7 +13,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  return itemMetadata(findItem(await getCollection("videos"), slug));
+  const collection = await getCollection("videos");
+  return itemMetadata(collection, findItem(collection, slug));
 }
 
 export default async function VideoPage({ params }: Props) {

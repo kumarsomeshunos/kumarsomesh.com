@@ -2,9 +2,14 @@ import { Card } from "@/components/Card";
 import { Cards } from "@/components/Cards";
 import { CollectionCards } from "@/components/CollectionCards";
 import { Intro } from "@/components/Intro";
+import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
 import { site } from "@/content/site";
 import { getCollection, getNow } from "@/lib/content";
+import { homeMetadata } from "@/lib/metadata";
+import { person } from "@/lib/structured-data";
+
+export const metadata = homeMetadata;
 
 export default async function HomePage() {
   const [projects, videos, blogs, now] = await Promise.all([
@@ -16,6 +21,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={person} />
       <Intro title={site.greeting} text={site.intro} />
 
       {[projects, videos, blogs].map((collection, index) => (

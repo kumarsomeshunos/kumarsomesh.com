@@ -15,7 +15,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { kind, slug } = await params;
-  return itemMetadata(findItem(await getNowKind(kind), slug));
+  const collection = await getNowKind(kind);
+  return itemMetadata(collection, findItem(collection, slug));
 }
 
 export default async function NowItemPage({ params }: Props) {

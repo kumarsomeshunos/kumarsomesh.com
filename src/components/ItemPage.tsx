@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Collection, Item } from "@/content/types";
+import { breadcrumbs } from "@/lib/structured-data";
 import styles from "./ItemPage.module.css";
+import { JsonLd } from "./JsonLd";
 import { Photo } from "./Photo";
 
 type Props = { item: Item; collection: Collection };
@@ -9,12 +11,14 @@ type Props = { item: Item; collection: Collection };
 export function ItemPage({ item, collection }: Props) {
   return (
     <article className={styles.article}>
+      <JsonLd data={breadcrumbs(collection, item)} />
       <h1>{item.title}</h1>
       <p className={styles.meta}>
         {item.label}. {item.summary}
       </p>
       <Photo
         src={item.image}
+        alt={item.imageAlt}
         sizes="(max-width: 688px) calc(100vw - 48px), 640px"
         preload
       />
