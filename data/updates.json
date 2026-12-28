@@ -5,6 +5,89 @@
   "repository": "kumarsomeshunos/kumarsomesh.com",
   "updates": [
     {
+      "date": "2026-12-27T15:44:35Z",
+      "title": "Empty main for a fresh start",
+      "text": "Everything that was here is on the MK-XI branch."
+    },
+    {
+      "date": "2026-12-27T15:44:09Z",
+      "title": "Add the simple one-page site and the redesign mockups",
+      "text": "These lived next to the repository, so they were only on one machine."
+    },
+    {
+      "date": "2026-12-05T18:56:43Z",
+      "title": "A page for every video, with write-ups",
+      "text": "Each video opens /videos/\\<id> (or a friendlier address set with its\nwrite-up): the player, chapters that jump it to their spot, links, and\na Markdown write-up with numbered steps and copyable code blocks. With\nno write-up, the page shows YouTube's description instead. Write-ups\nare edited in /admin (Videos) and can go up before the video is public."
+    },
+    {
+      "date": "2026-12-01T14:22:14Z",
+      "title": "The AllOfMe page, with its film"
+    },
+    {
+      "date": "2026-12-01T13:11:55Z",
+      "title": "A shorter AllOfMe page"
+    },
+    {
+      "date": "2026-12-01T13:07:20Z",
+      "title": "An AllOfMe page with a look of its own, off for now",
+      "text": "A page can now set its own colours and type, and keep the announcement\naway. It stays a 404 in production until a setting turns it on."
+    },
+    {
+      "date": "2026-11-17T14:39:19Z",
+      "title": "Next.js 16.4.6 for the security fix",
+      "text": "Fixes GHSA-mfr8-8qww-v76h (information disclosure across root params\nwith 'use cache' through unstable_cache)."
+    },
+    {
+      "date": "2026-11-17T11:46:26Z",
+      "title": "The YouTube callback only confirms subscribing",
+      "text": "Anyone can ask the hub to unsubscribe a callback; this site never does,\nso those requests are turned down."
+    },
+    {
+      "date": "2026-11-17T11:43:40Z",
+      "title": "Videos from YouTube, on the home page and a page of their own",
+      "text": "- The channel's public feed (no API key) is read by src/server/youtube.ts:\n  the newest fifteen videos, with topics worked out from their words\n- Home: an \"On camera\" section with the newest video big and the next\n  three beside it; /videos has them all, with topic filters, schema.org\n  VideoObjects, and a Subscribe button\n- Nothing from YouTube loads until play is pressed; then the player\n  (youtube-nocookie) takes the picture's place in the same 16:9 space\n- Video cards clip their pictures to their rounded corners\n- New uploads appear on their own: the feed is checked every ten\n  minutes, and at once when YouTube's WebSub hub announces an upload to\n  /api/youtube/websub (signed with a secret derived from AUTH_SECRET);\n  a daily Vercel cron (vercel.json) renews the subscription\n- The menu gets Videos (before Now) until /admin has its own entry; the\n  sitemap lists /videos"
+    },
+    {
+      "date": "2026-11-09T09:39:47Z",
+      "title": "Mark XII icons, a new share card, and Google Analytics",
+      "text": "- Icons: the header's logo (an ink-outlined circle with a serif SK) as\n  the favicon (16, 32 and 48 pixels), icon.png, the home screen icon and\n  the manifest's icons, drawn once as plain images\n- A web app manifest (app/manifest.ts)\n- The share card for social sites is redrawn in the Mark XII style with\n  the portrait (app/opengraph-image.png); the home page now carries it\n  too, and every card credits @kumarsomeshunos on X\n- Phones no longer turn numbers into phone links\n- Google Analytics (GA4, G-JB8RBQF4MR) on the public pages, production\n  only, loaded once the page is interactive; GA_MEASUREMENT_ID swaps or\n  turns it off"
+    },
+    {
+      "date": "2026-11-09T09:30:54Z",
+      "title": "A proper portrait, and lighter, faster images",
+      "text": "The photo: instead of the back of my head zoomed 1.5 times into a small\ncircle, a portrait card shows head, shoulders and the name on my back at\nabout the photo's own size, on a dotted card that sits at a slight tilt,\nfloats, and straightens up when it's pointed at. It's a 9 KB WebP\ncropped from the cutout (public/profile.webp); the PNG stays for search\nengines.\n\nImages:\n- The proxy turns every JPEG and PNG into WebP, not only the ones it\n  shrinks (covers and posters that were already small enough went out\n  as heavy JPEGs and PNGs), keeping whichever is smaller\n- Finished copies are kept in Next's data cache for a week, so each is\n  made once instead of on every visit (a repeat request went from about\n  half a second to a few milliseconds locally)\n- Browsers keep images for a week and the CDN for a month\n- sizes follow the layout, with an 800-pixel step, so screens download\n  copies that fit; the picture at the top of a project or post loads\n  first, and pictures fade in faster\n- The Now page's images went from 1.3 MB to 580 KB, its biggest from\n  153 KB to 41 KB"
+    },
+    {
+      "date": "2026-11-09T07:54:20Z",
+      "title": "Mark XII, a simpler site that never sits still",
+      "text": "The public pages are redesigned from scratch: warm paper, ink outlines\nwith small hard shadows, Playfair Display headings over Inter, a navy\nprimary button and lavender highlights, in light and dark.\n\n- Two root layouts: (site)/layout.tsx with site.css for the public pages,\n  admin/layout.tsx with globals.css and the sky for the admin page, which\n  keeps the Mark XI look unchanged\n- Motion everywhere, transforms and opacity only: scroll reveals and\n  staggers, filling progress bars, count-ups, images fading in over a\n  shimmer, a sliding menu pill, a header that tucks away on the way\n  down, a circular light/dark switch, page and picture transitions, a\n  reading bar on posts, and hover and press states on everything\n  (components/site/Motion.tsx); Reduce Motion stills all of it\n- Plan90, from the banner settings: a card on the home page with a ring\n  drawing around a 90 that counts up, a small card in every other\n  page's footer, and the pop-up when it's switched on\n- Home: a live Right now card beside the introduction; Projects with\n  filters that deal the cards out again; Now as live shelves with a\n  card for whatever's playing; Self-hosting and Quotes also on About\n- Removed: the sky behind the public pages, Liquid Glass, the tab bar,\n  the in-page Easter eggs and /eggs, and 44 Mark XI components nothing\n  uses any more\n- README and humans.txt describe Mark XII"
+    },
+    {
+      "date": "2026-10-20T23:33:01Z",
+      "title": "Every phone, smaller and thinner type, and resized images",
+      "text": "Phones and tablets:\n- Nothing is blurred: cards get a deeper tint, the menu, tab bar and\n  announcement bar a near-solid fill, and the edge blurs a sky-coloured\n  fade\n- Effects (particles) start off on phones until the visitor turns them\n  on; only an explicit \"off\" freezes the sky\n- Particles draw at most ~30 fps, the weather icon holds still, and the\n  showcase's blurred backdrop no longer zooms between slides\n- The sky engine loads once the page is idle, in its own chunk\n- Cards drop their tags and the hero keeps two buttons on phones\n\nType: a smaller scale everywhere (16px body, 60/46/32px page titles on\nbig screens, laptops and phones) and thinner weights: Light titles,\nMedium headings, Regular labels.\n\nImages: the proxy shrinks anything wider than the requested width with\nsharp (now a dependency) and serves it as WebP.\n\n?engine opens the engine room: a live frame rate and switches for the\nglass, sky, particles and animations, to check a real phone."
+    },
+    {
+      "date": "2026-10-20T22:40:19Z",
+      "title": "A site that fits laptops and keeps up on phones",
+      "text": "Laptops (768px+ wide, under 1600px wide or 900px tall) get a compact tier\nfrom :root variables: smaller titles, lead text and portrait, tighter\nspacing, a slimmer pinned bar and a shorter Now card. Big screens are\nunchanged.\n\nPhones:\n- Content cards drop their backdrop blur for a deeper tint; only the small\n  floating controls stay frosted, and refraction is off on touch screens\n- The sky renders at half resolution and ~10 fps, pauses while scrolling,\n  and freezes entirely when a visitor turns the effects off\n- Fewer particles, drawn at a lower resolution\n- Reveals rise in once on touch screens instead of following the scroll\n- Images get srcset and sizes; the proxy asks the media server for\n  smaller copies\n- The home page shows three cards per section with a \"see all\" button,\n  cards are slimmer, and the footer lists just the project names\n- The announcement bar (and the menu on phones) steps aside while\n  scrolling down and returns on scroll up"
+    },
+    {
+      "date": "2026-10-20T21:31:47Z",
+      "title": "Issues found testing the live site",
+      "text": "- Home page hydration error: the announcement bar's spacer no longer depends on the\n  path while rendering; CSS hides it on the home page instead\n- Plan90 logos ship with the site (public/plan90), and banner images can be paths on it\n- Updates page reads this repository by default, falls back to the bundled archive,\n  and never names where the Now page's data comes from\n- robots.txt no longer points at the egg basket; sitemap and canonical use www\n- Missing pages are titled \"Page not found\" and kept out of search results"
+    },
+    {
+      "date": "2026-10-20T19:00:03Z",
+      "title": "Mark XI, the website, its API and its admin page in one Next.js app",
+      "text": "- Public site: Home, About, Projects, Blogs, Now, Contact, Updates, Self-hosting,\n  Quotes, book notes and a hidden egg basket, over a live sky that follows the\n  real weather, wind, time of day, season and occasions (birthdays included)\n- API under /api over MongoDB: CRUD for every collection with bearer-token\n  writes, the Now feed, theme and weather, contact form email, image proxy\n- Admin page at /admin, with forms built from the API's own schema\n- Movie ratings, the announcement pop-up and pinned bar, SEO (metadata,\n  structured data, sitemap) and llms.txt for language models\n- The previous repository's commit history is kept in data/updates-archive.json\n  for the Updates page"
+    },
+    {
+      "date": "2026-09-24T17:41:13Z",
+      "title": "Theme v2 (sun-based time themes, per-year occasions, effects) and now-status",
+      "text": "- occasions gain enabled, priority, description, per-year dates (2026-2030)\n  and an effect config (palette, shape, motion, intensity, decoration);\n  resolver picks by priority, then main day, then shorter span\n- time themes can start at sunrise, solar noon or sunset plus an offset\n  (NOAA sun maths, stdlib only); falls back to the fixed hours exactly\n- weather gains clear and windy (config.windThresholdKmh and gusts);\n  WMO 77 is snow grains, not hail\n- GET /api/theme-state v2 adds sun, moon, weatherDetail, timeDetail,\n  occasionDetail and nextChangeAt; the three legacy strings are unchanged;\n  Open-Meteo and DB reads are cached instead of fetched per request\n- GET/PUT /api/now-status singleton for the /now status note\n- PUT /api/location validates the timezone; theme-state no longer 500s on a\n  bad stored timezone\n- migrate_theme_v2 script: idempotent upserts, --dry-run/--only/--force,\n  never drops; seed shares the same defaults\n- .gitignore now covers .env* and *.local"
+    },
+    {
       "date": "2026-09-24T17:14:37Z",
       "title": "Immersive /now redesign with live hero, sub-pages and image proxy",
       "text": "- /now rebuilt as an immersive page: whatever is live (or most recent) takes a\n  full-bleed hero over its blurred artwork, with honest stale states\n- six sections (music, watching, reading, gaming, coding, local context) with\n  filter chips, a live \"updated Xs ago\" indicator and expandable details\n- new sub-pages /now/music, /now/movies, /now/books, /now/games, /now/coding\n- one aggregate /api/now route: server-rendered first paint, then polling\n- coding section uses GitHub public events, the contributions calendar and\n  this site's commits\n- /api/media/jellyfin/[id] proxies posters and backdrops so the Jellyfin API\n  key never reaches the browser\n- status note wired to the backend /api/now-status singleton (renders nothing\n  until the backend ships it)\n- homepage Now feed refreshed; old widgets, the four legacy API routes and\n  dead code removed; legible on the light time themes\n- docs, sitemap, llms.txt and .env.example updated"
@@ -15,6 +98,27 @@
       "text": "- Add PromoBanner: a centred modal on the first visit of a session, then\n  a slim strip above the navbar for the rest of it\n- Modal closes on the close button, a backdrop click or Escape, and the\n  card itself links through; buttons come from the backend\n- Strip sits in normal flow so it pushes the page down, and stays put\n  unless it is marked dismissible\n- Dismissal is remembered per banner version in session storage, so\n  bumping the version shows the modal again\n- Add Banner types and getBanner(), which renders the markdown body\n  server-side and falls back to null if the API is unreachable\n- Add Plan90 brand SVGs under public/plan90"
     },
     {
+      "date": "2026-09-14T19:02:18Z",
+      "title": "Add promo banner singleton collection",
+      "text": "- Add Banner model: a single document holding the site-wide promo, split\n  into modal / strip / style sub-documents\n- Defaults ship the Plan90 promo, so GET returns something usable even\n  when the collection is empty\n- Add /api/banner with GET, admin-gated PUT (upsert) and DELETE to reset\n  back to the built-in defaults\n- Seed the banner document from the model defaults"
+    },
+    {
+      "date": "2026-09-10T17:07:01Z",
+      "title": "Remove admin group membership check from token verification"
+    },
+    {
+      "date": "2026-09-01T10:20:30Z",
+      "title": "Protect all mutating API routes behind Authentik admin auth"
+    },
+    {
+      "date": "2026-08-31T07:45:40Z",
+      "title": "Fix Authentik client ID in auth config"
+    },
+    {
+      "date": "2026-08-30T11:21:58Z",
+      "title": "Add Authentik-based admin token verification"
+    },
+    {
       "date": "2026-04-22T09:48:44Z",
       "title": "Add api-prismock domain to Next.js image remote patterns"
     },
@@ -23,9 +127,18 @@
       "title": "Update contact email to hi@kumarsomesh.com"
     },
     {
+      "date": "2026-04-06T22:45:04Z",
+      "title": "Update contact recipient to hi@kumarsomesh.com"
+    },
+    {
       "date": "2026-04-05T23:04:46Z",
       "title": "Configurable now section and dynamic footer links",
       "text": "- Add nowHeading, nowSubheading, nowLimit, nowButtons to Base interface\n- Extract now-feed section config from layout in getBase()\n- NowFeed accepts heading/subheading/limit/buttons props\n- Add FooterLink type and getFooterLinks() data fetcher\n- Footer fetches links from backend instead of hardcoded array\n- Footer supports both internal (Link) and external (a) links"
+    },
+    {
+      "date": "2026-04-05T23:04:31Z",
+      "title": "Add footer links CRUD collection",
+      "text": "- Add FooterLink, FooterLinkCreate, FooterLinkUpdate models\n- Add footer_links route with GET/POST/PUT/DELETE\n- Register /api/footer-links endpoint"
     },
     {
       "date": "2026-04-05T22:43:11Z",
@@ -33,9 +146,23 @@
       "text": "- Add sectionOneLimit/sectionTwoLimit and sectionOneSubheading/sectionTwoSubheading to Base interface\n- Use dynamic limit from layout config instead of hardcoded .slice(0, 4)\n- Use dynamic subheading text from layout config instead of hardcoded paragraphs\n- Create ImageCarousel component with prev/next arrows, dots, keyboard nav\n- Replace horizontal scroll carousel in blog detail with ImageCarousel\n- Boost particle counts/sizes/opacity for rain, snow, hail, wind, festive effects\n- Extract shared PROSE_CLASSES constant for markdown rendering\n- Enhanced prose styling with proper spacing, image handling, code block improvements\n- Update ContactForm to send to backend API directly (SMTP)\n- Add Updates link with GitCommit icon to Footer"
     },
     {
+      "date": "2026-04-05T22:42:54Z",
+      "title": "Add subheading to section config, contact email route via SMTP, windy weather detection",
+      "text": "- Add subheading field to SectionConfig model\n- Add ContactMessage model and POST /contact route with aiosmtplib\n- Add SMTP settings to config (Gmail App Password)\n- Add wind speed threshold (>=30 km/h) to theme_state for windy weather detection\n- Register contact router in API"
+    },
+    {
       "date": "2026-04-05T09:44:04Z",
       "title": "Server-side theme resolution, fix flash, update footer",
       "text": "- Fetch resolved theme state from backend at SSR time\n- Set data-time/data-weather/data-occasion on html during SSR (no flash)\n- ThemeProvider uses initialState from SSR, refreshes via /api/theme-state\n- Remove client-side auto-detection (location/weather API calls)\n- Footer: show api.kumarsomesh.com status, remove home.kumarsomesh.com link"
+    },
+    {
+      "date": "2026-04-05T09:43:45Z",
+      "title": "Add /api/theme-state endpoint for server-side theme resolution",
+      "text": "Resolves time, weather, and occasion server-side based on ThemeConfig\ndefaults, location timezone, Open-Meteo weather API, and occasion dates.\nEliminates need for client-side auto-detection (no more CORS issues)."
+    },
+    {
+      "date": "2026-04-05T08:59:02Z",
+      "title": "Add www.kumarsomesh.com to CORS origins"
     },
     {
       "date": "2026-04-05T08:51:30Z",
@@ -46,14 +173,42 @@
       "title": "Remove colorScheme, add defaultWeather with auto defaults to ThemeConfig"
     },
     {
+      "date": "2026-04-05T08:38:54Z",
+      "title": "Remove colorScheme, add defaultWeather with auto option to ThemeConfig"
+    },
+    {
+      "date": "2026-04-05T08:27:36Z",
+      "title": "Correct data directory path for seed script",
+      "text": "Point to sibling kumarsomesh.com repo's data/ directory instead of\nnon-existent data/ at workspace root."
+    },
+    {
       "date": "2026-04-05T06:59:26Z",
       "title": "Remove hardcoded themes, use backend-driven theme data",
       "text": "- Replace 4 separate API calls in getThemeData() with single /theme-data fetch\n- Remove ~50 lines of hardcoded fallback functions from auto-theme.ts\n  (getTimeOfDayFallback, mapWeatherCodeFallback, getOccasionFallback)\n- Remove ~180 lines of hardcoded CSS from globals.css\n  (6 time themes, 11 weather overlays, 11 occasion accent overrides)\n- Keep :root night theme as SSR fallback; all other themes injected\n  dynamically via theme-css.ts from backend API data"
     },
     {
+      "date": "2026-04-05T06:58:44Z",
+      "title": "Add combined /api/theme-data endpoint and seed theme data",
+      "text": "- Add /api/theme-data GET endpoint returning config, timeThemes,\n  weatherEffects, and occasions in a single response\n- Seed 7 time themes with full 13-color palettes and hour ranges\n- Seed 11 weather effects with overlay colors and WMO codes\n- Seed 11 occasion themes with accent/glow colors and date ranges\n- Add unique indexes on 'key' for all three new collections\n- Update theme config seed to include defaultTimeTheme and defaultOccasion"
+    },
+    {
       "date": "2026-04-04T16:00:54Z",
       "title": "Add .env.example with production API URL",
       "text": "Add .env.example documenting all required environment variables with\nBACKEND_API_URL pointing to https://api.kumarsomesh.com.\nUpdate .gitignore to allow committing .env.example."
+    },
+    {
+      "date": "2026-04-04T16:00:41Z",
+      "title": "Update CORS origins for production deployment",
+      "text": "Add https://kumarsomesh.com and https://admin.kumarsomesh.com to\nCORS_ORIGINS in .env.example alongside localhost origins for local dev."
+    },
+    {
+      "date": "2026-04-03T23:30:22Z",
+      "title": "Implement FastAPI backend with MongoDB and full REST API",
+      "text": "- Add FastAPI app with CORS, lifespan management, and Motor async MongoDB\n- Add Pydantic v2 models with custom PyObjectId handling for all resources\n- Add REST API routes: blogs, projects, self-hosted, navigation, social links,\n  quotes, books, site config, theme, layouts, location, occasions, time themes,\n  weather effects\n- Add database connection management (Motor async driver)\n- Add app config via pydantic-settings (.env support)\n- Add database seed script (python -m backend.seed)\n- Add .env.example, .gitignore, .python-version (3.13)\n- Configure uv package manager with pyproject.toml and lock file"
+    },
+    {
+      "date": "2026-04-03T23:22:15Z",
+      "title": "First commit"
     },
     {
       "date": "2026-04-03T23:08:02Z",
@@ -202,6 +357,443 @@
     {
       "date": "2026-03-30T15:44:26Z",
       "title": "Initial commit from Create Next App"
+    },
+    {
+      "date": "2025-02-04T20:35:02Z",
+      "title": "Update backend endpoint"
+    },
+    {
+      "date": "2025-01-17T19:59:52Z",
+      "title": "Dummy change removed"
+    },
+    {
+      "date": "2025-01-17T19:57:52Z",
+      "title": "Dummy change"
+    },
+    {
+      "date": "2025-01-17T04:53:02Z",
+      "title": "Add next top loading bar and two pane layout component (testing)"
+    },
+    {
+      "date": "2024-11-03T22:57:43Z",
+      "title": "Update data and contentData; fix nowcard bug"
+    },
+    {
+      "date": "2024-11-02T20:52:58Z",
+      "title": "Add content editor page and add content editor file"
+    },
+    {
+      "date": "2024-11-01T19:33:27Z",
+      "title": "Udpate all pages with most of the components to use themeing engine"
+    },
+    {
+      "date": "2024-10-28T20:18:42Z",
+      "title": "Add test pages and split user data",
+      "text": "update mulitple files accordingly"
+    },
+    {
+      "date": "2024-10-24T11:10:43Z",
+      "title": "Udpate globals.css and readme"
+    },
+    {
+      "date": "2024-10-24T08:46:39Z",
+      "title": "Add themeing engine file and modify components to adapt to different themes"
+    },
+    {
+      "date": "2024-10-23T22:05:33Z",
+      "title": "Udpate contacts and udpates page for themeing engine"
+    },
+    {
+      "date": "2024-10-23T21:14:37Z",
+      "title": "Add theme swtiching feature and udpate end component"
+    },
+    {
+      "date": "2024-10-23T18:44:00Z",
+      "title": "Add themes core"
+    },
+    {
+      "date": "2024-10-23T07:00:00Z",
+      "title": "Add custom dropdown in navbar"
+    },
+    {
+      "date": "2024-10-22T22:01:15Z",
+      "title": "Add featured component (featuredCard inside a wrapper and heading) and perform cleanup"
+    },
+    {
+      "date": "2024-10-19T15:57:21Z",
+      "title": "Update to light mode with some minor changes"
+    },
+    {
+      "date": "2024-10-19T12:35:16Z",
+      "title": "Udpate theme to white"
+    },
+    {
+      "date": "2024-10-19T09:25:20Z",
+      "title": "Udpate now page and now cards"
+    },
+    {
+      "date": "2024-10-18T10:13:47Z",
+      "title": "Add mulitple files (abigone)",
+      "text": "add blogs and projects detail page\nadd contact page (not responsive yet)\nadd now page\nadd updates page\nadd multiple core and non core components"
+    },
+    {
+      "date": "2024-09-28T11:26:11Z",
+      "title": "Update BlogCard.js"
+    },
+    {
+      "date": "2024-09-28T11:23:40Z",
+      "title": "Update page.js"
+    },
+    {
+      "date": "2024-09-28T11:23:06Z",
+      "title": "Update page.js"
+    },
+    {
+      "date": "2024-09-03T22:24:44Z",
+      "title": "Udpate now and footer section for mobile"
+    },
+    {
+      "date": "2024-09-02T20:45:06Z",
+      "title": "Add footer and end"
+    },
+    {
+      "date": "2024-09-01T22:47:28Z",
+      "title": "Add almost final now section song card"
+    },
+    {
+      "date": "2024-09-01T20:52:38Z",
+      "title": "Update blogCard and projectCard to have flexible ui like MainButton"
+    },
+    {
+      "date": "2024-08-31T21:46:14Z",
+      "title": "Add blogCard almost final version"
+    },
+    {
+      "date": "2024-08-31T01:29:35Z",
+      "title": "Update projectCard to almost final version"
+    },
+    {
+      "date": "2024-08-29T07:50:45Z",
+      "title": "Udapte wallpapers, Now, Blogs and Projects sections",
+      "text": "Currently section now \"Now\""
+    },
+    {
+      "date": "2024-08-27T03:22:15Z",
+      "title": "Add blogs and projects page"
+    },
+    {
+      "date": "2024-08-26T17:24:14Z",
+      "title": "Add MasonryLayout and basic section structure for blogs and projects"
+    },
+    {
+      "date": "2024-08-21T17:22:04Z",
+      "title": "Add core Heading and Projects component"
+    },
+    {
+      "date": "2024-08-21T15:24:49Z",
+      "title": "Add MainButton and update Hero"
+    },
+    {
+      "date": "2024-08-21T12:24:53Z",
+      "title": "Add intial structure for project which includes two types of wrapper",
+      "text": "add hero and nav component"
+    },
+    {
+      "date": "2024-08-20T07:11:31Z",
+      "title": "Initial commit from Create Next App"
+    },
+    {
+      "date": "2024-07-06T12:06:35Z",
+      "title": "Change backend api endpoint, and add details page for projects and blogs",
+      "text": "multiple other changes,\nworking on a new frontend from scratch\\!"
+    },
+    {
+      "date": "2024-05-28T19:54:59Z",
+      "title": "Delete newfile.json"
+    },
+    {
+      "date": "2024-05-28T19:52:41Z",
+      "title": "Remove github actions and heroku deployement"
+    },
+    {
+      "date": "2024-05-28T19:37:57Z",
+      "title": "Add blog and blog details feature. now sends HTML instead of MD in descriptionMD for both projects and blogs.",
+      "text": "add a test route for testing purposes.\nadd topTracks feature which will send 10 top tracks from lastfm instead of history but it is not integrated into currently section yet. currently residing in test route.\nthis also caches topTracks.json data into file structure, if file not found then it fetches it otherwise it will return the cached data.\nalso add initallization file which will run one once when the server starts and will setup everything it is supposed to do. can also be updaed with cron job to keep things up to date. for now it is empty."
+    },
+    {
+      "date": "2024-05-01T10:58:38Z",
+      "title": "Update Procfile for heroku deployment"
+    },
+    {
+      "date": "2024-05-01T10:56:11Z",
+      "title": "Update package.json and add node version"
+    },
+    {
+      "date": "2024-05-01T10:38:28Z",
+      "title": "Update Procfile"
+    },
+    {
+      "date": "2024-05-01T10:29:01Z",
+      "title": "Add Procfile for Heroku deployment"
+    },
+    {
+      "date": "2024-04-29T12:30:53Z",
+      "title": "Update main_portfolio-website-backend-somesh.yml"
+    },
+    {
+      "date": "2024-04-29T12:16:12Z",
+      "title": "Add or update the Azure App Service build and deployment workflow config"
+    },
+    {
+      "date": "2024-04-28T18:09:35Z",
+      "title": "Add or update the Azure App Service build and deployment workflow config"
+    },
+    {
+      "date": "2024-03-09T14:15:05Z",
+      "title": "Since google books api is now working, Ive uncommented the books line in currently home section"
+    },
+    {
+      "date": "2024-03-03T19:46:33Z",
+      "title": "Working on currently section, songs section is almost complete; add multiple new components, like cards for currently section.",
+      "text": "now the end comment shows my favourite random quotes."
+    },
+    {
+      "date": "2024-03-03T19:01:29Z",
+      "title": "Quotes with full CRUD functionality, integrated random quote also in base"
+    },
+    {
+      "date": "2024-02-23T07:58:51Z",
+      "title": "Listen on spotify now working, books commented out; some issues with google books api"
+    },
+    {
+      "date": "2024-02-23T07:24:41Z",
+      "title": "Fix require"
+    },
+    {
+      "date": "2024-02-23T06:40:11Z",
+      "title": "Add spotify api for fetching song links and preview, base now returns spotify data also"
+    },
+    {
+      "date": "2024-02-22T11:25:38Z",
+      "title": "Add books in currently section also increase the chance of showing books in randomly"
+    },
+    {
+      "date": "2024-02-22T10:24:42Z",
+      "title": "Add googlebooks reading now in as a service",
+      "text": "patch: remove unnecessary logs"
+    },
+    {
+      "date": "2024-02-19T18:33:52Z",
+      "title": "Udpate margin in blog cards"
+    },
+    {
+      "date": "2024-02-19T10:21:22Z",
+      "title": "Revert to prev blogs card. not optimised for safari"
+    },
+    {
+      "date": "2024-02-19T09:59:49Z",
+      "title": "Fix currently listening song, now shows both currently listening and last listened to."
+    },
+    {
+      "date": "2024-02-19T09:18:37Z",
+      "title": "Lastfm now supports @attr for now playing"
+    },
+    {
+      "date": "2024-02-19T07:24:15Z",
+      "title": "Fix column layout for safari of project and blog cards by adding an extra div wrapper after main"
+    },
+    {
+      "date": "2024-02-15T13:01:06Z",
+      "title": "Add contacts header subheading and add line height to description"
+    },
+    {
+      "date": "2024-02-12T09:55:08Z",
+      "title": "Projects page metadata update"
+    },
+    {
+      "date": "2024-02-12T09:45:55Z",
+      "title": "Add vercel analytics"
+    },
+    {
+      "date": "2024-02-12T09:43:41Z",
+      "title": "Add vercel speed insights"
+    },
+    {
+      "date": "2024-02-12T09:38:29Z",
+      "title": "Add google analytics",
+      "text": "fix: contacts button"
+    },
+    {
+      "date": "2024-02-08T18:05:37Z",
+      "title": "Map updates card to show multiple",
+      "text": "update: add basic syles to h1, h2, h3 and ul in updates dangerouslyset md"
+    },
+    {
+      "date": "2024-02-08T17:07:27Z",
+      "title": "Add spotify link in last listned to"
+    },
+    {
+      "date": "2024-02-08T08:57:16Z",
+      "title": "Wrap contacts in suspense for building purpose"
+    },
+    {
+      "date": "2024-02-08T08:47:17Z",
+      "title": "Add notification for successfully sending email",
+      "text": "udpate: show no blogs/projects available on home page instead of crashing\nfix: fix unique key issue\nupdate: change the fetch validation to 5 seconds"
+    },
+    {
+      "date": "2024-02-07T22:20:59Z",
+      "title": "Redirect to beta.kumarsomesh.in/contact with success true param"
+    },
+    {
+      "date": "2024-02-07T11:24:57Z",
+      "title": "Add notification card"
+    },
+    {
+      "date": "2024-02-07T11:18:08Z",
+      "title": "Add notificationMessage in base"
+    },
+    {
+      "date": "2024-02-07T09:56:29Z",
+      "title": "New working unstyled button in contacts page",
+      "text": "fix: show time in organised format\nuse square brackets instead of ()"
+    },
+    {
+      "date": "2024-02-07T09:36:40Z",
+      "title": "Fix ServerClient error in contact api also log the name, email and message in log"
+    },
+    {
+      "date": "2024-02-07T09:18:34Z",
+      "title": "Tried to fix ServerClient using async await"
+    },
+    {
+      "date": "2024-02-07T09:08:10Z",
+      "title": "Fix links and technologies data even when not provided by the user"
+    },
+    {
+      "date": "2024-02-06T21:04:33Z",
+      "title": "Update the featured card background to be featuredThumbnail or src for both blogs and projects",
+      "text": "update the navbar version link to text\nupdate the project card to look cool even when the links are not present and increase the line height to default for subtitle"
+    },
+    {
+      "date": "2024-02-06T20:22:02Z",
+      "title": "Add featuredThumbnail in projects and blogs controllers"
+    },
+    {
+      "date": "2024-02-06T20:10:40Z",
+      "title": "Remove uploads"
+    },
+    {
+      "date": "2024-02-06T20:06:25Z",
+      "title": "Contact form functinoal and remove required from key value pairs and update initiallize.sh file to fetch upload zip file from my server and extract it"
+    },
+    {
+      "date": "2024-02-05T17:21:34Z",
+      "title": "Fix multiple things"
+    },
+    {
+      "date": "2024-02-05T10:42:57Z",
+      "title": "Models length"
+    },
+    {
+      "date": "2024-02-04T22:57:25Z",
+      "title": "Fix tv shows image data"
+    },
+    {
+      "date": "2024-02-04T22:39:57Z",
+      "title": "Fix currently section"
+    },
+    {
+      "date": "2024-02-04T22:21:51Z",
+      "title": "Fix minor bug in tmdb"
+    },
+    {
+      "date": "2024-02-04T19:52:26Z",
+      "title": "Es module"
+    },
+    {
+      "date": "2024-02-04T19:48:46Z",
+      "title": "Add update model and router with add and remove feature and fix tv search in plex"
+    },
+    {
+      "date": "2024-01-31T02:30:33Z",
+      "title": "Update projects api and minor fix in end"
+    },
+    {
+      "date": "2024-01-31T01:08:14Z",
+      "title": "Increase margin in phone from 95% to 85%, unified homepage heading with others, fix mobile version margin in currently section"
+    },
+    {
+      "date": "2024-01-29T13:15:49Z",
+      "title": "Upload site data"
+    },
+    {
+      "date": "2024-01-29T13:08:24Z",
+      "title": "Initial commit"
+    },
+    {
+      "date": "2023-12-27T15:22:26Z",
+      "title": "Uncommnet tmdb data fetching"
+    },
+    {
+      "date": "2023-12-27T07:20:28Z",
+      "title": "Add lastfm music fetching"
+    },
+    {
+      "date": "2023-12-26T12:54:53Z",
+      "title": "Minor bug in multer base intead of bases"
+    },
+    {
+      "date": "2023-12-26T12:43:07Z",
+      "title": "Add CRUD for blogs and comment out plex and tmdn due to minor bugs"
+    },
+    {
+      "date": "2023-12-25T08:05:17Z",
+      "title": "Divide plex func into multiple, tmdb working"
+    },
+    {
+      "date": "2023-12-24T17:54:04Z",
+      "title": "Uncommnet TMDB data fetching"
+    },
+    {
+      "date": "2023-12-24T09:35:55Z",
+      "title": "Integrate plex service"
+    },
+    {
+      "date": "2023-12-23T17:48:12Z",
+      "title": "(major) functional base with CRUD and changes in multer config to accomodate base files"
+    },
+    {
+      "date": "2023-10-02T06:15:52Z",
+      "title": "Import fs (temp)"
+    },
+    {
+      "date": "2023-10-02T06:12:55Z",
+      "title": "Add md to html (temp)"
+    },
+    {
+      "date": "2023-10-02T05:51:47Z",
+      "title": "Allow CORS (temp)"
+    },
+    {
+      "date": "2023-10-02T05:45:07Z",
+      "title": "Type: module removed"
+    },
+    {
+      "date": "2023-09-11T11:58:31Z",
+      "title": "Add user model, auth middleware, auth conroller, auth routes"
+    },
+    {
+      "date": "2023-09-07T03:45:37Z",
+      "title": "Add CRUD operations, controllers, model and routes for projects"
+    },
+    {
+      "date": "2023-09-03T12:40:33Z",
+      "title": "Setup initial skeleton"
+    },
+    {
+      "date": "2023-09-03T11:44:56Z",
+      "title": "Initial commit"
     }
   ]
 }
