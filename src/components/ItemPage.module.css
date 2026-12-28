@@ -1,0 +1,24 @@
+.article {
+  max-width: 640px;
+  padding-top: 60px;
+}
+
+.article img {
+  margin: 20px 0;
+}
+
+.article p {
+  margin-bottom: 14px;
+}
+
+.article .meta {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .article {
+    padding-top: 40px;
+  }
+}
