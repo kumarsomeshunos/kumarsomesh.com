@@ -14,9 +14,5 @@
     "sent": "Thanks, your message is on its way. I'll reply by email.",
     "invalid": "Please fill in your name, a valid email address and a message.",
     "failed": "Sorry, your message couldn't be sent. Please email me instead."
-  },
-  "covers": {
-    "title": "Book covers",
-    "text": "The book covers on this site come from Hardcover and belong to their owners. If one is yours and you'd like it removed, email me and I'll take it down."
   }
 }

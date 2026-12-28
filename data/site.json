@@ -5,11 +5,11 @@
   "jobTitle": "Software Engineer",
   "description": "Somesh Kumar is a software engineer who writes Python and builds generative AI pipelines. Projects, videos and blog posts.",
   "shareImageAlt": "Somesh Kumar, a software engineer who writes Python and builds generative AI pipelines.",
-  "greeting": "Hello, I'm Somesh Kumar",
+  "greeting": "Hi",
   "intro": "A software engineer who writes Python and builds generative AI pipelines. I like taking things apart to see how they work.",
   "footer": {
-    "email": "Say hi at",
-    "links": "Other things I've made"
+    "links": "Other things I've made",
+    "end": "42"
   },
   "email": "hi@kumarsomesh.com",
   "youtubeChannel": "UCJ9Kn6NIf16s6vN3aOTNi1A",

@@ -23,9 +23,6 @@ export default function ContactPage() {
       <Section title={contact.links}>
         <LinkRow links={site.socialLinks} />
       </Section>
-      <Section title={contact.covers.title}>
-        <p>{contact.covers.text}</p>
-      </Section>
     </>
   );
 }

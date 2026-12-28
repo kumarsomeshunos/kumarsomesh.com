@@ -12,6 +12,8 @@
   gap: 8px 24px;
 }
 
-.row + .row {
-  margin-top: 10px;
+.end {
+  margin-top: 44px;
+  color: var(--muted);
+  text-align: center;
 }
