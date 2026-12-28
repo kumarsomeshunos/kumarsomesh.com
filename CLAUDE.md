@@ -156,8 +156,8 @@ _Filled in by the AI as conventions emerge — naming, folder layout, domain voc
 - **Commits:** commit finished work locally in small, atomic commits. Keep messages short, plain and easy to understand. Never add a "Co-Authored-By: Claude" line. Pushing still needs an explicit request.
 - **Installs:** never install anything globally. Ask before using `npx` or adding a package. Pin exact versions with `npm install --save-exact`.
 - **Design:** the look is approved ("Pictures"). Match it: Georgia titles, Verdana text, thin outlines, 820px page, a thumbnail on every item. No restyling unless asked.
-- **Content:** all content lives in `data/`, one folder per item, with `details.json`, `content.md`, `thumbnail.webp` and any other images. Images are always `.webp`, at most 1280px wide. Thumbnails are 1280x800.
-- **Data access:** pages and components read content only through `src/lib/content.ts`. Never read `data/` items from anywhere else.
+- **Content:** `data/` is the site's database. Every word and picture a visitor sees comes from it, so never write content in a page or component. Site text is in `site.json` and `sections.json`, quotes are in `quotes.json`, and everything else has one folder per item, with `details.json`, `content.md`, `thumbnail.webp` and any other images. Images are always `.webp`, at most 1280px wide. Thumbnails are 1280x800.
+- **Data access:** pages and components read content only through `src/lib/content.ts`. Never read `data/` from anywhere else.
 - **Components:** one component per file in `src/components`, with its styles beside it in a `.module.css` file. Shared colours and fonts are variables in `src/app/globals.css`.
 - **Speed:** use server components. Add `"use client"` only when the browser has to do something (today, only `NavLink`). Every page is built ahead of time.
 - **Accessibility and search:** every image needs a real description, every page needs one `h1`, a unique description and a canonical address. New pages go in `src/app/sitemap.ts`.

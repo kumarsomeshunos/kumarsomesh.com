@@ -6,7 +6,7 @@
 
 ## Project Description
 
-Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast site with projects, videos, blogs and a Now section (books, movies, music and games). Every section has its own page, and so does every item in it.
+Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast site with projects, videos, blogs, a Now section (books, movies, music and games) and quotes. Every section has its own page, and so does every item in it, apart from quotes.
 
 ---
 
@@ -49,18 +49,20 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 
 ```
 .
-├── data/                     All content
-│   ├── site.ts               Name, intro, email, social links
-│   ├── sections.ts           Title and short texts for each section
+├── data/                     The site's database: all content
+│   ├── site.json             Name, intro, email, social links, footer, page not found
+│   ├── sections.json         Title and short texts for each section, also used in the menu
+│   ├── quotes.json           Quotes, shown in this order (real)
+│   ├── share.png             Picture shown when the homepage is shared
 │   ├── projects/<slug>/      One folder per project (real)
 │   ├── blogs/<slug>/         One folder per post (real)
 │   ├── videos/<slug>/        One folder per video (dummy)
+│   ├── now/kinds.json        Title and short texts for books, movies, music, games
 │   └── now/<kind>/<slug>/    books, movies, music, games (dummy)
 │       ├── details.json      Title, date, summary, links and so on
 │       ├── content.md        The full text
 │       ├── thumbnail.webp    1280x800
 │       └── *.webp            Images used in content.md
-├── public/images/share.png   Picture shown when the homepage is shared
 └── src/
     ├── app/                  Pages, sitemap, robots file, favicon, global styles
     ├── components/           One component per file, styles beside it
@@ -83,7 +85,11 @@ data/ ──> src/lib/content.ts ──> pages in src/app ──> components ─
 
 Everything happens during the build. `content.ts` reads the folders in `data/`, leaves out drafts and sorts by date, newest first. The pages pass items to components, and Next.js writes plain HTML files. Nothing is fetched when someone visits, except resized images.
 
-To add an item, add a folder. Its name becomes the address.
+To add an item, add a folder. Its name becomes the address. To add a quote, add it to `quotes.json`; the first three show on the homepage.
+
+Changes in `data/` show straight away with `npm run dev`. The finished site needs a new `npm run build`. If a file has a mistake, the error names the file.
+
+Only small interface words stay in the code: "Skip to content", "Made with" and "Built with". The order of the sections is part of the layout, so it is in the code too.
 
 ---
 
@@ -93,6 +99,7 @@ Defined in `src/lib/types.ts`.
 
 - **Details:** what `details.json` holds. `title`, `date` (YYYY-MM-DD), `summary` and `imageAlt` are required. `label` replaces the date on screen. `draft: true` hides the item everywhere.
 - **Item:** Details plus its slug, folder, address and thumbnail.
+- **Quote:** `text` and `author`, both required.
 - **SectionInfo:** a section's address, title, intro and search description.
 - **Collection:** SectionInfo plus its items.
 - **Now:** SectionInfo plus its kinds. Each **NowKind** is a Collection.
@@ -107,6 +114,7 @@ Defined in `src/lib/types.ts`.
 | `/projects`, `/videos`, `/blogs` | Page | Everything in a section | None |
 | `/projects/<slug>`, `/videos/<slug>`, `/blogs/<slug>` | Page | One item | None |
 | `/now` | Page | Books, movies, music and games | None |
+| `/quotes` | Page | Every quote | None |
 | `/now/<kind>`, `/now/<kind>/<slug>` | Page | One kind, one item | None |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
 
@@ -118,6 +126,7 @@ Any other address returns a 404.
 
 - **Static pages only.** Considered rendering on request. Static won because speed is the main goal and content changes rarely.
 - **One folder per item.** Considered one large JSON file per section. Folders keep an item's text and images together and make changes easy to review.
+- **`data/` is the only source of content.** Everything is JSON, Markdown or images, so the site can be changed without touching code.
 - **Images inside the repository.** They used to load from Prismic, Prismock and Unsplash. Local copies are faster and can't disappear.
 - **One data access file.** Sections can move to an API one at a time without touching pages.
 - **`marked` for Markdown.** Considered `react-markdown`, which brings in many more packages. `marked` has no dependencies and runs only during the build.
@@ -190,3 +199,4 @@ Not deployed. `npm run dev` for development; `npm run build` then `npm run start
 | ---- | ------ |
 | 2026-12-28 | Built the site in the approved "Pictures" design, with search, accessibility and favicon support. |
 | 2026-12-28 | Moved all content into `data/`, added the real projects and posts with local images, and added these documents. |
+| 2026-12-28 | Added quotes and moved the remaining site text and the share picture into `data/`. |
