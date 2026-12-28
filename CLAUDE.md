@@ -169,7 +169,7 @@ _Filled in by the AI as conventions emerge — naming, folder layout, domain voc
 - Don't change dependencies, build config, or CI without asking.
 - Don't delete files or data without explicit confirmation.
 - Don't disable tests, linters, or type checks to make something pass.
-- Don't commit or push unless explicitly asked.
+- Don't push unless explicitly asked. Local commits are fine (see Project-Specific Conventions).
 - Don't add telemetry, analytics, or network calls the user didn't request.
 
 ---
