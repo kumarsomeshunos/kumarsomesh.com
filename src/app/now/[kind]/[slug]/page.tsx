@@ -15,7 +15,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { kind, slug } = await params;
   const collection = await getNowKind(kind);
-  return itemMetadata(collection, findItem(collection, slug));
+  return {
+    ...itemMetadata(collection, findItem(collection, slug)),
+    // The text comes from other places, and search engines prefer original pages.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function NowItemPage({ params }: Props) {

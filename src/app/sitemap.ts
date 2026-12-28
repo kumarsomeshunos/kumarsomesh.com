@@ -19,7 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: now.path },
     { path: updatesPage.path },
     { path: contact.path },
-    ...[...collections, ...now.kinds].flatMap(({ path, items }) => [
+    // Pages for single books, movies, songs and games are kept out of search.
+    ...now.kinds.map(({ path }) => ({ path })),
+    ...collections.flatMap(({ path, items }) => [
       { path },
       ...items.map((item) => ({
         path: item.path,
