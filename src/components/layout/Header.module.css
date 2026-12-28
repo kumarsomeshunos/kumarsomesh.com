@@ -1,4 +1,12 @@
+/* Stays at the top while the page scrolls under it. The space above is taken off
+   the body, and the space below is given back to the page. */
 .header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin-bottom: -14px;
+  padding: 14px 0;
+  background: #fff;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
