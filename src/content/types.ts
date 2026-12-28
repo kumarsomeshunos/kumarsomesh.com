@@ -5,6 +5,8 @@ export type Item = {
   label: string;
   summary: string;
   image: string;
+  /** What the photo shows, for people who can't see it. */
+  imageAlt: string;
   body: string[];
   link?: { text: string; href: string };
 };
@@ -14,6 +16,8 @@ export type Collection = {
   path: string;
   title: string;
   intro: string;
+  /** Shown under the title in search results. */
+  description: string;
   /** Text for links that lead back to the collection. */
   allLabel: string;
   items: Item[];

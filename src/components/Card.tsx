@@ -23,6 +23,7 @@ export function Card({
     <li className={styles.card}>
       <Photo
         src={item.image}
+        alt="" // The title next to it already names the link.
         sizes="(max-width: 600px) 104px, 244px"
         loading={eager ? "eager" : "lazy"}
       />
