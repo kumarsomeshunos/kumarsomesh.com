@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { getSection, site } from "@/lib/content";
+import { site } from "@/lib/content";
 import styles from "./Header.module.css";
 import { NavLink } from "./NavLink";
-
-const menu = ["projects", "videos", "blogs", "now", "quotes"] as const;
 
 export function Header() {
   return (
@@ -12,14 +10,11 @@ export function Header() {
         {site.name}
       </Link>
       <nav className={styles.nav} aria-label="Main">
-        {menu.map((name) => {
-          const { path, title } = getSection(name);
-          return (
-            <NavLink key={path} href={path}>
-              {title.toLowerCase()}
-            </NavLink>
-          );
-        })}
+        {site.navigation.map(({ label, href }) => (
+          <NavLink key={href} href={href}>
+            {label}
+          </NavLink>
+        ))}
       </nav>
     </header>
   );

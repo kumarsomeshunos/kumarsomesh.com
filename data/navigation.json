@@ -1,0 +1,7 @@
+[
+  { "label": "home", "href": "/" },
+  { "label": "projects", "href": "/projects" },
+  { "label": "videos", "href": "/videos" },
+  { "label": "blogs", "href": "/blogs" },
+  { "label": "now", "href": "/now" }
+]

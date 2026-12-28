@@ -7,8 +7,8 @@
   },
   "videos": {
     "title": "Videos",
-    "intro": "Talks, builds and system design.",
-    "description": "Videos by Somesh Kumar on system design, building software and how everyday technology works.",
+    "intro": "System design, AI and the apps I'm building.",
+    "description": "Videos by Somesh Kumar on system design, AI agents and building and launching his own apps.",
     "allLabel": "All videos"
   },
   "blogs": {
@@ -22,11 +22,5 @@
     "intro": "What I'm reading, watching, listening to and playing.",
     "description": "The books, movies, music and games Somesh Kumar is enjoying at the moment.",
     "allLabel": "Everything lately"
-  },
-  "quotes": {
-    "title": "Quotes",
-    "intro": "Lines I like.",
-    "description": "Quotes Somesh Kumar likes, from books, films, shows and people.",
-    "allLabel": "All quotes"
   }
 }

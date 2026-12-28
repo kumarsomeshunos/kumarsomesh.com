@@ -8,7 +8,7 @@ const author = {
   name: site.name,
   url: site.url,
   jobTitle: site.jobTitle,
-  sameAs: Object.values(site.links),
+  sameAs: site.socialLinks.map(({ href }) => href),
 };
 
 export const person = {

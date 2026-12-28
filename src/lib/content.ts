@@ -1,17 +1,20 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
+import footerLinks from "../../data/footer-links.json";
+import navigation from "../../data/navigation.json";
 import nowKinds from "../../data/now/kinds.json";
+import quotes from "../../data/quotes.json";
 import sections from "../../data/sections.json";
 import shareImage from "../../data/share.png";
 import siteDetails from "../../data/site.json";
+import socialLinks from "../../data/social-links.json";
 import type {
   Collection,
   Details,
   Item,
   Now,
   NowKind,
-  Quote,
   SectionInfo,
 } from "./types";
 
@@ -27,6 +30,10 @@ export const site = {
     height: shareImage.height,
     alt: siteDetails.shareImageAlt,
   },
+  navigation: checkList("navigation.json", navigation, ["label", "href"]),
+  footerLinks: checkList("footer-links.json", footerLinks, ["label", "href"]),
+  socialLinks: checkList("social-links.json", socialLinks, ["label", "href"]),
+  quotes: checkList("quotes.json", quotes, ["text", "author"]),
 };
 
 const dataFolder = path.join(process.cwd(), "data");
@@ -55,6 +62,17 @@ function requireFields<T>(entry: T, fields: (keyof T)[], place: string) {
   }
 }
 
+function checkList<T>(file: string, entries: T[], fields: (keyof T)[]) {
+  entries.forEach((entry, index) =>
+    requireFields(entry, fields, `${file}, entry ${index + 1}`),
+  );
+  return entries;
+}
+
+function dateLabel(date: string) {
+  return monthAndYear.format(new Date(date));
+}
+
 async function readItem(section: string, slug: string): Promise<Item> {
   const folder = `${section}/${slug}`;
   const [details, image] = await Promise.all([
@@ -70,9 +88,8 @@ async function readItem(section: string, slug: string): Promise<Item> {
   return {
     ...details,
     slug,
-    folder,
     path: `/${folder}`,
-    label: details.label ?? monthAndYear.format(new Date(details.date)),
+    label: details.label ?? dateLabel(details.date),
     image,
   };
 }
@@ -81,12 +98,14 @@ async function readItems(section: string): Promise<Item[]> {
   const entries = await readdir(path.join(dataFolder, section), {
     withFileTypes: true,
   });
-  const items = await Promise.all(
+  return Promise.all(
     entries
       .filter((entry) => entry.isDirectory())
       .map((entry) => readItem(section, entry.name)),
   );
+}
 
+function arrange(items: Item[]) {
   return items
     .filter((item) => !item.draft)
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
@@ -101,7 +120,8 @@ export function getSection(name: SectionName): SectionInfo {
 type CollectionName = "projects" | "videos" | "blogs";
 
 export async function getCollection(name: CollectionName): Promise<Collection> {
-  return { ...getSection(name), items: await readItems(name) };
+  const items = await readItems(name);
+  return { ...getSection(name), items: arrange(items) };
 }
 
 export async function getNow(): Promise<Now> {
@@ -110,19 +130,10 @@ export async function getNow(): Promise<Now> {
       ...info,
       slug,
       path: `/now/${slug}`,
-      items: await readItems(`now/${slug}`),
+      items: arrange(await readItems(`now/${slug}`)),
     })),
   );
   return { ...getSection("now"), kinds };
-}
-
-/** Quotes keep the order they have in the file. */
-export async function getQuotes(): Promise<SectionInfo & { items: Quote[] }> {
-  const items = await readJson<Quote[]>("quotes.json");
-  items.forEach((quote, index) =>
-    requireFields(quote, ["text", "author"], `quotes.json, quote ${index + 1}`),
-  );
-  return { ...getSection("quotes"), items };
 }
 
 export async function getNowKind(slug: string): Promise<NowKind> {
@@ -135,8 +146,11 @@ export function findItem(collection: Collection, slug: string): Item {
 }
 
 /** The item's full text, written in Markdown. */
-export function getText(item: Item): Promise<string> {
-  return readFile(path.join(dataFolder, item.folder, "content.md"), "utf8");
+export async function getText(item: Item): Promise<string> {
+  return (
+    item.text ??
+    readFile(path.join(dataFolder, item.path, "content.md"), "utf8")
+  );
 }
 
 /** Importing an image, rather than linking to it, gives its size and a cacheable address. */

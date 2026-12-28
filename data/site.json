@@ -6,13 +6,12 @@
   "shareImageAlt": "Somesh Kumar, a software engineer who writes Python and builds generative AI pipelines.",
   "greeting": "Hello, I'm Somesh Kumar",
   "intro": "A software engineer who writes Python and builds generative AI pipelines. I like taking things apart to see how they work.",
-  "footer": "Say hi at",
-  "email": "hi@kumarsomesh.com",
-  "links": {
-    "GitHub": "https://github.com/kumarsomeshunos/",
-    "YouTube": "https://www.youtube.com/@kumar.somesh",
-    "LinkedIn": "https://www.linkedin.com/in/somesh-kumar-081a1022a/"
+  "footer": {
+    "email": "Say hi at",
+    "links": "Other things I've made"
   },
+  "email": "hi@kumarsomesh.com",
+  "youtubeChannel": "UCJ9Kn6NIf16s6vN3aOTNi1A",
   "notFound": {
     "title": "Page not found",
     "text": "There's nothing at this address.",

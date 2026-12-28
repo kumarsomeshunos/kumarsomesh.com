@@ -23,16 +23,18 @@ export type Details = {
   version?: string;
   codeName?: string;
   license?: string;
+  /** The video's id on YouTube. */
+  youtube?: string;
 };
 
 export type Item = Details & {
   slug: string;
-  /** Folder inside data, such as "projects/dutch". */
-  folder: string;
   /** Address on the site, such as "/projects/dutch". */
   path: string;
   label: string;
   image: StaticImageData;
+  /** The full text, for items that have no content.md. */
+  text?: string;
 };
 
 export type SectionInfo = {
@@ -44,6 +46,8 @@ export type SectionInfo = {
   /** Text for links that lead back to the section. */
   allLabel: string;
 };
+
+export type Link = { label: string; href: string };
 
 export type Quote = { text: string; author: string };
 
