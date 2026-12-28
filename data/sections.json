@@ -1,25 +1,25 @@
 {
   "projects": {
     "title": "Projects",
-    "intro": "Things I've built.",
+    "intro": "Things I've built. Some of them are even finished.",
     "description": "Software projects by Somesh Kumar: apps, AI tools and websites, what each one does and why I built it.",
     "allLabel": "All projects"
   },
   "videos": {
     "title": "Videos",
-    "intro": "System design, AI and the apps I'm building.",
+    "intro": "System design, AI and the apps I'm building, said out loud to a camera.",
     "description": "Videos by Somesh Kumar on system design, AI agents and building and launching his own apps.",
     "allLabel": "All videos"
   },
   "blogs": {
     "title": "Blogs",
-    "intro": "Things I've written down.",
+    "intro": "Things I wrote down before I could forget them.",
     "description": "Blog posts by Somesh Kumar on software engineering, security, AI tools and side projects.",
     "allLabel": "All posts"
   },
   "now": {
     "title": "Now",
-    "intro": "What I'm reading, watching, listening to and playing.",
+    "intro": "What I'm reading, watching, listening to and playing. Mostly watching.",
     "description": "The books, movies, music and games Somesh Kumar is enjoying at the moment.",
     "allLabel": "Everything lately"
   }
