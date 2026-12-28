@@ -3,12 +3,18 @@ import nowKinds from "../../data/now/kinds.json";
 import { getBooks } from "./books";
 import { readItems } from "./data-files";
 import { arrange } from "./items";
+import { getMovies } from "./movies";
 import { getSection } from "./site";
 import type { Item, Now, NowKind } from "./types";
 
+/** The kinds that come from outside apps. Any other has its items in data/now. */
+const sources: Record<string, () => Promise<Item[]>> = {
+  books: getBooks,
+  movies: getMovies,
+};
+
 function getItems(kind: string): Promise<Item[]> {
-  if (kind === "books") return getBooks();
-  return readItems(`now/${kind}`).then(arrange);
+  return sources[kind]?.() ?? readItems(`now/${kind}`).then(arrange);
 }
 
 /** A kind with nothing in it is left out. */

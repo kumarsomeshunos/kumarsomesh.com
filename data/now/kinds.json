@@ -7,11 +7,11 @@
     "allLabel": "All books"
   },
   "movies": {
-    "title": "Movies",
-    "singular": "Movie",
+    "title": "Movies and shows",
+    "singular": "Movie or show",
     "intro": "What I'm watching.",
-    "description": "Movies Somesh Kumar has watched recently, with a few notes on each.",
-    "allLabel": "All movies"
+    "description": "Movies and shows Somesh Kumar has watched recently, with a short description of each.",
+    "allLabel": "All movies and shows"
   },
   "music": {
     "title": "Music",

@@ -1,0 +1,82 @@
+const oneHour = 3600;
+/** A hung server has to fail in good time, so that builds don't wait for it. */
+const timeLimit = 20_000;
+
+export type JellyfinItem = {
+  Id: string;
+  Name: string;
+  Overview?: string;
+  ProductionYear?: number;
+  BackdropImageTags?: string[];
+  ProviderIds: { Imdb?: string };
+  UserData: { LastPlayedDate?: string };
+};
+
+type Episode = { SeriesId?: string; UserData: JellyfinItem["UserData"] };
+
+/** Needs JELLYFIN_URL, JELLYFIN_API_KEY and JELLYFIN_USER_ID. */
+async function ask(path: string, options: RequestInit) {
+  const response = await fetch(process.env.JELLYFIN_URL + path, {
+    ...options,
+    headers: {
+      Authorization: `MediaBrowser Token="${process.env.JELLYFIN_API_KEY}"`,
+    },
+    signal: AbortSignal.timeout(timeLimit),
+  }).catch((cause) => {
+    throw new Error("Jellyfin didn't answer", { cause });
+  });
+  // Pages that already exist stay online when this fails.
+  if (!response.ok) throw new Error(`Jellyfin answered ${response.status}`);
+  return response;
+}
+
+async function getItems<T>(filters: Record<string, string>): Promise<T[]> {
+  const query = new URLSearchParams({
+    userId: process.env.JELLYFIN_USER_ID ?? "",
+    recursive: "true",
+    ...filters,
+  });
+  const response = await ask(`/Items?${query}`, { next: { revalidate: oneHour } });
+  return (await response.json()).Items;
+}
+
+const isConnected = () => Boolean(process.env.JELLYFIN_API_KEY);
+
+export async function getWatchedMovies(): Promise<JellyfinItem[]> {
+  if (!isConnected()) return [];
+  return getItems({
+    includeItemTypes: "Movie",
+    filters: "IsPlayed",
+    fields: "Overview,ProviderIds",
+  });
+}
+
+/** Shows with at least one watched episode, dated by the latest one. */
+export async function getWatchedShows(): Promise<JellyfinItem[]> {
+  if (!isConnected()) return [];
+  const episodes = await getItems<Episode>({
+    includeItemTypes: "Episode",
+    filters: "IsPlayed",
+    sortBy: "DatePlayed",
+    enableImages: "false",
+  });
+  // Oldest first, so the latest episode of each show is the one that stays.
+  const latest = new Map(episodes.map((e) => [e.SeriesId, e.UserData]));
+  latest.delete(undefined);
+  if (latest.size === 0) return [];
+
+  const shows = await getItems<JellyfinItem>({
+    ids: [...latest.keys()].join(),
+    fields: "Overview,ProviderIds",
+  });
+  return shows.map((show) => ({ ...show, UserData: latest.get(show.Id)! }));
+}
+
+/** A wide picture from the movie or show, 1280 pixels across. */
+export async function getBackdrop(id: string): Promise<ArrayBuffer> {
+  const response = await ask(
+    `/Items/${id}/Images/Backdrop?maxWidth=1280&quality=80&format=Webp`,
+    { cache: "force-cache" },
+  );
+  return response.arrayBuffer();
+}
