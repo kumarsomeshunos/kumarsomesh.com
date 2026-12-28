@@ -11,7 +11,9 @@ export function arrange(items: Item[]): Item[] {
 }
 
 export function findItem(collection: Collection, slug: string): Item {
-  return collection.items.find((item) => item.slug === slug) ?? notFound();
+  // Letters such as Hindi ones arrive encoded in an address.
+  const wanted = decodeURIComponent(slug);
+  return collection.items.find((item) => item.slug === wanted) ?? notFound();
 }
 
 /** The item's full text as HTML. */
