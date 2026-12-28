@@ -37,9 +37,9 @@ export function pageMetadata(page: SectionInfo): Metadata {
   return build(page);
 }
 
-export function itemMetadata(item: Item): Metadata {
+export function itemMetadata(section: SectionInfo, item: Item): Metadata {
   return build({
-    title: item.title,
+    title: `${item.title} | ${section.title}`,
     description: item.description ?? item.summary,
     path: item.path,
     image: {
