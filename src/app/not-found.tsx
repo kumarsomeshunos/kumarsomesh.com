@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Intro } from "@/components/Intro";
+import { site } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Page not found" };
+const { title, text, link } = site.notFound;
+
+export const metadata: Metadata = { title };
 
 export default function NotFound() {
   return (
-    <Intro title="Page not found" text="There's nothing at this address.">
+    <Intro title={title} text={text}>
       <p>
-        <Link href="/">Back to the homepage</Link>
+        <Link href="/">{link}</Link>
       </p>
     </Intro>
   );

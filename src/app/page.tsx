@@ -4,8 +4,7 @@ import { CollectionCards } from "@/components/CollectionCards";
 import { Intro } from "@/components/Intro";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
-import { site } from "@data/site";
-import { getCollection, getNow } from "@/lib/content";
+import { getCollection, getNow, site } from "@/lib/content";
 import { homeMetadata } from "@/lib/metadata";
 import { person } from "@/lib/structured-data";
 
@@ -46,11 +45,13 @@ export default async function HomePage() {
           {now.kinds.map((kind) => {
             const [latest] = kind.items;
             return (
-              <Card
-                key={kind.slug}
-                item={latest}
-                label={kind.singular}
-              />
+              latest && (
+                <Card
+                  key={kind.slug}
+                  item={latest}
+                  label={kind.singular}
+                />
+              )
             );
           })}
         </Cards>

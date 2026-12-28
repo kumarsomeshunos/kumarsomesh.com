@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { site } from "@data/site";
-import { getCollection, getNow } from "@/lib/content";
+import { getCollection, getNow, site } from "@/lib/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = await getNow();

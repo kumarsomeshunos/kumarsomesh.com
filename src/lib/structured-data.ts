@@ -1,4 +1,4 @@
-import { site } from "@data/site";
+import { site } from "@/lib/content";
 import type { Item, SectionInfo } from "@/lib/types";
 
 const absolute = (path: string) => new URL(path, site.url).href;

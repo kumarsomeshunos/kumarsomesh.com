@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SkipLink } from "@/components/SkipLink";
-import { site } from "@data/site";
+import { site } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {

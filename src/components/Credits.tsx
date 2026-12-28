@@ -1,4 +1,4 @@
-import { site } from "@data/site";
+import { site } from "@/lib/content";
 import type { Item } from "@/lib/types";
 
 const list = new Intl.ListFormat("en");

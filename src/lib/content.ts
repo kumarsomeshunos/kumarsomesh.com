@@ -1,11 +1,32 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
-import { nowInfo, nowKinds, sections } from "@data/sections";
-import type { Collection, Details, Item, Now, NowKind } from "./types";
+import nowKinds from "../../data/now/kinds.json";
+import sections from "../../data/sections.json";
+import shareImage from "../../data/share.png";
+import siteDetails from "../../data/site.json";
+import type {
+  Collection,
+  Details,
+  Item,
+  Now,
+  NowKind,
+  SectionInfo,
+} from "./types";
 
-// The only file that knows where the content comes from. Pages wait for these
-// functions, so a section can move to an API later without changing any page.
+// The data folder is the site's database, and this is the only file that knows its
+// layout. Pages wait for these functions, so a section can move to an API later
+// without changing any page.
+
+export const site = {
+  ...siteDetails,
+  shareImage: {
+    url: shareImage.src,
+    width: shareImage.width,
+    height: shareImage.height,
+    alt: siteDetails.shareImageAlt,
+  },
+};
 
 const dataFolder = path.join(process.cwd(), "data");
 
@@ -15,13 +36,35 @@ const monthAndYear = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+// These files are edited by hand, so a mistake should name the file it is in.
+async function readJson<T>(file: string): Promise<T> {
+  const text = await readFile(path.join(dataFolder, file), "utf8");
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`data/${file} is not valid JSON`, { cause: error });
+  }
+}
+
+function requireFields<T>(entry: T, fields: (keyof T)[], place: string) {
+  for (const field of fields) {
+    if (!entry[field]) {
+      throw new Error(`data/${place} needs "${String(field)}"`);
+    }
+  }
+}
+
 async function readItem(section: string, slug: string): Promise<Item> {
   const folder = `${section}/${slug}`;
-  const [json, image] = await Promise.all([
-    readFile(path.join(dataFolder, folder, "details.json"), "utf8"),
+  const [details, image] = await Promise.all([
+    readJson<Details>(`${folder}/details.json`),
     getImage(folder, "thumbnail.webp"),
   ]);
-  const details: Details = JSON.parse(json);
+  requireFields(
+    details,
+    ["title", "date", "summary", "imageAlt"],
+    `${folder}/details.json`,
+  );
 
   return {
     ...details,
@@ -48,10 +91,16 @@ async function readItems(section: string): Promise<Item[]> {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
-export type CollectionName = keyof typeof sections;
+type SectionName = keyof typeof sections;
+
+export function getSection(name: SectionName): SectionInfo {
+  return { ...sections[name], path: `/${name}` };
+}
+
+type CollectionName = "projects" | "videos" | "blogs";
 
 export async function getCollection(name: CollectionName): Promise<Collection> {
-  return { ...sections[name], items: await readItems(name) };
+  return { ...getSection(name), items: await readItems(name) };
 }
 
 export async function getNow(): Promise<Now> {
@@ -59,10 +108,11 @@ export async function getNow(): Promise<Now> {
     Object.entries(nowKinds).map(async ([slug, info]) => ({
       ...info,
       slug,
+      path: `/now/${slug}`,
       items: await readItems(`now/${slug}`),
     })),
   );
-  return { ...nowInfo, kinds };
+  return { ...getSection("now"), kinds };
 }
 
 export async function getNowKind(slug: string): Promise<NowKind> {

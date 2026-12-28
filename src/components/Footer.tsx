@@ -1,11 +1,11 @@
-import { site } from "@data/site";
+import { site } from "@/lib/content";
 import styles from "./Footer.module.css";
 
 export function Footer() {
   return (
     <footer className={styles.footer}>
       <p>
-        Say hi at <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.footer} <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
       <p className={styles.links}>
         {Object.entries(site.links).map(([name, href]) => (

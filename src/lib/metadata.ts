@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@data/site";
+import { site } from "@/lib/content";
 import type { Item, SectionInfo } from "@/lib/types";
 
 type Page = {

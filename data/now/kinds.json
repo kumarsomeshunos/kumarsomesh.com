@@ -1,0 +1,30 @@
+{
+  "books": {
+    "title": "Books",
+    "singular": "Book",
+    "intro": "What I'm reading.",
+    "description": "Books Somesh Kumar is reading now or has read recently, with a few notes on each.",
+    "allLabel": "All books"
+  },
+  "movies": {
+    "title": "Movies",
+    "singular": "Movie",
+    "intro": "What I'm watching.",
+    "description": "Movies Somesh Kumar has watched recently, with a few notes on each.",
+    "allLabel": "All movies"
+  },
+  "music": {
+    "title": "Music",
+    "singular": "Music",
+    "intro": "What I'm listening to.",
+    "description": "Music Somesh Kumar is listening to at the moment, with a few notes on each album.",
+    "allLabel": "All music"
+  },
+  "games": {
+    "title": "Games",
+    "singular": "Game",
+    "intro": "What I'm playing.",
+    "description": "Games Somesh Kumar is playing now or has finished recently, with a few notes on each.",
+    "allLabel": "All games"
+  }
+}
