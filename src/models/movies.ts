@@ -1,7 +1,7 @@
 import words from "../../data/now/movies.json";
 import { escapeMarkdown, formatMonth, toSlug } from "@/lib/format";
 import {
-  getBackdrop,
+  getPoster,
   getWatchedMovies,
   getWatchedShows,
   type JellyfinItem,
@@ -9,7 +9,7 @@ import {
 import { arrange } from "./items";
 import type { Item } from "./types";
 
-/** Watched movies and shows come only from Jellyfin. One without a picture is left out. */
+/** Watched movies and shows come only from Jellyfin. One without a poster is left out. */
 export async function getMovies(): Promise<Item[]> {
   const [movies, shows] = await Promise.all([getWatchedMovies(), getWatchedShows()]);
   return arrange([
@@ -19,18 +19,18 @@ export async function getMovies(): Promise<Item[]> {
 }
 
 /**
- * The picture for one movie or show. The site passes these on itself, so that
+ * The poster for one movie or show. The site passes these on itself, so that
  * the address of the Jellyfin server never appears on a page.
  */
-export async function getMoviePicture(slug: string): Promise<ArrayBuffer | undefined> {
+export async function getMoviePoster(slug: string): Promise<ArrayBuffer | undefined> {
   const all = await Promise.all([getWatchedMovies(), getWatchedShows()]);
   const wanted = decodeURIComponent(slug);
   const found = all.flat().find((item) => getSlug(item) === wanted);
-  return found && getBackdrop(found.Id);
+  return found && getPoster(found);
 }
 
-function isComplete({ BackdropImageTags, UserData }: JellyfinItem) {
-  return Boolean(BackdropImageTags?.length && UserData.LastPlayedDate);
+function isComplete({ ImageTags, UserData }: JellyfinItem) {
+  return Boolean(ImageTags?.Primary && UserData.LastPlayedDate);
 }
 
 /** The year tells remakes apart, and a movie from a show with the same name. */
@@ -52,8 +52,9 @@ function toItem(item: JellyfinItem, kind: string): Item {
     label: `${words.watched} ${formatMonth(date)}`,
     summary: [kind, ProductionYear].filter(Boolean).join(", "),
     description: Overview || undefined,
-    imageAlt: `${words.picture} ${Name}.`,
-    image: { src: `${path}/picture`, width: 1280, height: 720 },
+    imageAlt: `${words.poster} ${Name}.`,
+    image: { src: `${path}/poster`, width: 500, height: 750 },
+    wholeImage: true,
     // Amplify only resizes files from the build and pictures on other sites.
     imageAsIs: true,
     links: ProviderIds.Imdb

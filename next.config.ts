@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "assets.hardcover.app" },
       {
         protocol: "https",
-        hostname: "**.steamstatic.com",
+        hostname: "shared.akamai.steamstatic.com",
         pathname: "/store_item_assets/**",
       },
     ],

@@ -12,8 +12,14 @@ export type SteamGame = {
 };
 
 export type StorePage = {
-  short_description: string;
-  screenshots?: { path_full: string }[];
+  appid: number;
+  basic_info?: { short_description?: string };
+  assets?: {
+    /** Where the game's pictures are, with a gap for the file name. */
+    asset_url_format: string;
+    library_capsule?: string;
+    library_capsule_2x?: string;
+  };
 };
 
 async function ask(url: string, revalidate: number) {
@@ -47,14 +53,26 @@ export async function getPlayedGames(): Promise<SteamGame[]> {
   return games.filter(({ playtime_forever }) => playtime_forever > 0);
 }
 
-/**
- * A game's page in the Steam store, if it still has one. Checked once a week:
- * it rarely changes, and Steam limits how often it can be asked for.
- */
-export async function getStorePage(id: number): Promise<StorePage | undefined> {
-  const answer = await ask(
-    `https://store.steampowered.com/api/appdetails?appids=${id}&l=english`,
+/** What the Steam store says about each game, checked once a week as it rarely changes. */
+export async function getStorePages(ids: number[]): Promise<StorePage[]> {
+  const query = JSON.stringify({
+    ids: ids.map((appid) => ({ appid })),
+    context: { language: "english", country_code: "US" },
+    data_request: { include_assets: true, include_basic_info: true },
+  });
+  const { response } = await ask(
+    `https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json=${encodeURIComponent(query)}`,
     oneWeek,
   );
-  return answer?.[id]?.data;
+  return response.store_items ?? [];
+}
+
+/** The address of a game's poster, 600 by 900 pixels when there is one that size. */
+export function getPosterUrl({ assets }: StorePage): string | undefined {
+  const file = assets?.library_capsule_2x ?? assets?.library_capsule;
+  return (
+    file &&
+    "https://shared.akamai.steamstatic.com/store_item_assets/" +
+      assets!.asset_url_format.replace("${FILENAME}", file)
+  );
 }

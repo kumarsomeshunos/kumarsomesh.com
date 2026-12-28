@@ -7,7 +7,7 @@ export type JellyfinItem = {
   Name: string;
   Overview?: string;
   ProductionYear?: number;
-  BackdropImageTags?: string[];
+  ImageTags?: { Primary?: string };
   ProviderIds: { Imdb?: string };
   UserData: { LastPlayedDate?: string };
 };
@@ -72,10 +72,13 @@ export async function getWatchedShows(): Promise<JellyfinItem[]> {
   return shows.map((show) => ({ ...show, UserData: latest.get(show.Id)! }));
 }
 
-/** A wide picture from the movie or show, 1280 pixels across. */
-export async function getBackdrop(id: string): Promise<ArrayBuffer> {
+/**
+ * Large enough to stay sharp on the page for one movie or show. The tag changes
+ * with the poster, so a new one is noticed.
+ */
+export async function getPoster({ Id, ImageTags }: JellyfinItem): Promise<ArrayBuffer> {
   const response = await ask(
-    `/Items/${id}/Images/Backdrop?maxWidth=1280&quality=80&format=Webp`,
+    `/Items/${Id}/Images/Primary?tag=${ImageTags?.Primary}&maxWidth=500&quality=80&format=Webp`,
     { cache: "force-cache" },
   );
   return response.arrayBuffer();
