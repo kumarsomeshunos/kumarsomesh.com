@@ -16,11 +16,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { kind, slug } = await params;
   const collection = await getNowKind(kind);
-  return itemMetadata(collection, findItem(collection, slug));
+  return itemMetadata(findItem(collection, slug));
 }
 
 export default async function NowItemPage({ params }: Props) {
   const { kind, slug } = await params;
   const collection = await getNowKind(kind);
-  return <ItemPage item={findItem(collection, slug)} collection={collection} />;
+  return <ItemPage item={findItem(collection, slug)} section={collection} />;
 }

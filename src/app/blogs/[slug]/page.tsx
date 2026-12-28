@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const collection = await getCollection("blogs");
-  return itemMetadata(collection, findItem(collection, slug));
+  return itemMetadata(findItem(collection, slug));
 }
 
 export default async function BlogPage({ params }: Props) {
@@ -26,8 +26,8 @@ export default async function BlogPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={blogPosting(collection, post)} />
-      <ItemPage item={post} collection={collection} />
+      <JsonLd data={blogPosting(post)} />
+      <ItemPage item={post} section={collection} />
     </>
   );
 }

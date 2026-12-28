@@ -1,5 +1,5 @@
-import { site } from "@/content/site";
-import type { Collection, Item } from "@/content/types";
+import { site } from "@data/site";
+import type { Item, SectionInfo } from "@/lib/types";
 
 const absolute = (path: string) => new URL(path, site.url).href;
 
@@ -19,11 +19,11 @@ export const person = {
   ],
 };
 
-export function breadcrumbs(collection: Collection, item: Item) {
+export function breadcrumbs(section: SectionInfo, item: Item) {
   const trail = [
     { name: "Home", path: "/" },
-    { name: collection.title, path: collection.path },
-    { name: item.title, path: `${collection.path}/${item.slug}` },
+    { name: section.title, path: section.path },
+    { name: item.title, path: item.path },
   ];
 
   return {
@@ -38,14 +38,16 @@ export function breadcrumbs(collection: Collection, item: Item) {
   };
 }
 
-export function blogPosting(collection: Collection, post: Item) {
+export function blogPosting(post: Item) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.summary,
-    image: absolute(post.image),
-    url: absolute(`${collection.path}/${post.slug}`),
+    image: absolute(post.image.src),
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    url: absolute(post.path),
     author,
   };
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
-import type { Collection, Item } from "@/content/types";
+import { site } from "@data/site";
+import type { Item, SectionInfo } from "@/lib/types";
 
 type Page = {
   title: string;
@@ -33,15 +33,20 @@ export const homeMetadata: Metadata = {
   title: { absolute: homeTitle },
 };
 
-export function pageMetadata(page: Omit<Collection, "items">): Metadata {
+export function pageMetadata(page: SectionInfo): Metadata {
   return build(page);
 }
 
-export function itemMetadata(collection: Collection, item: Item): Metadata {
+export function itemMetadata(item: Item): Metadata {
   return build({
     title: item.title,
-    description: item.summary,
-    path: `${collection.path}/${item.slug}`,
-    image: { url: item.image, width: 960, height: 600, alt: item.imageAlt },
+    description: item.description ?? item.summary,
+    path: item.path,
+    image: {
+      url: item.image.src,
+      width: item.image.width,
+      height: item.image.height,
+      alt: item.imageAlt,
+    },
   });
 }

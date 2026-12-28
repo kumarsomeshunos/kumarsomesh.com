@@ -22,3 +22,9 @@
     padding-top: 40px;
   }
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}

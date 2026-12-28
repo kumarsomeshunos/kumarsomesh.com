@@ -1,11 +1,11 @@
 import Link from "next/link";
-import type { Item } from "@/content/types";
+import { photoSizes } from "@/lib/photo-sizes";
+import type { Item } from "@/lib/types";
 import styles from "./Card.module.css";
 import { Photo } from "./Photo";
 
 type Props = {
   item: Item;
-  href: string;
   label?: string;
   heading?: "h2" | "h3";
   /** Load the photo straight away instead of when it scrolls into view. */
@@ -14,7 +14,6 @@ type Props = {
 
 export function Card({
   item,
-  href,
   label = item.label,
   heading: Heading = "h3",
   eager,
@@ -24,11 +23,11 @@ export function Card({
       <Photo
         src={item.image}
         alt="" // The title next to it already names the link.
-        sizes="(max-width: 600px) 104px, 244px"
+        sizes={photoSizes.card}
         loading={eager ? "eager" : "lazy"}
       />
       <Heading>
-        <Link href={href}>{item.title}</Link>
+        <Link href={item.path}>{item.title}</Link>
       </Heading>
       <p>{label}</p>
       <p>{item.summary}</p>

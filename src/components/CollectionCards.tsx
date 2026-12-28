@@ -1,4 +1,4 @@
-import type { Collection } from "@/content/types";
+import type { Collection } from "@/lib/types";
 import { Card } from "./Card";
 import { Cards } from "./Cards";
 
@@ -18,7 +18,6 @@ export function CollectionCards({ collection, limit, heading, eager }: Props) {
         <Card
           key={item.slug}
           item={item}
-          href={`${collection.path}/${item.slug}`}
           heading={heading}
           eager={eager && index < 3}
         />

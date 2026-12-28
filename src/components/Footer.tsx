@@ -1,4 +1,4 @@
-import { site } from "@/content/site";
+import { site } from "@data/site";
 import styles from "./Footer.module.css";
 
 export function Footer() {

@@ -1,4 +1,4 @@
-import type { Collection } from "@/content/types";
+import type { Collection } from "@/lib/types";
 import { CollectionCards } from "./CollectionCards";
 import { Intro } from "./Intro";
 

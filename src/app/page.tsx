@@ -4,7 +4,7 @@ import { CollectionCards } from "@/components/CollectionCards";
 import { Intro } from "@/components/Intro";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
-import { site } from "@/content/site";
+import { site } from "@data/site";
 import { getCollection, getNow } from "@/lib/content";
 import { homeMetadata } from "@/lib/metadata";
 import { person } from "@/lib/structured-data";
@@ -49,7 +49,6 @@ export default async function HomePage() {
               <Card
                 key={kind.slug}
                 item={latest}
-                href={`${kind.path}/${latest.slug}`}
                 label={kind.singular}
               />
             );
