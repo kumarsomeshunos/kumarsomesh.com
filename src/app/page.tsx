@@ -3,7 +3,7 @@ import { Intro } from "@/components/shared/Intro";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Section } from "@/components/shared/Section";
 import { homeMetadata } from "@/lib/metadata";
-import { person } from "@/lib/structured-data";
+import { profile } from "@/lib/structured-data";
 import { getHomeSections } from "@/models/home";
 import { site } from "@/models/site";
 
@@ -14,7 +14,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={person} />
+      <JsonLd data={profile} />
       <Intro title={site.greeting} text={site.intro} />
       {sections.map((section, index) => (
         <Section

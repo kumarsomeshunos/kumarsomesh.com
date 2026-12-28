@@ -5,17 +5,26 @@ const absolute = (path: string) => new URL(path, site.url).href;
 
 const author = {
   "@type": "Person",
+  "@id": absolute("/#person"),
   name: site.name,
+  alternateName: site.otherNames,
+  description: site.intro,
   url: site.url,
   jobTitle: site.jobTitle,
   sameAs: site.socialLinks.map(({ href }) => href),
 };
 
-export const person = {
+/** For the homepage: whose site this is, and what search engines should call it. */
+export const profile = {
   "@context": "https://schema.org",
   "@graph": [
-    author,
-    { "@type": "WebSite", name: site.name, url: site.url },
+    { "@type": "ProfilePage", url: site.url, mainEntity: author },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      alternateName: [...site.otherNames, new URL(site.url).hostname],
+      url: site.url,
+    },
   ],
 };
 
