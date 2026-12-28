@@ -79,3 +79,12 @@ export type NowKind = Collection & {
 };
 
 export type Now = SectionInfo & { kinds: NowKind[] };
+
+/** What a visitor writes in the contact form. */
+export type Message = { name: string; email: string; message: string };
+
+/** What happened to the form. The message comes back when it has to be sent again. */
+export type FormState = {
+  result?: "sent" | "invalid" | "failed";
+  message?: Message;
+};

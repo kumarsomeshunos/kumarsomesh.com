@@ -1,0 +1,47 @@
+.form {
+  display: grid;
+  max-width: 480px;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.form label {
+  display: grid;
+  gap: 4px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  /* Phones zoom in on anything smaller than 16px. */
+  font: 16px/1.5 var(--sans);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  justify-self: start;
+  padding: 8px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #f1f3f6;
+}
+
+/* Only spam programs find this field. */
+.form .trap {
+  display: none;
+}
