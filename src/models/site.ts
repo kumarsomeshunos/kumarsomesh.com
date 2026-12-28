@@ -1,6 +1,7 @@
 import contactPage from "../../data/contact.json";
 import footerLinks from "../../data/footer-links.json";
 import navigation from "../../data/navigation.json";
+import notification from "../../data/notification.json";
 import quotes from "../../data/quotes.json";
 import sections from "../../data/sections.json";
 import shareImage from "../../data/share.png";
@@ -17,6 +18,7 @@ export const site = {
     height: shareImage.height,
     alt: siteDetails.shareImageAlt,
   },
+  notification,
   navigation: checkList("navigation.json", navigation, ["label", "href"]),
   footerLinks: checkList("footer-links.json", footerLinks, ["label", "href"]),
   socialLinks: checkList("social-links.json", socialLinks, ["label", "href"]),
