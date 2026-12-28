@@ -3,12 +3,12 @@
   max-height: calc(100% - 48px);
   padding: 0;
   border: 1px solid var(--ink);
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
 }
 
 .popup::backdrop {
-  background: rgb(27 34 48 / 45%);
+  background: light-dark(rgb(27 34 48 / 45%), rgb(0 0 0 / 65%));
 }
 
 .content {
@@ -25,6 +25,9 @@
   max-width: 100%;
   margin-bottom: 14px;
   border: 0;
+  /* Dark logos on a clear background stay readable in dark mode. */
+  box-shadow: 0 0 0 12px #fff;
+  background: #fff;
 }
 
 .content h2 {
@@ -40,7 +43,7 @@
 }
 
 .content a:hover {
-  background: #f1f3f6;
+  background: var(--soft);
 }
 
 .content button {

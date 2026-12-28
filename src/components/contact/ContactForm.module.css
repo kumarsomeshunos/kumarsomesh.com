@@ -16,7 +16,7 @@
   padding: 8px 10px;
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   /* Phones zoom in on anything smaller than 16px. */
   font: 16px/1.5 var(--sans);
@@ -31,14 +31,14 @@
   padding: 8px 22px;
   border: 1px solid var(--ink);
   border-radius: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
 
 .form button:hover {
-  background: #f1f3f6;
+  background: var(--soft);
 }
 
 /* Only spam programs find this field. */

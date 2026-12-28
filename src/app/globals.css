@@ -1,9 +1,25 @@
+/* Each colour has a light and a dark value. The page follows the visitor's device
+   until they pick one with the button in the menu. */
 :root {
-  --ink: #1b2230;
-  --muted: #566074;
-  --link: #1f63c4;
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #14181f);
+  --soft: light-dark(#f1f3f6, #222935);
+  --ink: light-dark(#1b2230, #dfe4ec);
+  --muted: light-dark(#566074, #a0aabb);
+  --link: light-dark(#1f63c4, #86b3f7);
   --serif: Georgia, serif;
   --sans: Verdana, Geneva, sans-serif;
+}
+
+/* Only on screens, so that pages always print dark on white. */
+@media screen {
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
 }
 
 /* Keeps whatever the keyboard or a link jumps to clear of the sticky menu. */
@@ -25,7 +41,7 @@ body {
   max-width: 820px;
   margin: 0 auto;
   padding: 18px 24px 44px;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   font: 14px/1.65 var(--sans);
 }

@@ -3,6 +3,7 @@ import type { Site } from "@/models/site";
 import styles from "./Header.module.css";
 import { NavLink } from "./NavLink";
 import { Notification } from "./Notification";
+import { ThemeButton } from "./ThemeButton";
 
 export function Header({ site }: { site: Site }) {
   return (
@@ -18,6 +19,7 @@ export function Header({ site }: { site: Site }) {
               {label}
             </NavLink>
           ))}
+          <ThemeButton label={site.themeButton} />
         </nav>
       </div>
     </header>

@@ -1,0 +1,22 @@
+/* A half filled circle. The space around it makes it easy to tap. */
+.button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -2px -5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  align-self: center;
+  cursor: pointer;
+}
+
+.button::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(to right, var(--ink) 50%, transparent 50%);
+}

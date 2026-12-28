@@ -3,7 +3,7 @@
   top: 6px;
   z-index: 1;
   padding: 2px 8px;
-  background: #fff;
+  background: var(--paper);
 }
 
 .skip:not(:focus) {
