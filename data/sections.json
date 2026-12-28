@@ -22,5 +22,11 @@
     "intro": "What I'm reading, watching, listening to and playing.",
     "description": "The books, movies, music and games Somesh Kumar is enjoying at the moment.",
     "allLabel": "Everything lately"
+  },
+  "quotes": {
+    "title": "Quotes",
+    "intro": "Lines I like.",
+    "description": "Quotes Somesh Kumar likes, from books, films, shows and people.",
+    "allLabel": "All quotes"
   }
 }

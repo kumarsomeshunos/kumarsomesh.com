@@ -11,6 +11,7 @@ import type {
   Item,
   Now,
   NowKind,
+  Quote,
   SectionInfo,
 } from "./types";
 
@@ -113,6 +114,15 @@ export async function getNow(): Promise<Now> {
     })),
   );
   return { ...getSection("now"), kinds };
+}
+
+/** Quotes keep the order they have in the file. */
+export async function getQuotes(): Promise<SectionInfo & { items: Quote[] }> {
+  const items = await readJson<Quote[]>("quotes.json");
+  items.forEach((quote, index) =>
+    requireFields(quote, ["text", "author"], `quotes.json, quote ${index + 1}`),
+  );
+  return { ...getSection("quotes"), items };
 }
 
 export async function getNowKind(slug: string): Promise<NowKind> {

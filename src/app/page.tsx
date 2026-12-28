@@ -3,19 +3,21 @@ import { Cards } from "@/components/Cards";
 import { CollectionCards } from "@/components/CollectionCards";
 import { Intro } from "@/components/Intro";
 import { JsonLd } from "@/components/JsonLd";
+import { Quotes } from "@/components/Quotes";
 import { Section } from "@/components/Section";
-import { getCollection, getNow, site } from "@/lib/content";
+import { getCollection, getNow, getQuotes, site } from "@/lib/content";
 import { homeMetadata } from "@/lib/metadata";
 import { person } from "@/lib/structured-data";
 
 export const metadata = homeMetadata;
 
 export default async function HomePage() {
-  const [projects, videos, blogs, now] = await Promise.all([
+  const [projects, videos, blogs, now, quotes] = await Promise.all([
     getCollection("projects"),
     getCollection("videos"),
     getCollection("blogs"),
     getNow(),
+    getQuotes(),
   ]);
 
   return (
@@ -55,6 +57,13 @@ export default async function HomePage() {
             );
           })}
         </Cards>
+      </Section>
+
+      <Section
+        title={quotes.title}
+        more={{ text: quotes.allLabel, href: quotes.path }}
+      >
+        <Quotes quotes={quotes.items.slice(0, 3)} />
       </Section>
     </>
   );

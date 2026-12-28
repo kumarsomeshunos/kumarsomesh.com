@@ -45,6 +45,8 @@ export type SectionInfo = {
   allLabel: string;
 };
 
+export type Quote = { text: string; author: string };
+
 export type Collection = SectionInfo & { items: Item[] };
 
 export type NowKind = Collection & {

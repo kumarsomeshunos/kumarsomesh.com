@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getCollection, getNow, site } from "@/lib/content";
+import { getCollection, getNow, getQuotes, site } from "@/lib/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = await getNow();
+  const [now, quotes] = await Promise.all([getNow(), getQuotes()]);
   const collections = await Promise.all([
     getCollection("projects"),
     getCollection("videos"),
@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: { path: string; date?: string }[] = [
     { path: "/" },
     { path: now.path },
+    { path: quotes.path },
     ...[...collections, ...now.kinds].flatMap(({ path, items }) => [
       { path },
       ...items.map((item) => ({

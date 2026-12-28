@@ -3,7 +3,7 @@ import { getSection, site } from "@/lib/content";
 import styles from "./Header.module.css";
 import { NavLink } from "./NavLink";
 
-const menu = ["projects", "videos", "blogs", "now"] as const;
+const menu = ["projects", "videos", "blogs", "now", "quotes"] as const;
 
 export function Header() {
   return (
