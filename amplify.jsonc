@@ -1,0 +1,11 @@
+{
+  "name": "kumarsomesh-com",
+  "deploy": {
+    "install": "npm ci",
+    // Stays on 1.1.0 because 1.1.1 writes routing rules that Amplify refuses:
+    // https://github.com/aws-amplifygen3/amplifygen3/issues/229
+    // The fix is merged. Move to the first version after 1.1.1.
+    "build": "npx @aws-amplifygen3/adapter-nextjs@1.1.0",
+    "output_directory": ".amplify"
+  }
+}
