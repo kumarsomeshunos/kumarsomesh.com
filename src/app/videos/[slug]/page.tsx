@@ -1,3 +1,4 @@
+import { permanentRedirect } from "next/navigation";
 import { ItemPage } from "@/components/item/ItemPage";
 import { itemMetadata } from "@/lib/metadata";
 import { findItem, getHtml } from "@/models/items";
@@ -19,6 +20,10 @@ export async function generateMetadata({ params }: Props) {
 export default async function VideoPage({ params }: Props) {
   const { slug } = await params;
   const collection = await getVideos();
+  // The previous site used YouTube's id as the address.
+  const moved = collection.items.find(({ youtube }) => youtube === slug);
+  if (moved) permanentRedirect(moved.path);
+
   const item = findItem(collection, slug);
   return (
     <ItemPage item={item} section={collection} html={await getHtml(item)} />

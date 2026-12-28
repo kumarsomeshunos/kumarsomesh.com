@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Addresses from the previous site that have a page like them here.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/books/:slug", destination: "/now/books", permanent: true },
+    ];
+  },
   images: {
     // Thumbnails of videos that have no folder in data yet, book covers, and games.
     remotePatterns: [
