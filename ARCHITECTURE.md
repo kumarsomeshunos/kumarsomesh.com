@@ -186,6 +186,9 @@ Kept in `.env`, which is never committed. The same values have to be set whereve
 | `HARDCOVER_API` | Shows books | No | No Books pages |
 | `RESEND_API_KEY` | Delivers contact form messages | For the form | The form asks people to email instead |
 | `GITHUB_TOKEN` | Raises GitHub's limit of 60 requests an hour, which a shared host can use up | No | Asks without a token |
+| `JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER_ID` | Movies and shows. Tested, not connected yet | No | Dummy movies |
+| `STEAM_API_KEY`, `STEAM_ID` | Games. Tested, not connected yet | No | Dummy games |
+| `LASTFM_API_KEY`, `LASTFM_USERNAME` | Music. Refused by Last.fm: the key's owner needs a Pro subscription (error 33) | No | Dummy music |
 | `YOUTUBE_API_KEY` | Shows new videos without adding a folder | No | Only the videos in `data/videos` show |
 
 ---
@@ -252,3 +255,4 @@ Not deployed. `npm run dev` for development; `npm run build` then `npm run start
 | 2026-12-28 | Added quotes and moved the remaining site text and the share picture into `data/`. |
 | 2026-12-28 | Added the 12 real videos and the YouTube connection. Menu, footer and social links now come from `data/`, and one random quote shows in the footer. |
 | 2026-12-28 | Split the code into models, services and views. Books now come from Hardcover. Added the contact page and form, updates page, notification banner, sticky menu and a home layout file. |
+| 2026-12-28 | Explained every key in `.env`. Tested the Jellyfin, Steam, Last.fm and GitHub keys: all work except Last.fm. |
