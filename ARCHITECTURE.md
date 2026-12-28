@@ -6,7 +6,7 @@
 
 ## Project Description
 
-Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast site with projects, videos, blogs and a Now section (books, movies, music and games). Every section has its own page, and so does every item in it. The footer shows a random quote on each visit.
+Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast site with projects, videos, blogs and a Now section (books, movies, music and games). Every section has its own page, and so does every item in it. An updates page lists every change to the site, a contact page has a form, and a banner in the menu bar shows a notification when there is one. The footer shows a random quote on each visit.
 
 ---
 
@@ -26,7 +26,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 | ----- | ------ | ------- | ----- |
 | Language | TypeScript | 5.9.3 | Strict mode |
 | Framework | Next.js (App Router) | 16.5.3 | Every page is built ahead of time |
-| UI | React | 19.3.1 | Server components, one client component (`NavLink`) |
+| UI | React | 19.3.1 | Server components, three client components (`NavLink`, `CloseButton`, `ContactForm`) |
 | Styling | Plain CSS and CSS modules | — | No CSS framework, system fonts only |
 | Content | JSON and Markdown files | — | In `data/` |
 | Runtime | Node.js | 20.9 or later | Built with 24 |
@@ -49,65 +49,93 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 
 ```
 .
-├── data/                     The site's database: all content
-│   ├── site.json             Name, intro, email, YouTube channel, footer words, page not found
+├── data/                     The site's own content: change it without touching code
+│   ├── site.json             Name, greeting, intro, email, YouTube channel, footer words, page not found
+│   ├── home.json             Homepage sections, their order and how many items each shows
 │   ├── sections.json         Title and short texts for each section
 │   ├── navigation.json       The menu, in this order
+│   ├── notification.json     The banner in the menu bar. No message, no banner
+│   ├── contact.json          Words on the contact page
+│   ├── updates.json          Words on the updates page, the GitHub repository, updates written by hand
 │   ├── footer-links.json     Links to other projects, in the footer
-│   ├── social-links.json     Social links, in the footer
-│   ├── quotes.json           Quotes for the footer (real)
+│   ├── social-links.json     Social links, in the footer and on the contact page
+│   ├── quotes.json           Quotes for the footer
 │   ├── share.png             Picture shown when the homepage is shared
-│   ├── projects/<slug>/      One folder per project (real)
-│   ├── blogs/<slug>/         One folder per post (real)
-│   ├── videos/<slug>/        One folder per video (real)
+│   ├── projects/<slug>/      One folder per project
+│   ├── blogs/<slug>/         One folder per post
+│   ├── videos/<slug>/        One folder per video
 │   ├── now/kinds.json        Title and short texts for books, movies, music, games
-│   └── now/<kind>/<slug>/    books, movies, music, games (dummy)
+│   ├── now/books.json        Words shown with each book. The books come from Hardcover
+│   └── now/<kind>/<slug>/    movies, music, games (dummy)
 │       ├── details.json      Title, date, summary, links and so on
 │       ├── content.md        The full text
-│       ├── thumbnail.webp    1280x800
+│       ├── thumbnail.webp    1280x800, or 1280x720 for videos
 │       └── *.webp            Images used in content.md
 └── src/
-    ├── app/                  Pages, sitemap, robots file, favicon, global styles
-    ├── components/           One component per file, styles beside it
-    └── lib/
-        ├── content.ts        The only file that reads data/
-        ├── youtube.ts        Asks YouTube for new videos
-        ├── markdown.ts       Markdown to HTML
-        ├── metadata.ts       Titles, descriptions, sharing details
-        ├── structured-data.ts  Descriptions for search engines
-        ├── photo-sizes.ts    How wide photos are drawn
-        └── types.ts
+    ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
+    ├── models/               Models: one file per kind of content, and types.ts
+    ├── services/             One file per outside app: youtube, hardcover, github, resend
+    ├── components/           Views: one component per file, styles beside it
+    │   ├── layout/           Header, notification, footer
+    │   ├── cards/            Cards and the pages made of them
+    │   ├── item/             The page for one item
+    │   ├── contact/          Contact form
+    │   ├── updates/          List of updates
+    │   └── shared/           Small parts used in several places
+    └── lib/                  Helpers: dates and text, Markdown, page titles, search data, photo sizes
 ```
 
 ---
 
 ## Architecture Overview
 
+The app follows MVC, mapped onto the folders Next.js expects:
+
 ```
-data/ ──> src/lib/content.ts ──> pages in src/app ──> components ──> static HTML
+data/ ─────────────┐
+                   ├──> src/models ──> src/app (pages) ──> src/components ──> HTML
+src/services ──────┘
+(outside apps)
 ```
 
-Everything happens during the build. `content.ts` reads the folders in `data/`, leaves out drafts and sorts by date, newest first. The pages pass items to components, and Next.js writes plain HTML files. Nothing is fetched when someone visits, except resized images.
+- **Controllers (`src/app`)** ask models for data and pass it to components. No data work happens here.
+- **Models (`src/models`)** turn data files and answers from services into the shapes in `types.ts`. Only models read `data/` and call services. The one exception is the contact form's action, a controller, which hands a checked message to `resend.ts`.
+- **Services (`src/services`)** talk to one outside app each and know nothing about the site.
+- **Views (`src/components`)** show what they are given. They import types from models, never data.
+- Code files stay under about 120 lines.
 
-Videos have a second source. When `YOUTUBE_API_KEY` is set, `youtube.ts` asks YouTube for the channel's newest 50 videos, at most once an hour. A video that has no folder in `data/videos` gets a card and a page of its own. If a folder has the same `youtube` id, the folder wins, so it can hold a better address, a longer write-up or `draft: true` to hide the video. If YouTube fails during a build, the build stops with an error.
+**Two kinds of content**
 
-To add an item, add a folder. Its name becomes the address. To add a quote or a link, add a line to its file.
+- **From `data/`:** changes show straight away with `npm run dev`. The finished site needs a new `npm run build`. A mistake in a file gives an error that names the file.
+- **From outside apps:** pages are built ahead of time with the answers in them. When someone visits more than an hour after the last check, the page is rebuilt in the background with new answers, and the next visitor gets it. Keys stay on the server.
 
-Changes in `data/` show straight away with `npm run dev`. The finished site needs a new `npm run build`. If a file has a mistake, the error names the file.
+**How each source joins in**
 
-A few things stay in the code: which sections exist, their order on the homepage, how many items the homepage shows, colours and fonts, the favicon, and small interface words such as "Skip to content", "Made with" and "Built with".
+- **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out. With no key or no books, the Books pages disappear.
+- **Videos** come from `data/videos` and, with a key, from YouTube. If a folder has the same `youtube` id as an upload, the folder wins, so it can hold a better address, a longer text or `draft: true` to hide the video.
+- **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. Commit messages are public on this page. The old site's 44 commits are kept in the file because they are no longer on GitHub.
+
+**To add content:** add a folder (its name becomes the address), or a line to a list file.
+
+**To connect another app:** write a service, then use it in that kind's model, as `books.ts` does. Pages and components stay the same.
+
+A few things stay in the code: colours and fonts, the favicon, and small interface words such as "Skip to content", "Made with" and "Built with".
 
 ---
 
 ## Data Models
 
-Defined in `src/lib/types.ts`.
+Defined in `src/models/types.ts`.
 
 - **Details:** what `details.json` holds. `title`, `date` (YYYY-MM-DD), `summary` and `imageAlt` are required. `label` replaces the date on screen. `draft: true` hides the item everywhere.
-- **Item:** Details plus its slug, folder, address and thumbnail.
+- **Item:** Details plus its slug, address and thumbnail. `wholeImage` shows a tall picture, such as a book cover, uncropped.
 - **Quote:** `text` and `author`, both required.
 - **Link:** `label` and `href`, both required. Used by the menu, footer links and social links.
-- **SectionInfo:** a section's address, title, intro and search description.
+- **Update:** `date` and `title`, both required, and `text` in Markdown.
+- **Notification:** `message`, `link` (`label` and `href`, can be empty) and `close`, the button's name for screen readers.
+- **Message:** what a visitor writes in the contact form. It is emailed and never stored.
+- **PageInfo:** a page's address, title, intro and search description.
+- **SectionInfo:** PageInfo plus the text of links back to the section.
 - **Collection:** SectionInfo plus its items.
 - **Now:** SectionInfo plus its kinds. Each **NowKind** is a Collection.
 
@@ -117,11 +145,14 @@ Defined in `src/lib/types.ts`.
 
 | Interface | Method/Signature | Purpose | Auth |
 | --------- | ---------------- | ------- | ---- |
-| `/` | Page | Homepage: the newest three of each section, one of each Now kind | None |
+| `/` | Page | Homepage, as laid out in `home.json` | None |
 | `/projects`, `/videos`, `/blogs` | Page | Everything in a section | None |
 | `/projects/<slug>`, `/videos/<slug>`, `/blogs/<slug>` | Page | One item | None |
 | `/now` | Page | Books, movies, music and games | None |
 | `/now/<kind>`, `/now/<kind>/<slug>` | Page | One kind, one item | None |
+| `/updates` | Page | Every change to the site, by day | None |
+| `/contact` | Page | Contact form, email and social links | None |
+| `sendMessage` | Server action | Checks the contact form and emails it | None, hidden field against spam |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
 
 Any other address returns a 404.
@@ -136,7 +167,10 @@ Any other address returns a 404.
 - **Official YouTube API.** Considered YouTube's public feed, which needs no key. It answered 503 for every channel on 2026-12-28, so the site can't rely on it.
 - **The random quote is picked in the browser.** The pages are built ahead of time, so a short script picks the quote before anything is drawn. Without JavaScript the first quote shows.
 - **Images inside the repository.** They used to load from Prismic, Prismock and Unsplash. Local copies are faster and can't disappear.
-- **One data access file.** Sections can move to an API one at a time without touching pages.
+- **MVC with services.** One data access file had grown to do every model's job. Splitting it keeps files short, and a section can move to an outside app without touching its page.
+- **Hardcover for books.** Considered Google Books, which is mainly a catalogue, and Goodreads, which has no API any more. Hardcover tracks reading status.
+- **Book descriptions are treated as plain text.** Anyone can edit them on Hardcover, so they can't be allowed to add HTML or links.
+- **Resend for the contact form.** One request with no new package, and a free plan. Its shared sender only delivers to the address the Resend account was made with.
 - **`marked` for Markdown.** Considered `react-markdown`, which brings in many more packages. `marked` has no dependencies and runs only during the build.
 - **Plain CSS.** Considered Tailwind. The design is small enough that a framework would add more than it saves.
 - **System fonts.** Georgia and Verdana need no download.
@@ -145,26 +179,30 @@ Any other address returns a 404.
 
 ## Environment Variables
 
-Kept in `.env.local`, which is never committed. The planned Now integrations will need keys too.
+Kept in `.env`, which is never committed. The same values have to be set wherever the site is hosted.
 
 | Variable | Purpose | Required | Default |
 | -------- | ------- | -------- | ------- |
+| `HARDCOVER_API` | Shows books | No | No Books pages |
+| `RESEND_API_KEY` | Delivers contact form messages | For the form | The form asks people to email instead |
+| `GITHUB_TOKEN` | Raises GitHub's limit of 60 requests an hour, which a shared host can use up | No | Asks without a token |
 | `YOUTUBE_API_KEY` | Shows new videos without adding a folder | No | Only the videos in `data/videos` show |
 
 ---
 
 ## External Integrations
 
-YouTube is ready and waits for a key. The others are planned for the Now section, replacing the dummy items:
+YouTube and Resend are ready and wait for a key. Jellyfin, Steam and Last.fm are planned for the Now section, replacing the dummy items:
 
 | Service | Purpose | Auth | Failure Mode |
 | ------- | ------- | ---- | ------------ |
+| Hardcover (GraphQL) | Books and covers | API key, can expire | Existing pages stay, a new build stops |
+| GitHub | Commits for the updates page | Optional token | Existing pages stay, a new build stops |
+| Resend | Contact form email | API key | The visitor is asked to email instead and keeps their text |
 | YouTube Data API v3 | New videos | API key | Existing pages stay, a new build stops |
 | Jellyfin (planned) | Movies and shows | To be decided | To be decided |
 | Steam (planned) | Games | To be decided | To be decided |
 | Last.fm (planned) | Music | To be decided | To be decided |
-
-Books are in the backlog, under Out of Scope.
 
 ---
 
@@ -182,8 +220,8 @@ Not deployed. `npm run dev` for development; `npm run build` then `npm run start
 
 ## Technical Debt
 
-- [ ] All Now items are dummy content. Replace them before the site goes live.
-- [ ] The YouTube connection was only tested with stand-in answers, because there is no key yet.
+- [ ] Movies, music and games are dummy content. Replace them before the site goes live.
+- [ ] The YouTube and Resend connections were only tested with stand-in answers, because there are no keys yet.
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
 - [ ] Four projects had another project's README as their text, so they show only their short description: genesis, portfolio-website, startup-weekend-jaipur, tedx-mu-jaipur.
@@ -201,7 +239,7 @@ Not deployed. `npm run dev` for development; `npm run build` then `npm run start
 
 ## Out of Scope
 
-- [ ] **Backlog: books source.** Google Books was the first idea. It can list a public shelf, but it is mainly a catalogue. Hardcover, which tracks reading status and has an API, is the suggested alternative. Not decided.
+- [ ] **Full-page banner.** Waiting for an example from the owner.
 
 ---
 
@@ -213,3 +251,4 @@ Not deployed. `npm run dev` for development; `npm run build` then `npm run start
 | 2026-12-28 | Moved all content into `data/`, added the real projects and posts with local images, and added these documents. |
 | 2026-12-28 | Added quotes and moved the remaining site text and the share picture into `data/`. |
 | 2026-12-28 | Added the 12 real videos and the YouTube connection. Menu, footer and social links now come from `data/`, and one random quote shows in the footer. |
+| 2026-12-28 | Split the code into models, services and views. Books now come from Hardcover. Added the contact page and form, updates page, notification banner, sticky menu and a home layout file. |
