@@ -1,0 +1,41 @@
+.card {
+  position: relative;
+}
+
+.card img {
+  margin-bottom: 9px;
+}
+
+.card h2,
+.card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.card p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Makes the whole card clickable, not just the title. */
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 600px) {
+  .card {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 14px;
+    align-items: start;
+  }
+
+  .card img {
+    grid-row: 1 / 4;
+    margin: 0;
+  }
+}
