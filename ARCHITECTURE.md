@@ -26,7 +26,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 | ----- | ------ | ------- | ----- |
 | Language | TypeScript | 5.9.3 | Strict mode |
 | Framework | Next.js (App Router) | 16.5.3 | Every page is built ahead of time |
-| UI | React | 19.3.1 | Server components, four client components (`NavLink`, `CloseButton`, `PopupDialog`, `ContactForm`) |
+| UI | React | 19.3.1 | Server components, five client components (`NavLink`, `ThemeButton`, `CloseButton`, `PopupDialog`, `ContactForm`) |
 | Styling | Plain CSS and CSS modules | — | No CSS framework, system fonts only |
 | Content | JSON and Markdown files | — | In `data/` |
 | Runtime | Node.js | 20.9 or later | Built with 24 |
@@ -51,7 +51,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 .
 ├── amplify.jsonc            How AWS Amplify builds the site
 ├── data/                     The site's own content: change it without touching code
-│   ├── site.json             Name, greeting, intro, email, YouTube channel, footer words, page not found
+│   ├── site.json             Name, greeting, intro, theme button label, email, YouTube channel, footer words, page not found
 │   ├── home.json             Homepage sections, their order and how many items each shows
 │   ├── sections.json         Title and short texts for each section
 │   ├── navigation.json       The menu, in this order
@@ -185,6 +185,7 @@ Any other address returns a 404.
 - **Pages for single books, movies, songs and games stay out of search** (`noindex`, not in the sitemap). Their text comes from other places, and Google prefers sites with original text. The lists themselves are in.
 - **Search data:** the homepage says whose site it is (`ProfilePage`, `Person`, `WebSite`), posts say who wrote them. No video data, because Google wants the video playing on the page and ours link to YouTube.
 - **Pictures in a text get a set width.** Without it the browser keeps no room for them, and the text jumps when they arrive.
+- **Dark mode is one list of colours.** Every colour in `globals.css` has a light and a dark value (`light-dark()`). The page follows the visitor's device until they press the half circle in the menu; the browser remembers that choice, and `ThemeScript` brings it back before anything is drawn. Pages always print in light. The pop-up picture sits on white, so dark logos stay readable.
 - **System fonts.** Georgia and Verdana need no download.
 
 ---
@@ -279,3 +280,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Added the history of the older website repositories to the updates page, back to September 2023. |
 | 2026-12-28 | Every thumbnail is now shown whole with a margin around it, like the posters. |
 | 2026-12-28 | Replaced the dummy albums with real songs, added a pop-up for Plan90, the top banner, a new favicon in the site's style, and better search data. Rewrote the small texts in the owner's voice, and cut the footer down to a quote, other projects and 42. Pages no longer move while they load. Tested every page on phone, tablet and desktop sizes. |
+| 2026-12-28 | Added dark mode, with a switch in the menu. |
