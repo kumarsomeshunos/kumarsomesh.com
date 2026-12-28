@@ -6,7 +6,7 @@
 
 ## Project Description
 
-Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast site with projects, videos, blogs and a Now section (books, movies, music and games). Every section has its own page, and so does every item in it. An updates page lists every change to the site, a contact page has a form, and a banner in the menu bar shows a notification when there is one. The footer shows a random quote on each visit.
+Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast site with projects, videos, blogs and a Now section (books, movies, music and games). Every section has its own page, and so does every item in it. An updates page lists every change to the site, a contact page has a form, and a banner in the menu bar shows a notification when there is one. A pop-up on the homepage can announce something, such as a new app. The footer shows a random quote on each visit.
 
 ---
 
@@ -16,7 +16,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 - **Type:** Web app (static website)
 - **Purpose:** Show Somesh Kumar's projects, videos, writing and current interests in one fast place
 - **Target Users:** Recruiters, clients, other developers and curious visitors
-- **Stage:** Live on Amplify, music still dummy
+- **Stage:** Live at kumarsomesh.com
 
 ---
 
@@ -26,7 +26,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 | ----- | ------ | ------- | ----- |
 | Language | TypeScript | 5.9.3 | Strict mode |
 | Framework | Next.js (App Router) | 16.5.3 | Every page is built ahead of time |
-| UI | React | 19.3.1 | Server components, three client components (`NavLink`, `CloseButton`, `ContactForm`) |
+| UI | React | 19.3.1 | Server components, four client components (`NavLink`, `CloseButton`, `PopupDialog`, `ContactForm`) |
 | Styling | Plain CSS and CSS modules | — | No CSS framework, system fonts only |
 | Content | JSON and Markdown files | — | In `data/` |
 | Runtime | Node.js | 20.9 or later | Built with 24 |
@@ -56,6 +56,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   ├── sections.json         Title and short texts for each section
 │   ├── navigation.json       The menu, in this order
 │   ├── notification.json     The banner in the menu bar. No message, no banner
+│   ├── popup.json, popup.webp   The pop-up on the homepage and its picture. No title, no pop-up
 │   ├── contact.json          Words on the contact page
 │   ├── updates.json          Words on the updates page, the GitHub repository, updates written by hand
 │   ├── footer-links.json     Links to other projects, in the footer
@@ -67,17 +68,17 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   ├── videos/<slug>/        One folder per video
 │   ├── now/kinds.json        Title and short texts for books, movies, music, games
 │   ├── now/books.json, movies.json, games.json   Words shown with each. The items come from outside apps
-│   └── now/music/<slug>/    Dummy albums, until music has a source
+│   └── now/music/<slug>/    Songs, copied from Last.fm on 2026-10-19
 │       ├── details.json      Title, date, summary, links and so on
 │       ├── content.md        The full text
-│       ├── thumbnail.webp    1280x800, or 1280x720 for videos
+│       ├── thumbnail.webp    1280x800, 1280x720 for videos, 500x500 for songs
 │       └── *.webp            Images used in content.md
 └── src/
     ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
     ├── models/               Models: one file per kind of content, and types.ts
     ├── services/             One file per outside app: youtube, hardcover, jellyfin, steam, github, resend
     ├── components/           Views: one component per file, styles beside it
-    │   ├── layout/           Header, notification, footer
+    │   ├── layout/           Header, notification, pop-up, footer
     │   ├── cards/            Cards and the pages made of them
     │   ├── item/             The page for one item
     │   ├── contact/          Contact form
@@ -137,6 +138,7 @@ Defined in `src/models/types.ts`.
 - **Link:** `label` and `href`, both required. Used by the menu, footer links and social links.
 - **Update:** `date` and `title`, both required, and `text` in Markdown.
 - **Notification:** `message`, `link` (`label` and `href`, can be empty) and `close`, the button's name for screen readers.
+- **Popup:** `title`, `text`, `imageAlt`, `link` (`label` and `href`) and `close`, the button's name for screen readers. Changing the title shows it again to everyone.
 - **Message:** what a visitor writes in the contact form. It is emailed and never stored.
 - **PageInfo:** a page's address, title, intro and search description.
 - **SectionInfo:** PageInfo plus the text of links back to the section.
@@ -159,6 +161,7 @@ Defined in `src/models/types.ts`.
 | `sendMessage` | Server action | Checks the contact form and emails it | None, hidden field against spam |
 | `/now/movies/[slug]/poster` | Image | A movie or show's poster, passed on from Jellyfin | None |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
+| `/about`, `/books/<slug>`, `/videos/<YouTube id>` | Redirect | Addresses of the previous site, sent to `/`, `/now/books` and the video's page | None |
 
 Any other address returns a 404.
 
@@ -178,6 +181,10 @@ Any other address returns a 404.
 - **Resend for the contact form.** One request with no new package, and a free plan. Its shared sender only delivers to the address the Resend account was made with.
 - **`marked` for Markdown.** Considered `react-markdown`, which brings in many more packages. `marked` has no dependencies and runs only during the build.
 - **Plain CSS.** Considered Tailwind. The design is small enough that a framework would add more than it saves.
+- **The pop-up shows once, only on the homepage.** Google warns that boxes covering a page can hurt its place in search, so it never covers the page someone came from a search to read, other than the homepage.
+- **Pages for single books, movies, songs and games stay out of search** (`noindex`, not in the sitemap). Their text comes from other places, and Google prefers sites with original text. The lists themselves are in.
+- **Search data:** the homepage says whose site it is (`ProfilePage`, `Person`, `WebSite`), posts say who wrote them. No video data, because Google wants the video playing on the page and ours link to YouTube.
+- **Pictures in a text get a set width.** Without it the browser keeps no room for them, and the text jumps when they arrive.
 - **System fonts.** Georgia and Verdana need no download.
 
 ---
@@ -200,7 +207,7 @@ Kept in `.env`, which is never committed. The same values have to be set whereve
 
 ## External Integrations
 
-YouTube and Resend are ready and wait for a key. Music has no source yet:
+YouTube and Resend are ready and wait for a key. Music is a copy until it has a source:
 
 | Service | Purpose | Auth | Failure Mode |
 | ------- | ------- | ---- | ------------ |
@@ -215,13 +222,13 @@ YouTube and Resend are ready and wait for a key. Music has no source yet:
 
 ## Testing Strategy
 
-No automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. Links and layout were checked by hand on 2026-12-28.
+No automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
 
 ---
 
 ## Deployment & Infrastructure
 
-AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. Live at https://kumarsomesh-com.amplify.app since 2026-12-28. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
+AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. Live at https://kumarsomesh.com, and at https://kumarsomesh-com.amplify.app, since 2026-12-28. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
 
 On this computer: `npm run dev` for development; `npm run build` then `npm run start` for the real thing.
 
@@ -229,7 +236,8 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 
 ## Technical Debt
 
-- [ ] Music is dummy content. Replace it before sharing the site widely.
+- [ ] www.kumarsomesh.com shows the site too instead of sending people to kumarsomesh.com. Every page names kumarsomesh.com as its real address, so search is fine, but a redirect in Amplify would be cleaner.
+- [ ] The songs are a copy and don't update by themselves.
 - [ ] `amplify.jsonc` holds Amplify's Next.js adapter at 1.1.0. Version 1.1.1 writes routing rules Amplify refuses, so the deploy step fails ([issue 229](https://github.com/aws-amplifygen3/amplifygen3/issues/229)). Move to the first version after 1.1.1.
 - [ ] The YouTube and Resend connections were only tested with stand-in answers, because there are no keys yet.
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
@@ -241,6 +249,7 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 
 ## Known Bugs
 
+- [ ] An address with a broken `%` code, such as `/projects/%zz`, gives a 500 error instead of a 404. It comes from Next.js, not from our code.
 - [ ] The AI agents video on YouTube promises a full guide at `/videos/ai-agents-simply-explained`. The page exists, but the guide is not on it yet.
 - [ ] Several older project links no longer work (domains that expired, repositories that are private or gone).
 - [ ] The Prismock write-up says its images are served by Prismock. They are now local copies.
@@ -249,7 +258,6 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 
 ## Out of Scope
 
-- [ ] **Full-page banner.** Waiting for an example from the owner.
 - [ ] **Backlog: music source.** Last.fm needs a Pro subscription. Other options are ListenBrainz, Spotify, or music played through Jellyfin.
 
 ---
@@ -270,3 +278,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Movies, shows and games now show their posters whole, like the book covers. |
 | 2026-12-28 | Added the history of the older website repositories to the updates page, back to September 2023. |
 | 2026-12-28 | Every thumbnail is now shown whole with a margin around it, like the posters. |
+| 2026-12-28 | Replaced the dummy albums with real songs, added a pop-up for Plan90, the top banner, a new favicon in the site's style, and better search data. Rewrote the small texts in the owner's voice, and cut the footer down to a quote, other projects and 42. Pages no longer move while they load. Tested every page on phone, tablet and desktop sizes. |
