@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import nowKinds from "../../data/now/kinds.json";
 import { getBooks } from "./books";
 import { readItems } from "./data-files";
+import { getGames } from "./games";
 import { arrange } from "./items";
 import { getMovies } from "./movies";
 import { getSection } from "./site";
@@ -11,6 +12,7 @@ import type { Item, Now, NowKind } from "./types";
 const sources: Record<string, () => Promise<Item[]>> = {
   books: getBooks,
   movies: getMovies,
+  games: getGames,
 };
 
 function getItems(kind: string): Promise<Item[]> {

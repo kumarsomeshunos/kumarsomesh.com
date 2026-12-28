@@ -28,6 +28,19 @@ export function toSlug(title: string) {
     .replace(/^-|-$/g, "");
 }
 
+const entities: Record<string, string> = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+};
+
+/** Turns "&amp;" and the like back into the symbols they stand for. */
+export function decodeEntities(text: string) {
+  return text.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => entities[entity]);
+}
+
 /** Makes plain text safe to use as Markdown: every symbol shows as typed. */
 export function escapeMarkdown(text: string) {
   return text.replace(/^[ \t]+/gm, "").replace(/[!-/:-@[-`{-~]/g, "\\$&");
