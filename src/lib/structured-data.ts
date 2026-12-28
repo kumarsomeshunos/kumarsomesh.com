@@ -8,7 +8,7 @@ const author = {
   "@id": absolute("/#person"),
   name: site.name,
   alternateName: site.otherNames,
-  description: site.intro,
+  description: site.description,
   url: site.url,
   jobTitle: site.jobTitle,
   sameAs: site.socialLinks.map(({ href }) => href),
