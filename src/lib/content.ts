@@ -17,6 +17,7 @@ import type {
   NowKind,
   SectionInfo,
 } from "./types";
+import { getUploads } from "./youtube";
 
 // The data folder is the site's database, and this is the only file that knows its
 // layout. Pages wait for these functions, so a section can move to an API later
@@ -121,7 +122,17 @@ type CollectionName = "projects" | "videos" | "blogs";
 
 export async function getCollection(name: CollectionName): Promise<Collection> {
   const items = await readItems(name);
+  if (name === "videos") items.push(...(await getNewUploads(items)));
   return { ...getSection(name), items: arrange(items) };
+}
+
+/** Videos that are on YouTube but have no folder yet. A folder's details win. */
+async function getNewUploads(videos: Item[]): Promise<Item[]> {
+  const known = new Set(videos.map((video) => video.youtube));
+  const uploads = await getUploads(site.youtubeChannel);
+  return uploads
+    .filter((upload) => !known.has(upload.youtube))
+    .map((upload) => ({ ...upload, label: dateLabel(upload.date) }));
 }
 
 export async function getNow(): Promise<Now> {

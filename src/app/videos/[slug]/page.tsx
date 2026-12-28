@@ -4,8 +4,6 @@ import { itemMetadata } from "@/lib/metadata";
 
 type Props = PageProps<"/videos/[slug]">;
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   const { items } = await getCollection("videos");
   return items.map(({ slug }) => ({ slug }));
