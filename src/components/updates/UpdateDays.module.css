@@ -1,0 +1,25 @@
+.updates {
+  max-width: 640px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.updates > li {
+  margin-bottom: 4px;
+}
+
+/* The arrow that opens an update takes the place of its bullet. */
+.updates > li:has(> details) {
+  list-style: none;
+}
+
+.updates summary {
+  list-style-position: outside;
+  cursor: pointer;
+}
+
+.updates details > div {
+  padding: 6px 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}

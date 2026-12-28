@@ -9,6 +9,16 @@ export function formatMonth(date: string) {
   return monthAndYear.format(new Date(date));
 }
 
+const fullDate = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeZone: "UTC",
+});
+
+/** Turns "2026-10-12" into "Oct 12, 2026". */
+export function formatDay(date: string) {
+  return fullDate.format(new Date(date));
+}
+
 /** Turns a title into the last part of an address. */
 export function toSlug(title: string) {
   return title

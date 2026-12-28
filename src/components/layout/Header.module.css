@@ -32,10 +32,16 @@
   color: var(--ink);
 }
 
-/* Keeps the menu on one line, so the bar stays short. */
+/* A shorter bar, because the menu needs a line or two of its own. */
 @media (max-width: 600px) {
+  .header {
+    margin-bottom: -8px;
+    padding: 14px 0 8px;
+    row-gap: 4px;
+  }
+
   .nav {
-    gap: 6px 12px;
+    gap: 2px 12px;
     font-size: 13px;
   }
 }

@@ -4,5 +4,6 @@
   { "label": "videos", "href": "/videos" },
   { "label": "blogs", "href": "/blogs" },
   { "label": "now", "href": "/now" },
+  { "label": "updates", "href": "/updates" },
   { "label": "contact", "href": "/contact" }
 ]

@@ -1,0 +1,207 @@
+{
+  "title": "Updates",
+  "intro": "What's changed on this site, day by day.",
+  "description": "A day-by-day history of changes to Somesh Kumar's website, with details on the bigger ones.",
+  "repository": "kumarsomeshunos/kumarsomesh.com",
+  "updates": [
+    {
+      "date": "2026-09-24T17:14:37Z",
+      "title": "Immersive /now redesign with live hero, sub-pages and image proxy",
+      "text": "- /now rebuilt as an immersive page: whatever is live (or most recent) takes a\n  full-bleed hero over its blurred artwork, with honest stale states\n- six sections (music, watching, reading, gaming, coding, local context) with\n  filter chips, a live \"updated Xs ago\" indicator and expandable details\n- new sub-pages /now/music, /now/movies, /now/books, /now/games, /now/coding\n- one aggregate /api/now route: server-rendered first paint, then polling\n- coding section uses GitHub public events, the contributions calendar and\n  this site's commits\n- /api/media/jellyfin/[id] proxies posters and backdrops so the Jellyfin API\n  key never reaches the browser\n- status note wired to the backend /api/now-status singleton (renders nothing\n  until the backend ships it)\n- homepage Now feed refreshed; old widgets, the four legacy API routes and\n  dead code removed; legible on the light time themes\n- docs, sitemap, llms.txt and .env.example updated"
+    },
+    {
+      "date": "2026-09-14T19:02:32Z",
+      "title": "Add promo banner modal and top strip",
+      "text": "- Add PromoBanner: a centred modal on the first visit of a session, then\n  a slim strip above the navbar for the rest of it\n- Modal closes on the close button, a backdrop click or Escape, and the\n  card itself links through; buttons come from the backend\n- Strip sits in normal flow so it pushes the page down, and stays put\n  unless it is marked dismissible\n- Dismissal is remembered per banner version in session storage, so\n  bumping the version shows the modal again\n- Add Banner types and getBanner(), which renders the markdown body\n  server-side and falls back to null if the API is unreachable\n- Add Plan90 brand SVGs under public/plan90"
+    },
+    {
+      "date": "2026-04-22T09:48:44Z",
+      "title": "Add api-prismock domain to Next.js image remote patterns"
+    },
+    {
+      "date": "2026-04-06T22:45:13Z",
+      "title": "Update contact email to hi@kumarsomesh.com"
+    },
+    {
+      "date": "2026-04-05T23:04:46Z",
+      "title": "Configurable now section and dynamic footer links",
+      "text": "- Add nowHeading, nowSubheading, nowLimit, nowButtons to Base interface\n- Extract now-feed section config from layout in getBase()\n- NowFeed accepts heading/subheading/limit/buttons props\n- Add FooterLink type and getFooterLinks() data fetcher\n- Footer fetches links from backend instead of hardcoded array\n- Footer supports both internal (Link) and external (a) links"
+    },
+    {
+      "date": "2026-04-05T22:43:11Z",
+      "title": "Dynamic layout limits/subheadings, image carousel, particle boost, prose styling, contact via backend, footer updates link",
+      "text": "- Add sectionOneLimit/sectionTwoLimit and sectionOneSubheading/sectionTwoSubheading to Base interface\n- Use dynamic limit from layout config instead of hardcoded .slice(0, 4)\n- Use dynamic subheading text from layout config instead of hardcoded paragraphs\n- Create ImageCarousel component with prev/next arrows, dots, keyboard nav\n- Replace horizontal scroll carousel in blog detail with ImageCarousel\n- Boost particle counts/sizes/opacity for rain, snow, hail, wind, festive effects\n- Extract shared PROSE_CLASSES constant for markdown rendering\n- Enhanced prose styling with proper spacing, image handling, code block improvements\n- Update ContactForm to send to backend API directly (SMTP)\n- Add Updates link with GitCommit icon to Footer"
+    },
+    {
+      "date": "2026-04-05T09:44:04Z",
+      "title": "Server-side theme resolution, fix flash, update footer",
+      "text": "- Fetch resolved theme state from backend at SSR time\n- Set data-time/data-weather/data-occasion on html during SSR (no flash)\n- ThemeProvider uses initialState from SSR, refreshes via /api/theme-state\n- Remove client-side auto-detection (location/weather API calls)\n- Footer: show api.kumarsomesh.com status, remove home.kumarsomesh.com link"
+    },
+    {
+      "date": "2026-04-05T08:51:30Z",
+      "title": "Use NEXT_PUBLIC env var for client-side API calls, add CORS headers for fonts"
+    },
+    {
+      "date": "2026-04-05T08:39:16Z",
+      "title": "Remove colorScheme, add defaultWeather with auto defaults to ThemeConfig"
+    },
+    {
+      "date": "2026-04-05T06:59:26Z",
+      "title": "Remove hardcoded themes, use backend-driven theme data",
+      "text": "- Replace 4 separate API calls in getThemeData() with single /theme-data fetch\n- Remove ~50 lines of hardcoded fallback functions from auto-theme.ts\n  (getTimeOfDayFallback, mapWeatherCodeFallback, getOccasionFallback)\n- Remove ~180 lines of hardcoded CSS from globals.css\n  (6 time themes, 11 weather overlays, 11 occasion accent overrides)\n- Keep :root night theme as SSR fallback; all other themes injected\n  dynamically via theme-css.ts from backend API data"
+    },
+    {
+      "date": "2026-04-04T16:00:54Z",
+      "title": "Add .env.example with production API URL",
+      "text": "Add .env.example documenting all required environment variables with\nBACKEND_API_URL pointing to https://api.kumarsomesh.com.\nUpdate .gitignore to allow committing .env.example."
+    },
+    {
+      "date": "2026-04-03T23:08:02Z",
+      "title": "Add async/await to pages and components for async data fetching",
+      "text": "All data functions in data.ts are now async (API-based instead of\nfilesystem). Update all page components and routes to properly await\nthese functions, and update imports from getMarkdownContent to\nrenderMarkdown."
+    },
+    {
+      "date": "2026-04-03T23:03:33Z",
+      "title": "Re-export getMarkdownContent alias from data.ts",
+      "text": "The renderMarkdown function was renamed but 3 pages still import the\nold getMarkdownContent name. Add a named re-export to restore it."
+    },
+    {
+      "date": "2026-04-03T22:59:57Z",
+      "title": "Gracefully handle missing theme API endpoints during build",
+      "text": "getThemeData() now uses safeFetch() with fallback defaults so the build\nsucceeds even when /time-themes, /weather-effects, /occasions endpoints\nare not yet deployed on the backend."
+    },
+    {
+      "date": "2026-04-03T22:50:06Z",
+      "title": "Dynamic theme system with API-driven time themes, weather effects, occasions, and location",
+      "text": "- Replace hardcoded theme/weather/occasion mappings with API-sourced data\n- Add ThemeData types (TimeTheme, WeatherEffect, OccasionTheme, ThemeConfig)\n- Fetch theme data server-side in layout and inject dynamic CSS overrides\n- ThemeProvider accepts themeData prop with defaultTimeTheme/defaultOccasion\n- Auto-theme uses configurable location (lat/lng/timezone) from backend API\n- ThemeSwitcher dynamically lists available themes from context\n- Fix BlogCard key prop warning (tag._id -> tag.key)\n- Update DynamicFavicon and WeatherEffects to use string types"
+    },
+    {
+      "date": "2026-04-02T14:10:34Z",
+      "title": "Render markdown content from uploads: homepage intro, project & blog detail pages"
+    },
+    {
+      "date": "2026-04-02T09:57:39Z",
+      "title": "Left-align hero section on mobile"
+    },
+    {
+      "date": "2026-04-02T09:53:56Z",
+      "title": "Sticky navbar fix, smooth theme transitions, Jellyfin progress/device, bigger hero image"
+    },
+    {
+      "date": "2026-04-02T09:45:42Z",
+      "title": "Fix masonry card overlap: use ResizeObserver + image load relayout"
+    },
+    {
+      "date": "2026-04-02T09:35:43Z",
+      "title": "Remove now sub-pages, use masonry layout for now cards, remove recently section"
+    },
+    {
+      "date": "2026-04-02T09:27:07Z",
+      "title": "Redesign now page: blurred backgrounds, SSR optimization, masonry layout, hydration fix"
+    },
+    {
+      "date": "2026-04-01T09:43:48Z",
+      "title": "Restore masonry layout with horizontal ordering"
+    },
+    {
+      "date": "2026-03-31T19:54:32Z",
+      "title": "Dynamic favicon, auto occasion, AI-friendly llms.txt & structured data"
+    },
+    {
+      "date": "2026-03-31T16:03:27Z",
+      "title": "Mobile navbar scroll, dropdown opacity, 3-column theme switcher layout"
+    },
+    {
+      "date": "2026-03-31T15:23:46Z",
+      "title": "Improve text contrast across all time-of-day themes"
+    },
+    {
+      "date": "2026-03-31T15:20:34Z",
+      "title": "Multi-category composable theme system (weather + time + occasions)"
+    },
+    {
+      "date": "2026-03-31T11:31:34Z",
+      "title": "Weather-driven theme system with interactive canvas particles",
+      "text": "- Replace 4 named themes with 8 weather-condition themes (sunny, cloudy, rainy, stormy, snowy, foggy, golden, night)\n- Full-viewport sky gradient backgrounds per theme (Apple Weather style)\n- Frosted glass (backdrop-blur) cards over gradient sky\n- Canvas-based particle system with DOM collision detection:\n  - Rain/storm drops splash on cards and navbar\n  - Snowflakes settle on card top edges\n  - Autumn leaves bounce off elements\n  - Storm includes lightning flashes\n- CSS ambient effects: sun glow + rays, moon + stars + shooting star, drifting clouds, fog bands\n- Auto-theme: weather API (Open-Meteo for Hyderabad) > Indian occasions > time of day\n- Smooth 800ms transitions between themes\n- Weather icons in theme switcher dropdown"
+    },
+    {
+      "date": "2026-03-31T10:06:30Z",
+      "title": "SEO, security, a11y improvements + project details, auto-theme, self-hosting, contact redesign",
+      "text": "- Security: rate limiting on contact API, XSS sanitization, security headers (HSTS, X-Frame-Options, CSP), removed wildcard image domain\n- SEO: custom 404/500 pages, enhanced JSON-LD structured data (@graph with Person + WebSite), proper robots.txt, sitemap with project entries\n- A11y: skip-to-content link, aria-expanded on mobile menu, aria-label on nav, main landmark with id\n- Features: project detail pages, auto-theme (weather/time/occasions), self-hosting section, contact two-pane layout, custom scrollbar, hero redesign, NowFeed subtitle, updates card spacing/IST dates, sorted projects/blogs"
+    },
+    {
+      "date": "2026-03-31T08:34:02Z",
+      "title": "Add apple-style animations, skeleton loading, quotes page, and nav updates"
+    },
+    {
+      "date": "2026-03-31T06:43:21Z",
+      "title": "Split /now into overview + detail pages",
+      "text": "- /now shows a compact overview with live widgets and stats per section\n- /now/music — full music details: now playing, top artists, top tracks\n- /now/movies — full movies/TV: now watching, library stats, recently watched\n- /now/books — full books: currently reading, stats, reading list\n- /now/games — full games: now playing, stats, recently played\n- Extract NowCard into shared component\n- Add all new routes to sitemap"
+    },
+    {
+      "date": "2026-03-31T06:34:44Z",
+      "title": "Add shuffling quotes at the bottom of the footer"
+    },
+    {
+      "date": "2026-03-31T06:32:49Z",
+      "title": "Replace footer social links with project links & server status",
+      "text": "- Remove all social media icons from footer\n- Add project links (Home Server, Jellyfin) with external link icons\n- Add live server status indicator (online/offline/checking)\n- Keep 'The answer is 42' tagline"
+    },
+    {
+      "date": "2026-03-31T06:30:03Z",
+      "title": "Add fade transition to Now feed shuffle on homepage"
+    },
+    {
+      "date": "2026-03-31T06:28:20Z",
+      "title": "Replace contact page with email + contact form",
+      "text": "- Remove all social media links from contact page\n- Keep contact@kumarsomesh.com as primary email\n- Add ContactForm component with name, email, message fields\n- Add /api/contact route with server-side validation\n- Success/error states with animations"
+    },
+    {
+      "date": "2026-03-31T06:24:09Z",
+      "title": "Remove top tracks this month from now page"
+    },
+    {
+      "date": "2026-03-31T06:21:45Z",
+      "title": "Add subtle animations across the entire website",
+      "text": "- Add CSS keyframe animations: fade-in-up, fade-in, slide-in-left with stagger delays\n- Animate page headers, hero section, project/blog cards, update cards\n- Add hover lift effect (-translate-y-1, shadow) to all cards\n- Add underline-on-hover animation to navbar desktop links\n- Add scale-on-hover to footer social icons and hero buttons\n- Add hover shadow+border transitions to update timeline cards\n- Profile image scales on hover"
+    },
+    {
+      "date": "2026-03-31T06:13:18Z",
+      "title": "Add contact email & hover animations to contact page",
+      "text": "- Add contact@kumarsomesh.com as primary email at top of links\n- Add hover animations: translate-x, scale icon, shadow, fade-in arrow\n- Navbar was already sticky (no change needed)"
+    },
+    {
+      "date": "2026-03-31T06:05:30Z",
+      "title": "Remove links and descriptions from update cards"
+    },
+    {
+      "date": "2026-03-31T05:28:44Z",
+      "title": "Updates page pulls live commits from GitHub",
+      "text": "- Replace static project/blog timeline with live GitHub commit history\n- Add src/lib/github.ts to fetch commits from the repo API\n- Group commits by date with timeline UI, SHA badges, and GitHub links\n- Revalidates every 5 minutes\n- Falls back gracefully if API is unreachable"
+    },
+    {
+      "date": "2026-03-31T05:25:49Z",
+      "title": "Custom SK favicon, apple-icon, web manifest & theme-color",
+      "text": "- Replace default Next.js favicon with dynamic icon.tsx (SK initials, indigo gradient)\n- Add apple-icon.tsx (180x180) for iOS home screen\n- Add manifest.ts for web app manifest\n- Add theme-color and msapplication-TileColor meta tags\n- Remove unused default public/ SVGs"
+    },
+    {
+      "date": "2026-03-31T04:43:24Z",
+      "title": "Add Google Analytics and Vercel Analytics",
+      "text": "- Google Analytics via next/script (gtag.js), gated behind NEXT_PUBLIC_GA_ID env var\n- Vercel Analytics (@vercel/analytics/next) for page view tracking\n- Vercel Speed Insights (@vercel/speed-insights/next) for Web Vitals\n- All analytics load after interactive to avoid blocking render"
+    },
+    {
+      "date": "2026-03-31T04:02:13Z",
+      "title": "Add SEO - sitemap, robots.txt, OG/Twitter meta, JSON-LD, canonical URLs",
+      "text": "- Dynamic sitemap.xml with all pages and blog posts\n- robots.txt allowing all except /api/\n- Open Graph and Twitter Card metadata on every page\n- Dynamic OG image generation via Next.js ImageResponse\n- Blog detail pages with article OG type and JSON-LD BlogPosting schema\n- Homepage with Person JSON-LD structured data\n- Canonical URLs on all pages\n- metadataBase set to kumarsomesh.com"
+    },
+    {
+      "date": "2026-03-31T03:54:53Z",
+      "title": "Complete personal website with live integrations and mobile-first design",
+      "text": "- Next.js 16 App Router with TypeScript and Tailwind CSS v4\n- Pages: home, projects, blogs, blog detail, contact, updates, now\n- 4 theme system (Midnight, Light, Nord, Sepia) with ThemeProvider\n- Live integrations: Last.fm, Jellyfin, Steam, Google Books\n- /now page: real-time music, movies/tv, books, games dashboard\n- Spotify redirect for music links\n- Mobile-first responsive design across all pages\n- NowFeed shuffle component on homepage\n- Masonry card layouts with natural image aspect ratios"
+    },
+    {
+      "date": "2026-03-30T15:44:26Z",
+      "title": "Initial commit from Create Next App"
+    }
+  ]
+}

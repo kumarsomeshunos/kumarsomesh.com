@@ -55,6 +55,15 @@ export type SectionInfo = PageInfo & {
 
 export type Link = { label: string; href: string };
 
+/** One change to the site. The text is Markdown. */
+export type Update = { date: string; title: string; text?: string };
+
+/** Everything that changed on one day, such as "Dec 28, 2026". */
+export type UpdateDay = {
+  label: string;
+  updates: { title: string; html?: string }[];
+};
+
 export type Quote = { text: string; author: string };
 
 export type Collection = SectionInfo & {
