@@ -15,9 +15,9 @@
   },
   "music": {
     "title": "Music",
-    "singular": "Music",
+    "singular": "Song",
     "intro": "What I'm listening to.",
-    "description": "Music Somesh Kumar is listening to at the moment, with a few notes on each album.",
+    "description": "Songs Somesh Kumar has been listening to, with the artist and album of each.",
     "allLabel": "All music"
   },
   "games": {
