@@ -9,7 +9,7 @@ export function Header() {
       <Link className={styles.name} href="/">
         {site.name}
       </Link>
-      <nav className={styles.nav}>
+      <nav className={styles.nav} aria-label="Main">
         <NavLink href="/projects">projects</NavLink>
         <NavLink href="/videos">videos</NavLink>
         <NavLink href="/blogs">blogs</NavLink>
