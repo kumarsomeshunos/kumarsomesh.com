@@ -32,7 +32,6 @@ function toItem({ status_id, date_added, last_read_date, book }: HardcoverBook):
     description: description.split("\n\n")[0].replace(/\s+/g, " ") || undefined,
     imageAlt: `${words.cover} ${book.title}.`,
     image: { src: url, width: width ?? 400, height: height ?? 600 },
-    wholeImage: true,
     links: [{ text: words.link, href: `https://hardcover.app/books/${book.slug}` }],
     // Anyone can edit a description on Hardcover, so it is only trusted as plain text.
     text: escapeMarkdown(description),

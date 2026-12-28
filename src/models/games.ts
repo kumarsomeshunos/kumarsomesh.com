@@ -47,7 +47,6 @@ function toItem(game: SteamGame, page?: StorePage): Item | undefined {
     description: description || undefined,
     imageAlt: `${words.poster} ${game.name}.`,
     image: { src: poster, width: 600, height: 900 },
-    wholeImage: true,
     links: [
       { text: words.link, href: `https://store.steampowered.com/app/${game.appid}/` },
     ],

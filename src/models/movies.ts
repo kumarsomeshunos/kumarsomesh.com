@@ -54,7 +54,6 @@ function toItem(item: JellyfinItem, kind: string): Item {
     description: Overview || undefined,
     imageAlt: `${words.poster} ${Name}.`,
     image: { src: `${path}/poster`, width: 500, height: 750 },
-    wholeImage: true,
     // Amplify only resizes files from the build and pictures on other sites.
     imageAsIs: true,
     links: ProviderIds.Imdb
