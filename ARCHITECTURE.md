@@ -114,8 +114,8 @@ src/services ──────┘
 
 - **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out. With no key or no books, the Books pages disappear.
 - **Movies and shows** come only from Jellyfin: watched movies, and shows with at least one watched episode, dated by the latest one. Anything watched there becomes public here.
-- **Their pictures** go through the site, at `/now/movies/<slug>/picture`, so the address of the Jellyfin server never appears on a page or in this repository. Each is made the first time it is asked for and then kept, because Jellyfin is too slow with pictures to make them all during a build.
-- **Games** come only from Steam: every game with playing time. Name and time are checked hourly, the store's text and picture weekly, because Steam limits those requests. A game that has left the store is left out.
+- **Their posters** go through the site, at `/now/movies/<slug>/poster`, so the address of the Jellyfin server never appears on a page or in this repository. Each is made the first time it is asked for and then kept, because Jellyfin is too slow with posters to make them all during a build. They are shown as they are, about 50 KB each, because Amplify's image resizing answers 403 for pictures that aren't files from the build. `next start` doesn't show this, so check pictures on the live site.
+- **Games** come only from Steam: every game with playing time. Name and time are checked hourly, the store's text and poster weekly, in one request for all games. A game without a poster in the store is left out.
 - **Videos** come from `data/videos` and, with a key, from YouTube. If a folder has the same `youtube` id as an upload, the folder wins, so it can hold a better address, a longer text or `draft: true` to hide the video.
 - **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. Commit messages are public on this page. The old site's 44 commits are kept in the file because they are no longer on GitHub.
 
@@ -132,7 +132,7 @@ A few things stay in the code: colours and fonts, the favicon, and small interfa
 Defined in `src/models/types.ts`.
 
 - **Details:** what `details.json` holds. `title`, `date` (YYYY-MM-DD), `summary` and `imageAlt` are required. `label` replaces the date on screen. `draft: true` hides the item everywhere.
-- **Item:** Details plus its slug, address and thumbnail. `wholeImage` shows a tall picture, such as a book cover, uncropped.
+- **Item:** Details plus its slug, address and thumbnail. `wholeImage` shows a tall picture, such as a book cover or poster, uncropped. `imageAsIs` skips image resizing, for pictures Amplify can't resize.
 - **Quote:** `text` and `author`, both required.
 - **Link:** `label` and `href`, both required. Used by the menu, footer links and social links.
 - **Update:** `date` and `title`, both required, and `text` in Markdown.
@@ -157,7 +157,7 @@ Defined in `src/models/types.ts`.
 | `/updates` | Page | Every change to the site, by day | None |
 | `/contact` | Page | Contact form, email and social links | None |
 | `sendMessage` | Server action | Checks the contact form and emails it | None, hidden field against spam |
-| `/now/movies/[slug]/picture` | Image | A movie or show's picture, passed on from Jellyfin | None |
+| `/now/movies/[slug]/poster` | Image | A movie or show's poster, passed on from Jellyfin | None |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
 
 Any other address returns a 404.
@@ -208,8 +208,8 @@ YouTube and Resend are ready and wait for a key. Music has no source yet:
 | GitHub | Commits for the updates page | Optional token | Existing pages stay, a new build stops |
 | Resend | Contact form email | API key | The visitor is asked to email instead and keeps their text |
 | YouTube Data API v3 | New videos | API key | Existing pages stay, a new build stops |
-| Jellyfin | Watched movies and shows, and their pictures | API key and user id | Existing pages stay, a new build stops |
-| Steam (Web API and store) | Played games, store text and pictures | API key; none for the store | Existing pages stay, a new build stops |
+| Jellyfin | Watched movies and shows, and their posters | API key and user id | Existing pages stay, a new build stops |
+| Steam (Web API and store) | Played games, store text and posters | API key; none for the store | Existing pages stay, a new build stops |
 
 ---
 
@@ -266,3 +266,5 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Explained every key in `.env`. Tested the Jellyfin, Steam, Last.fm and GitHub keys: all work except Last.fm. |
 | 2026-12-28 | Added `amplify.jsonc` to get past a bug in the Amplify adapter that made every deploy fail. |
 | 2026-12-28 | Movies and shows now come from Jellyfin, and games from Steam. Music moved to the backlog. |
+| 2026-12-28 | Fixed movie pictures on Amplify by showing them without its image resizing. |
+| 2026-12-28 | Movies, shows and games now show their posters whole, like the book covers. |
