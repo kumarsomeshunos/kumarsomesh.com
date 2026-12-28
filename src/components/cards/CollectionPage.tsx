@@ -1,6 +1,6 @@
-import type { Collection } from "@/lib/types";
+import type { Collection } from "@/models/types";
+import { Intro } from "../shared/Intro";
 import { CollectionCards } from "./CollectionCards";
-import { Intro } from "./Intro";
 
 /** A page that lists everything in one collection. */
 export function CollectionPage({ collection }: { collection: Collection }) {

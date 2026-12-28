@@ -1,22 +1,26 @@
-import { ItemPage } from "@/components/ItemPage";
-import { findItem, getCollection } from "@/lib/content";
+import { ItemPage } from "@/components/item/ItemPage";
 import { itemMetadata } from "@/lib/metadata";
+import { findItem, getHtml } from "@/models/items";
+import { getVideos } from "@/models/videos";
 
 type Props = PageProps<"/videos/[slug]">;
 
 export async function generateStaticParams() {
-  const { items } = await getCollection("videos");
+  const { items } = await getVideos();
   return items.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const collection = await getCollection("videos");
+  const collection = await getVideos();
   return itemMetadata(collection, findItem(collection, slug));
 }
 
 export default async function VideoPage({ params }: Props) {
   const { slug } = await params;
-  const collection = await getCollection("videos");
-  return <ItemPage item={findItem(collection, slug)} section={collection} />;
+  const collection = await getVideos();
+  const item = findItem(collection, slug);
+  return (
+    <ItemPage item={item} section={collection} html={await getHtml(item)} />
+  );
 }

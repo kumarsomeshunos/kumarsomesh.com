@@ -1,7 +1,7 @@
-import type { Link } from "@/lib/types";
-import styles from "./FooterLinks.module.css";
+import type { Link } from "@/models/types";
+import styles from "./LinkRow.module.css";
 
-export function FooterLinks({ links }: { links: Link[] }) {
+export function LinkRow({ links }: { links: Link[] }) {
   return (
     <p className={styles.links}>
       {links.map(({ label, href }) => (

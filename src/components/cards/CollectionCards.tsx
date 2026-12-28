@@ -1,4 +1,4 @@
-import type { Collection } from "@/lib/types";
+import type { Collection } from "@/models/types";
 import { Card } from "./Card";
 import { Cards } from "./Cards";
 

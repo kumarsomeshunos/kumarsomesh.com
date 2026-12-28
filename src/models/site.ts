@@ -1,0 +1,29 @@
+import footerLinks from "../../data/footer-links.json";
+import navigation from "../../data/navigation.json";
+import quotes from "../../data/quotes.json";
+import sections from "../../data/sections.json";
+import shareImage from "../../data/share.png";
+import siteDetails from "../../data/site.json";
+import socialLinks from "../../data/social-links.json";
+import { checkList } from "./checks";
+import type { SectionInfo } from "./types";
+
+export const site = {
+  ...siteDetails,
+  shareImage: {
+    url: shareImage.src,
+    width: shareImage.width,
+    height: shareImage.height,
+    alt: siteDetails.shareImageAlt,
+  },
+  navigation: checkList("navigation.json", navigation, ["label", "href"]),
+  footerLinks: checkList("footer-links.json", footerLinks, ["label", "href"]),
+  socialLinks: checkList("social-links.json", socialLinks, ["label", "href"]),
+  quotes: checkList("quotes.json", quotes, ["text", "author"]),
+};
+
+export type Site = typeof site;
+
+export function getSection(name: keyof typeof sections): SectionInfo {
+  return { ...sections[name], path: `/${name}` };
+}

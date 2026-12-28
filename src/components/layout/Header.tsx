@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { site } from "@/lib/content";
+import type { Site } from "@/models/site";
 import styles from "./Header.module.css";
 import { NavLink } from "./NavLink";
 
-export function Header() {
+export function Header({ site }: { site: Site }) {
   return (
     <header className={styles.header}>
       <Link className={styles.name} href="/">

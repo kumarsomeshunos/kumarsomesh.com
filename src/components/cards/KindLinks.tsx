@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { NowKind } from "@/lib/types";
+import type { NowKind } from "@/models/types";
 import styles from "./KindLinks.module.css";
 
 /** The row of links to books, movies, music and games. */

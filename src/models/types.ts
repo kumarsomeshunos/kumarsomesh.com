@@ -15,6 +15,7 @@ export type Details = {
   description?: string;
   /** What the thumbnail shows, for people who can't see it. */
   imageAlt: string;
+  /** Who else worked on it. */
   authors?: string[];
   links?: { text: string; href: string }[];
   technologies?: string[];

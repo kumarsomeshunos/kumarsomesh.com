@@ -1,9 +1,9 @@
-import { CollectionCards } from "@/components/CollectionCards";
-import { Intro } from "@/components/Intro";
-import { KindLinks } from "@/components/KindLinks";
-import { Section } from "@/components/Section";
-import { getNow } from "@/lib/content";
+import { CollectionCards } from "@/components/cards/CollectionCards";
+import { Intro } from "@/components/shared/Intro";
+import { KindLinks } from "@/components/cards/KindLinks";
+import { Section } from "@/components/shared/Section";
 import { pageMetadata } from "@/lib/metadata";
+import { getNow } from "@/models/now";
 
 export async function generateMetadata() {
   return pageMetadata(await getNow());

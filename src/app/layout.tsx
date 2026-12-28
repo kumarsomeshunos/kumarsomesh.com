@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { SkipLink } from "@/components/SkipLink";
-import { site } from "@/lib/content";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { site } from "@/models/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,11 +19,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <SkipLink />
-        <Header />
+        <Header site={site} />
         <main id="content" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
+        <Footer site={site} />
       </body>
     </html>
   );

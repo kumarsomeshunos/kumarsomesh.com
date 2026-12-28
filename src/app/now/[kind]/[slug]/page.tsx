@@ -1,6 +1,7 @@
-import { ItemPage } from "@/components/ItemPage";
-import { findItem, getNow, getNowKind } from "@/lib/content";
+import { ItemPage } from "@/components/item/ItemPage";
 import { itemMetadata } from "@/lib/metadata";
+import { findItem, getHtml } from "@/models/items";
+import { getNow, getNowKind } from "@/models/now";
 
 type Props = PageProps<"/now/[kind]/[slug]">;
 
@@ -22,5 +23,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function NowItemPage({ params }: Props) {
   const { kind, slug } = await params;
   const collection = await getNowKind(kind);
-  return <ItemPage item={findItem(collection, slug)} section={collection} />;
+  const item = findItem(collection, slug);
+  return (
+    <ItemPage item={item} section={collection} html={await getHtml(item)} />
+  );
 }

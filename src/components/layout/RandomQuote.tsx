@@ -1,4 +1,4 @@
-import type { Quote } from "@/lib/types";
+import type { Quote } from "@/models/types";
 import styles from "./RandomQuote.module.css";
 
 /**

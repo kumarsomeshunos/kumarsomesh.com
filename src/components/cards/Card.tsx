@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { photoSizes } from "@/lib/photo-sizes";
-import type { Item } from "@/lib/types";
+import type { Item } from "@/models/types";
+import { Photo } from "../shared/Photo";
 import styles from "./Card.module.css";
-import { Photo } from "./Photo";
 
 type Props = {
   item: Item;

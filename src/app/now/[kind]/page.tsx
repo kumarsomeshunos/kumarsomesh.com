@@ -1,6 +1,6 @@
-import { CollectionPage } from "@/components/CollectionPage";
-import { getNow, getNowKind } from "@/lib/content";
+import { CollectionPage } from "@/components/cards/CollectionPage";
 import { pageMetadata } from "@/lib/metadata";
+import { getNow, getNowKind } from "@/models/now";
 
 type Props = PageProps<"/now/[kind]">;
 

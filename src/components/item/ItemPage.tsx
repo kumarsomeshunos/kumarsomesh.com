@@ -1,17 +1,22 @@
 import Link from "next/link";
 import { photoSizes } from "@/lib/photo-sizes";
 import { breadcrumbs } from "@/lib/structured-data";
-import type { Item, SectionInfo } from "@/lib/types";
+import type { Item, SectionInfo } from "@/models/types";
+import { JsonLd } from "../shared/JsonLd";
+import { Photo } from "../shared/Photo";
 import { Credits } from "./Credits";
 import styles from "./ItemPage.module.css";
-import { JsonLd } from "./JsonLd";
 import { Markdown } from "./Markdown";
-import { Photo } from "./Photo";
 
-type Props = { item: Item; section: SectionInfo };
+type Props = {
+  item: Item;
+  section: SectionInfo;
+  /** The item's full text. */
+  html: string;
+};
 
 /** The page for one project, video, post, book, movie, album or game. */
-export function ItemPage({ item, section }: Props) {
+export function ItemPage({ item, section, html }: Props) {
   const summary = /[.!?]$/.test(item.summary) ? item.summary : `${item.summary}.`;
 
   return (
@@ -27,7 +32,7 @@ export function ItemPage({ item, section }: Props) {
         sizes={photoSizes.article}
         preload
       />
-      <Markdown item={item} />
+      <Markdown html={html} />
       <Credits item={item} />
       {item.links && (
         <p className={styles.links}>

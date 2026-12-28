@@ -1,20 +1,24 @@
-import { Card } from "@/components/Card";
-import { Cards } from "@/components/Cards";
-import { CollectionCards } from "@/components/CollectionCards";
-import { Intro } from "@/components/Intro";
-import { JsonLd } from "@/components/JsonLd";
-import { Section } from "@/components/Section";
-import { getCollection, getNow, site } from "@/lib/content";
+import { Card } from "@/components/cards/Card";
+import { Cards } from "@/components/cards/Cards";
+import { CollectionCards } from "@/components/cards/CollectionCards";
+import { Intro } from "@/components/shared/Intro";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { Section } from "@/components/shared/Section";
 import { homeMetadata } from "@/lib/metadata";
 import { person } from "@/lib/structured-data";
+import { getBlogs } from "@/models/blogs";
+import { getNow } from "@/models/now";
+import { getProjects } from "@/models/projects";
+import { site } from "@/models/site";
+import { getVideos } from "@/models/videos";
 
 export const metadata = homeMetadata;
 
 export default async function HomePage() {
   const [projects, videos, blogs, now] = await Promise.all([
-    getCollection("projects"),
-    getCollection("videos"),
-    getCollection("blogs"),
+    getProjects(),
+    getVideos(),
+    getBlogs(),
     getNow(),
   ]);
 

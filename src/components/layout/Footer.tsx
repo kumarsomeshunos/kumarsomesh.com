@@ -1,9 +1,9 @@
-import { site } from "@/lib/content";
+import type { Site } from "@/models/site";
+import { LinkRow } from "../shared/LinkRow";
 import styles from "./Footer.module.css";
-import { FooterLinks } from "./FooterLinks";
 import { RandomQuote } from "./RandomQuote";
 
-export function Footer() {
+export function Footer({ site }: { site: Site }) {
   return (
     <footer className={styles.footer}>
       <RandomQuote quotes={site.quotes} />
@@ -11,12 +11,12 @@ export function Footer() {
         <p>
           {site.footer.email} <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
-        <FooterLinks links={site.socialLinks} />
+        <LinkRow links={site.socialLinks} />
       </div>
       {site.footerLinks.length > 0 && (
         <div className={styles.row}>
           <p>{site.footer.links}</p>
-          <FooterLinks links={site.footerLinks} />
+          <LinkRow links={site.footerLinks} />
         </div>
       )}
     </footer>

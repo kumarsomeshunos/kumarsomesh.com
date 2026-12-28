@@ -1,11 +1,11 @@
-import { CollectionPage } from "@/components/CollectionPage";
-import { getCollection } from "@/lib/content";
+import { CollectionPage } from "@/components/cards/CollectionPage";
 import { pageMetadata } from "@/lib/metadata";
+import { getBlogs } from "@/models/blogs";
 
 export async function generateMetadata() {
-  return pageMetadata(await getCollection("blogs"));
+  return pageMetadata(await getBlogs());
 }
 
 export default async function BlogsPage() {
-  return <CollectionPage collection={await getCollection("blogs")} />;
+  return <CollectionPage collection={await getBlogs()} />;
 }

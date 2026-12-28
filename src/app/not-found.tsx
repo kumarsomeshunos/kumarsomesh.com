@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Intro } from "@/components/Intro";
-import { site } from "@/lib/content";
+import { Intro } from "@/components/shared/Intro";
+import { site } from "@/models/site";
 
 const { title, text, link } = site.notFound;
 

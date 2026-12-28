@@ -1,11 +1,10 @@
-import { site } from "@/lib/content";
-import type { Item } from "@/lib/types";
+import type { Item } from "@/models/types";
 
 const list = new Intl.ListFormat("en");
 
 /** Who else worked on it and what it was built with, when there is anything to say. */
 export function Credits({ item }: { item: Item }) {
-  const others = item.authors?.filter((name) => name !== site.name) ?? [];
+  const others = item.authors ?? [];
   const technologies = item.technologies ?? [];
 
   return (
