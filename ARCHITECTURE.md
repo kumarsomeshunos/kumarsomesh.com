@@ -89,7 +89,7 @@ To add an item, add a folder. Its name becomes the address. To add a quote, add 
 
 Changes in `data/` show straight away with `npm run dev`. The finished site needs a new `npm run build`. If a file has a mistake, the error names the file.
 
-Only small interface words stay in the code: "Skip to content", "Made with" and "Built with". The order of the sections is part of the layout, so it is in the code too.
+A few things stay in the code: which sections exist, their order, how many items the homepage shows, colours and fonts, the favicon, and small interface words such as "Skip to content", "Made with" and "Built with".
 
 ---
 
@@ -110,7 +110,7 @@ Defined in `src/lib/types.ts`.
 
 | Interface | Method/Signature | Purpose | Auth |
 | --------- | ---------------- | ------- | ---- |
-| `/` | Page | Homepage: the newest three of each section, one of each Now kind | None |
+| `/` | Page | Homepage: the newest three of each section, one of each Now kind, the first three quotes | None |
 | `/projects`, `/videos`, `/blogs` | Page | Everything in a section | None |
 | `/projects/<slug>`, `/videos/<slug>`, `/blogs/<slug>` | Page | One item | None |
 | `/now` | Page | Books, movies, music and games | None |
