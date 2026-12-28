@@ -4,6 +4,9 @@ import { photoSizes } from "./photo-sizes";
 
 type FindImage = (file: string) => Promise<StaticImageData>;
 
+/** Phone screenshots are tall, so they are capped at about one screen. */
+const maxHeight = 640;
+
 const escape = (text: string) =>
   text
     .replace(/&/g, "&amp;")
@@ -42,12 +45,15 @@ export async function renderMarkdown(text: string, findImage: FindImage) {
         return `<${tag}>${this.parser.parseInline(tokens)}</${tag}>\n`;
       },
       image({ href, text }: Tokens.Image) {
+        const image = images.get(href)!;
+        // A set width lets the browser keep room for the picture before it loads.
+        const width = Math.round(image.width * Math.min(1, maxHeight / image.height));
         const { props } = getImageProps({
-          src: images.get(href)!,
+          src: image,
           alt: text,
           sizes: photoSizes.article,
         });
-        return `<img src="${escape(props.src)}" srcset="${escape(props.srcSet ?? "")}" sizes="${props.sizes}" width="${props.width}" height="${props.height}" alt="${escape(text)}" loading="lazy" decoding="async">`;
+        return `<img src="${escape(props.src)}" srcset="${escape(props.srcSet ?? "")}" sizes="${props.sizes}" width="${props.width}" height="${props.height}" style="width:${width}px" alt="${escape(text)}" loading="lazy" decoding="async">`;
       },
       // Wide code can be scrolled, so it has to be reachable with the keyboard.
       code({ text }: Tokens.Code) {

@@ -9,6 +9,8 @@
 /* Keeps whatever the keyboard or a link jumps to clear of the sticky menu. */
 html {
   scroll-padding-top: 100px;
+  /* Short pages keep room for a scroll bar, so nothing moves between pages. */
+  scrollbar-gutter: stable;
 }
 
 html:has(#notification:not([hidden])) {

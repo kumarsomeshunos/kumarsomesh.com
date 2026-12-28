@@ -29,11 +29,8 @@
   font-weight: 600;
 }
 
-/* Phone screenshots are tall, so they are capped at about one screen. */
 .text img {
-  width: auto;
   max-width: 100%;
-  max-height: 640px;
 }
 
 .text blockquote {
