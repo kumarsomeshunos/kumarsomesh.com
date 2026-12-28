@@ -132,7 +132,7 @@ A few things stay in the code: colours and fonts, the favicon, and small interfa
 Defined in `src/models/types.ts`.
 
 - **Details:** what `details.json` holds. `title`, `date` (YYYY-MM-DD), `summary` and `imageAlt` are required. `label` replaces the date on screen. `draft: true` hides the item everywhere.
-- **Item:** Details plus its slug, address and thumbnail. `wholeImage` shows a tall picture, such as a book cover or poster, uncropped. `imageAsIs` skips image resizing, for pictures Amplify can't resize.
+- **Item:** Details plus its slug, address and thumbnail. `imageAsIs` skips image resizing, for pictures Amplify can't resize.
 - **Quote:** `text` and `author`, both required.
 - **Link:** `label` and `href`, both required. Used by the menu, footer links and social links.
 - **Update:** `date` and `title`, both required, and `text` in Markdown.
@@ -269,3 +269,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Fixed movie pictures on Amplify by showing them without its image resizing. |
 | 2026-12-28 | Movies, shows and games now show their posters whole, like the book covers. |
 | 2026-12-28 | Added the history of the older website repositories to the updates page, back to September 2023. |
+| 2026-12-28 | Every thumbnail is now shown whole with a margin around it, like the posters. |
