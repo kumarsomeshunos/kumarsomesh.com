@@ -23,6 +23,7 @@ export function Card({
         alt="" // The title next to it already names the link.
         sizes={photoSizes.card}
         whole={item.wholeImage}
+        unoptimized={item.imageAsIs}
         loading={eager ? "eager" : "lazy"}
       />
       <Heading>
