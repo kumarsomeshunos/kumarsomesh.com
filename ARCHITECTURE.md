@@ -49,6 +49,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 
 ```
 .
+├── amplify.jsonc            How AWS Amplify builds the site
 ├── data/                     The site's own content: change it without touching code
 │   ├── site.json             Name, greeting, intro, email, YouTube channel, footer words, page not found
 │   ├── home.json             Homepage sections, their order and how many items each shows
@@ -217,13 +218,16 @@ No automated tests yet. `npm run build` checks types and fails if an item has a 
 
 ## Deployment & Infrastructure
 
-Not deployed. `npm run dev` for development; `npm run build` then `npm run start` for the real thing.
+AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. No deploy has succeeded yet. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
+
+On this computer: `npm run dev` for development; `npm run build` then `npm run start` for the real thing.
 
 ---
 
 ## Technical Debt
 
 - [ ] Movies, music and games are dummy content. Replace them before the site goes live.
+- [ ] `amplify.jsonc` holds Amplify's Next.js adapter at 1.1.0. Version 1.1.1 writes routing rules Amplify refuses, so the deploy step fails ([issue 229](https://github.com/aws-amplifygen3/amplifygen3/issues/229)). Move to the first version after 1.1.1.
 - [ ] The YouTube and Resend connections were only tested with stand-in answers, because there are no keys yet.
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
@@ -256,3 +260,4 @@ Not deployed. `npm run dev` for development; `npm run build` then `npm run start
 | 2026-12-28 | Added the 12 real videos and the YouTube connection. Menu, footer and social links now come from `data/`, and one random quote shows in the footer. |
 | 2026-12-28 | Split the code into models, services and views. Books now come from Hardcover. Added the contact page and form, updates page, notification banner, sticky menu and a home layout file. |
 | 2026-12-28 | Explained every key in `.env`. Tested the Jellyfin, Steam, Last.fm and GitHub keys: all work except Last.fm. |
+| 2026-12-28 | Added `amplify.jsonc` to get past a bug in the Amplify adapter that made every deploy fail. |
