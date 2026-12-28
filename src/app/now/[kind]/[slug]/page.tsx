@@ -5,8 +5,6 @@ import { getNow, getNowKind } from "@/models/now";
 
 type Props = PageProps<"/now/[kind]/[slug]">;
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   const { kinds } = await getNow();
   return kinds.flatMap((kind) =>

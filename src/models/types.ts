@@ -34,6 +34,8 @@ export type Item = Details & {
   path: string;
   label: string;
   image: StaticImageData;
+  /** Show the whole image instead of cropping it, as for a book cover. */
+  wholeImage?: boolean;
   /** The full text, for items that have no content.md. */
   text?: string;
 };

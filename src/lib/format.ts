@@ -17,3 +17,8 @@ export function toSlug(title: string) {
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-|-$/g, "");
 }
+
+/** Makes plain text safe to use as Markdown: every symbol shows as typed. */
+export function escapeMarkdown(text: string) {
+  return text.replace(/^[ \t]+/gm, "").replace(/[!-/:-@[-`{-~]/g, "\\$&");
+}
