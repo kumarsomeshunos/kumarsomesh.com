@@ -5,3 +5,7 @@
 .group {
   padding-top: 20px;
 }
+
+.group h2 + p {
+  margin-top: 6px;
+}

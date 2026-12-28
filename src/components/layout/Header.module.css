@@ -31,3 +31,11 @@
 .nav a[aria-current] {
   color: var(--ink);
 }
+
+/* Keeps the menu on one line, so the bar stays short. */
+@media (max-width: 600px) {
+  .nav {
+    gap: 6px 12px;
+    font-size: 13px;
+  }
+}
