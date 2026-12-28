@@ -1,0 +1,1 @@
+Get rid of server setup struggles! This script automates SSH login and smooth RDP access. It creates users, installs window managers, and more - all automatically. Save time, skip manual setup, and get a ready-to-use server fast. Let automation unlock your server's potential!

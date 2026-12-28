@@ -1,0 +1,1 @@
+I built this web app during my initial days when I was learning development and experimenting with different concepts. It was pretty basic, allowing users to perform CRUD operations on each contact. The UI, at the time, seemed pretty attractive :)

@@ -1,0 +1,66 @@
+{
+  "title": "first",
+  "date": "2026-09-11",
+  "summary": "A small social network with a classic soul, that speaks to the fediverse",
+  "description": "A complete social network built from scratch — accounts, feed, stories, messages, private accounts — with a deliberately mid-2000s look, an installable phone app, and ActivityPub federation so people on Mastodon, Pixelfed or Threads can follow you.",
+  "imageAlt": "The word \"first.\" above \"A social network with a classic soul.\"",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "first",
+      "href": "https://first.kumarsomesh.com"
+    },
+    {
+      "text": "first API",
+      "href": "https://api-first.kumarsomesh.com"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/first"
+    },
+    {
+      "text": "first About",
+      "href": "https://first.kumarsomesh.com/about"
+    },
+    {
+      "text": "first Hosting",
+      "href": "https://first.kumarsomesh.com/about/hosting"
+    }
+  ],
+  "technologies": [
+    "Python",
+    "FastAPI",
+    "Pydantic",
+    "MongoDB",
+    "PyMongo",
+    "ActivityPub",
+    "HTTP Signatures",
+    "RSA",
+    "JWT",
+    "bcrypt",
+    "Docker",
+    "Docker Compose",
+    "uv",
+    "pytest",
+    "ruff",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Progressive Web App",
+    "Service Worker",
+    "CSS",
+    "Node.js",
+    "Vercel",
+    "Vercel Analytics",
+    "MongoDB Atlas",
+    "Cloudflare",
+    "Cloudflare R2",
+    "MinIO",
+    "GitHub"
+  ],
+  "status": "Completed",
+  "version": "MK-III",
+  "codeName": "WeConnect"
+}

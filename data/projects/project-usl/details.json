@@ -1,0 +1,19 @@
+{
+  "title": "Project USL",
+  "date": "2025-10-10",
+  "summary": "AI-powered learning path generator with curated resources and adaptive quizzes",
+  "description": "An intelligent \"Personal Mentor\" feature that generates curated learning paths and quizzes within specific timeframes, aggregating study resources from EPAM Learn, YouTube, and the open web to guide user upskilling.",
+  "imageAlt": "A line drawing of a person holding a star above the words \"Project USL, Personal Mentor\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "technologies": [
+    "Next.js",
+    "FastAPI",
+    "Python",
+    "YouTube API"
+  ],
+  "status": "Completed",
+  "version": "1.0.0",
+  "codeName": "project-usl"
+}

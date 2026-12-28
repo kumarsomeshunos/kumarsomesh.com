@@ -1,0 +1,19 @@
+{
+  "title": "Server Setup Script",
+  "date": "2024-02-11",
+  "summary": "Automates SSH login, RDP access, users and window managers.",
+  "imageAlt": "The face of an alarm clock, close up.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/OS-IV"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "SSS",
+  "license": "MIT"
+}

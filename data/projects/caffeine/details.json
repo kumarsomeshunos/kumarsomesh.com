@@ -1,0 +1,31 @@
+{
+  "title": "Caffeine",
+  "date": "2026-05-20",
+  "summary": "Keep your screen awake, effortlessly.",
+  "description": "A lightweight Windows system tray application that prevents your screen from sleeping — with built-in Pomodoro timer and Stay Green mode.",
+  "imageAlt": "The Caffeine window with a Keep Awake switch turned on.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/caffeine"
+    },
+    {
+      "text": "Download",
+      "href": "https://github.com/kumarsomeshunos/caffeine/releases"
+    }
+  ],
+  "technologies": [
+    "C#",
+    ".NET 8",
+    "WPF",
+    "Windows Forms",
+    "P/Invoke"
+  ],
+  "status": "Completed",
+  "version": "v1.0.0",
+  "codeName": "caffeine-win",
+  "license": "MIT"
+}

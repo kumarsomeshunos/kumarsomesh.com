@@ -1,0 +1,1 @@
+Though I didn't create this website entirely, I did troubleshoot bugs and add new pages. We faced loading time issues. It was built with PHP. I worked under Dr. Mahesh Jangid, a fantastic professor, on this valuable project.

@@ -1,0 +1,23 @@
+{
+  "title": "Genesis 2.0",
+  "date": "2024-02-10",
+  "summary": "IEEEMUJ's Annual Tech Fest",
+  "imageAlt": "The Genesis logo, a white letter G on dark blue.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Tanay's Website",
+      "href": "https://tanay.vercel.app/"
+    },
+    {
+      "text": "Genesis Website",
+      "href": "https://genesis.ieeemuj.com/"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "Genesis",
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "IMDB Clone",
+  "date": "2024-02-09",
+  "summary": "Tracks the movies I've watched in one list.",
+  "imageAlt": "A wooden pier reaching into a green lake, with mountains behind.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "IMDB Clone"
+}

@@ -1,0 +1,1 @@
+Krish, Mahek, and I joined forces for a 36-hour hackathon aiming to revolutionize learning. We observed Gen-Z's preference for bite-sized content over in-depth studies. Taking inspiration from TikTok and Reels, we conceptualized Doom Scroll: an app featuring an engaging Instagram Reels-style feed on various topics, powered by a fine-tuned GPT-4 model.

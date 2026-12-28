@@ -1,0 +1,19 @@
+{
+  "title": "Scripts",
+  "date": "2024-02-12",
+  "summary": "Naah... Automate it!",
+  "imageAlt": "A desk with a leather notebook, a set square and a pen, beside an orange chair.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/OS-IV"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "ServerAutomation",
+  "license": "MIT"
+}

@@ -1,0 +1,1 @@
+Hrituparna Pathak and I worked on a project for our 5th semester Digital Image Processing class. We made EdiImg, a simple desktop app for editing images. It's built with Python and has lots of tools to help you change your photos.

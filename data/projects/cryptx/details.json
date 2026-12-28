@@ -1,0 +1,19 @@
+{
+  "title": "CryptX",
+  "date": "2024-02-12",
+  "summary": "The platform behind our club's Randomize(); cryptic hunt event.",
+  "imageAlt": "The CryptX logo, two silver arrows crossing on black.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "CryptX Link",
+      "href": "https://cryptx.randomizemuj.com"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-V",
+  "codeName": "CryptX",
+  "license": "MIT"
+}

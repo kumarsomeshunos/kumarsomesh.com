@@ -1,0 +1,1 @@
+Khagendra and I are working on the OBE Tool as our minor project for MU-Jaipur. It's a platform to manage Outcome Based Education processes efficiently. It helps with curriculum mapping and performance analysis to meet accreditation standards and educational goals.

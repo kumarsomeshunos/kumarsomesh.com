@@ -1,0 +1,13 @@
+{
+  "title": "Startup Weekend Jaipur",
+  "date": "2024-02-11",
+  "summary": "A website that helps event planners, with secure QR code entry.",
+  "imageAlt": "Google for Startups and Techstars Startup Weekend Jaipur logos.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "SWJ",
+  "license": "MIT"
+}

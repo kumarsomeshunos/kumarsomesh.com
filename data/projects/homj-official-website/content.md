@@ -1,0 +1,1 @@
+The website, serving as the official platform for HOMJ Club, enabled users to write and publish blogs, stories, and comments, while also facilitating profile creation and friend connections. It was essentially a basic copy of Medium. However, due to a change in leadership, the site was never launched.

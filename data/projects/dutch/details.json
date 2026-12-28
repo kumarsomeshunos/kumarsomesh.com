@@ -1,0 +1,41 @@
+{
+  "title": "Dutch",
+  "date": "2026-05-29",
+  "summary": "Open-source expense splitting for friends and groups",
+  "description": "Dutch is a Splitwise-like Progressive Web App for splitting shared expenses — track who owes whom, record settlements, and manage group costs, all from an installable mobile-first app.",
+  "imageAlt": "The Dutch app on a phone, showing balances and recent expenses.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Dutch",
+      "href": "https://dutch.kumarsomesh.com"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/hisaab"
+    }
+  ],
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "React",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Drizzle ORM",
+    "PostgreSQL",
+    "Neon",
+    "Resend",
+    "Zod",
+    "Cloudflare R2",
+    "next-pwa",
+    "IndexedDB",
+    "Vercel",
+    "Vercel Analytics"
+  ],
+  "status": "Completed",
+  "version": "MK-II",
+  "codeName": "hisaab",
+  "license": "MIT"
+}

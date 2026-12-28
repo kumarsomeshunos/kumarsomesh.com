@@ -1,0 +1,19 @@
+{
+  "title": "ICCT'23",
+  "date": "2024-02-10",
+  "summary": "International Conference On Intelligent Communication And Computational Techniques",
+  "imageAlt": "The words \"ICCT'23, be a part of a wonderful conference\" over a photo of a fort.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "ICCT Website",
+      "href": "https://icct.co.in/index.php"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "ICCT'23",
+  "license": "MIT"
+}

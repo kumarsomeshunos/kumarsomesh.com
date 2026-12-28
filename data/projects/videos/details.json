@@ -1,0 +1,34 @@
+{
+  "title": "Videos",
+  "date": "2026-10-12",
+  "summary": "Share a video with a link. Captions, a transcript and AI-written titles included.",
+  "description": "A private, invite-only place to upload a video and get a link anyone can open, with a Loom-style player, automatic captions and a clickable transcript, and an AI step that polishes the captions and writes the title and description. I built it to send proposal videos to people, after Loom capped me at 25 videos.",
+  "imageAlt": "A video player with captions beside the words \"Share a video with a link.\"",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Live site",
+      "href": "https://videos.kumarsomesh.com"
+    }
+  ],
+  "technologies": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "FastAPI",
+    "Python",
+    "MongoDB Atlas",
+    "Cloudflare R2",
+    "Cloudflare Tunnel",
+    "ffmpeg",
+    "faster-whisper",
+    "OpenRouter",
+    "Docker",
+    "Vercel"
+  ],
+  "status": "Completed",
+  "version": "MK-I"
+}

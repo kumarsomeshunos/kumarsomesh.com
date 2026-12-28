@@ -1,0 +1,13 @@
+{
+  "title": "EdiImg",
+  "date": "2024-02-12",
+  "summary": "Image Manipulation Software",
+  "imageAlt": "Snowy mountains reflected in a still lake under dark clouds.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "DIPTool",
+  "license": "MIT"
+}

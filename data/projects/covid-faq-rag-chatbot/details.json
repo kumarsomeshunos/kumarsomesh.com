@@ -1,0 +1,23 @@
+{
+  "title": "COVID-19 FAQ RAG Chatbot",
+  "date": "2025-01-28",
+  "summary": "AI-powered chatbot using Retrieval-Augmented Generation for COVID-19 FAQs",
+  "description": "An AI-powered chatbot that provides accurate answers to COVID-19 FAQs using Retrieval-Augmented Generation (RAG) with vector database similarity search, context-aware conversations, and text summarization.",
+  "imageAlt": "A diagram of a chatbot answering COVID-19 questions from a knowledge base.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "technologies": [
+    "Python",
+    "FastAPI",
+    "Streamlit",
+    "Qdrant",
+    "GPT-4",
+    "Pydantic",
+    "RAG",
+    "DIAL"
+  ],
+  "status": "Completed",
+  "version": "1.0.0",
+  "codeName": "EPMONE"
+}

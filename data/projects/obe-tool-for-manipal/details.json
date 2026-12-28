@@ -1,0 +1,19 @@
+{
+  "title": "OBE Tool for Manipal",
+  "date": "2024-02-15",
+  "summary": "A platform to manage Outcome Based Education processes efficiently.",
+  "imageAlt": "An old book lying open on a table.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/Manipal-OBE-Tool"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "OBEMU-Jaipur",
+  "license": "MIT"
+}

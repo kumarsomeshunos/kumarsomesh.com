@@ -1,0 +1,22 @@
+{
+  "title": "WeConnect",
+  "date": "2024-02-09",
+  "summary": "Connecting People, One Click at a Time",
+  "imageAlt": "The WeConnect logo on turquoise.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/EL-Project/"
+    },
+    {
+      "text": "Presentation Slides",
+      "href": "https://docs.google.com/presentation/d/1yVj5RDkM72w83SaoJtM4rSjL3iGJE_eS/edit?usp=drive_link&ouid=110666080312848288621&rtpof=true&sd=true"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "FBClone"
+}

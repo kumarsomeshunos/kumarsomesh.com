@@ -1,0 +1,24 @@
+{
+  "title": "V.I.T.A",
+  "date": "2025-09-25",
+  "summary": "Vital Intake Tracking Assistant — AI-powered health and nutrition tracker",
+  "description": "A Flutter-based health and nutrition app for tracking food, calories, water intake, and goals — featuring on-device ML food recognition using MobileNetV2, barcode scanning, multi-source food API search, and auto-backup.",
+  "imageAlt": "Three phones showing calorie charts, a food photo and a meal list in V.I.T.A.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "TensorFlow Lite",
+    "MobileNetV2",
+    "SQLite",
+    "USDA API",
+    "Open Food Facts",
+    "Material 3",
+    "Android"
+  ],
+  "status": "Completed",
+  "version": "1.0.0",
+  "codeName": "VITA"
+}

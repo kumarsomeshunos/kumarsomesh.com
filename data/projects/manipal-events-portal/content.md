@@ -1,0 +1,1 @@
+Joining a 3-person team, I helped build the Manipal Events Portal. Although new to backend development, I played a role! Our portal aimed to simplify event management for clubs and the entire college, no more event spam in group chats! While we didn't launch due to challenges with the frontend, I learned a lot from the amazing senior developer I worked with.

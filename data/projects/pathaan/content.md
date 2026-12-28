@@ -1,0 +1,1 @@
+Mahek and I are leading the project for Pathaan, a robot you control with your brain. It has a turret. This project blends robotics, brain mapping, and physics for something really cool! Plus, it will be a four-legged robot.

@@ -1,0 +1,1 @@
+Although I didn't build the website from scratch, I teamed up with two others to implement several new features. These included sorting committee members by year and preserving data from previous members. This collaborative effort ensured the website remained relevant and valuable for its users.

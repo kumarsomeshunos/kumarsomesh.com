@@ -1,0 +1,41 @@
+{
+  "title": "Prismock",
+  "date": "2026-04-22",
+  "summary": "Self-Hosted Dynamic Asset Delivery Network",
+  "description": "A self-hosted asset delivery network that accepts raw media uploads, stores them in edge-accessible object storage, and serves files with on-the-fly WebP conversion, CDN caching, and SSO authentication.",
+  "imageAlt": "The Prismock landing page with soft blue, green and purple shapes.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Prismock",
+      "href": "https://prismock.kumarsomesh.com"
+    },
+    {
+      "text": "Prismock API",
+      "href": "https://api-prismock.kumarsomesh.com"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/kumarsomeshunos/prismock"
+    }
+  ],
+  "technologies": [
+    "Next.js 16",
+    "TypeScript",
+    "Tailwind CSS",
+    "FastAPI",
+    "Python",
+    "MongoDB",
+    "Cloudflare R2",
+    "Pillow",
+    "Auth.js (next-auth v5)",
+    "Authentik (OIDC/SSO)",
+    "Cloudflare Tunnels",
+    "Vercel"
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "PRISMOCK"
+}

@@ -1,0 +1,1 @@
+A social media web app where users can create their profiles, connect with friends, and engage through likes and comments on each other's posts. Hrituparna Pathak and I worked on this project. This was our EL project, btw.

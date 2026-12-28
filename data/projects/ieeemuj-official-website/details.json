@@ -1,0 +1,23 @@
+{
+  "title": "IEEEMUJ Official Website",
+  "date": "2024-02-11",
+  "summary": "New features for the IEEE student branch website.",
+  "imageAlt": "The IEEE Student Branch logo for Manipal University Jaipur.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "IEEEMUJ Website",
+      "href": "https://ieeemuj.com/"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/ieeemuj/website"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-II",
+  "codeName": "IEEEMUJ",
+  "license": "MIT"
+}

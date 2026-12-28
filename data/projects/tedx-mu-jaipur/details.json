@@ -1,0 +1,23 @@
+{
+  "title": "TEDxMU-Jaipur",
+  "date": "2024-02-11",
+  "summary": "Event sign-ups, speakers and upcoming events for TEDxMU-Jaipur.",
+  "imageAlt": "A pink, layered X above the word \"Odyssey\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "TEDxMU-Jaipur",
+      "href": "https://tedxmanipaluniversityjaipur.live/"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/muminbhat/TEDxMUJ"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "TEDxMUJ",
+  "license": "MIT"
+}

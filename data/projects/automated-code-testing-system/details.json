@@ -1,0 +1,20 @@
+{
+  "title": "Automated Code Testing System",
+  "date": "2025-02-18",
+  "summary": "Dockerized application for automated test generation and LLM-powered debugging",
+  "description": "A Dockerized application that ingests code from GitHub, automates test case generation, and utilizes LLMs to debug errors — significantly reducing manual code review cycles. Built for Thomson Reuters.",
+  "imageAlt": "A half brain, half gear logo above \"Automated Code Test System\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "technologies": [
+    "Python",
+    "Next.js",
+    "Docker",
+    "LLM",
+    "GitHub API"
+  ],
+  "status": "Completed",
+  "version": "1.0.0",
+  "codeName": "automated-code-testing-system"
+}

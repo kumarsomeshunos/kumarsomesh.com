@@ -1,0 +1,13 @@
+{
+  "title": "HOMJ Official Website",
+  "date": "2024-02-09",
+  "summary": "Humans of Manipal Jaipur Club's Official Digital Hub",
+  "imageAlt": "A typewriter drawing above the words \"Humans of Manipal Jaipur\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "HOMJApp",
+  "license": "MIT"
+}

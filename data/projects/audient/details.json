@@ -1,0 +1,25 @@
+{
+  "title": "Audient",
+  "date": "2025-12-05",
+  "summary": "Local-first AI audio transcription and analysis desktop platform",
+  "description": "A privacy-focused, cross-platform desktop application that captures, transcribes, and analyzes audio using local AI models. Runs entirely offline — no cloud dependencies, no data sharing.",
+  "imageAlt": "The Audient logo, a white microphone on a red circle.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "technologies": [
+    "Electron",
+    "React",
+    "Vite",
+    "FastAPI",
+    "Python",
+    "Llama 3.2",
+    "Faster Whisper",
+    "Sherpa-ONNX",
+    "llama-cpp-python",
+    "PyInstaller"
+  ],
+  "status": "Active",
+  "version": "1.0.0",
+  "codeName": "Hushnote"
+}

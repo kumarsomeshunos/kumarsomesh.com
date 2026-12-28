@@ -1,0 +1,12 @@
+{
+  "title": "ContactsApp",
+  "date": "2024-02-09",
+  "summary": "One of my first web apps, for keeping a list of contacts.",
+  "imageAlt": "An open laptop beside a handwritten notebook on a wooden desk.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "ContactsApp"
+}

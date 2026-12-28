@@ -1,0 +1,27 @@
+{
+  "title": "Manipal Careers Portal",
+  "date": "2024-02-11",
+  "summary": "One-stop Application Hub",
+  "imageAlt": "The domed main building of Manipal University Jaipur.",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Manipal Careers Portal",
+      "href": "https://manipaljaipurcareers.tech/"
+    },
+    {
+      "text": "GitHub (frontend)",
+      "href": "https://github.com/kumarsomeshunos/manipal-job-portal-frontend"
+    },
+    {
+      "text": "GitHub (backend)",
+      "href": "https://github.com/kumarsomeshunos/manipal-job-portal-backend"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "MCP",
+  "license": "MIT"
+}

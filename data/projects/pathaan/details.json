@@ -1,0 +1,19 @@
+{
+  "title": "Pathaan",
+  "date": "2024-02-15",
+  "summary": "Precision Android Targeted for Hostile Annihilation and Nullification",
+  "imageAlt": "A poster of an armed four-legged robot titled \"Introducing Pathaan\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Randomize(); - Pathaan",
+      "href": "https://randomizemuj.com"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "Pathaan",
+  "license": "MIT"
+}

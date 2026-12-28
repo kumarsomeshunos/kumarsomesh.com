@@ -1,0 +1,1 @@
+With Aditya Purnima and Krish Goel, we worked on this project for our club's Randomize(); cryptic hunt event. We used Node.js for the backend and Svelte Kit for the frontend. This platform hosted our cryptic event, showing questions and updating the leaderboard in real-time.

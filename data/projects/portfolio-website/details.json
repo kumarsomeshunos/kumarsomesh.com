@@ -1,0 +1,27 @@
+{
+  "title": "Portfolio Website",
+  "date": "2024-02-12",
+  "summary": "My dynamic website, powered by Node LTS and Next.js 14.",
+  "imageAlt": "A dark homepage that begins \"Hello, I'm Somesh Kumar\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Portfolio Link",
+      "href": "https://beta.kumarsomesh.in"
+    },
+    {
+      "text": "GitHub (frontend)",
+      "href": "https://github.com/kumarsomeshunos/portfolio-website-frontend"
+    },
+    {
+      "text": "GitHub (backend)",
+      "href": "https://github.com/kumarsomeshunos/portfolio-website-backend"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-V",
+  "codeName": "portfolio-website",
+  "license": "MIT"
+}

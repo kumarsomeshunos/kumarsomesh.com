@@ -1,0 +1,23 @@
+{
+  "title": "Doom Scroll",
+  "date": "2024-02-12",
+  "summary": "Because learning shouldn't feel like a chore",
+  "imageAlt": "A phone whose screen rolls out like paper, reading \"Doom Scrrol\".",
+  "authors": [
+    "Somesh Kumar"
+  ],
+  "links": [
+    {
+      "text": "Krish's Portfolio",
+      "href": "https://krishgoel.com"
+    },
+    {
+      "text": "GitHub",
+      "href": "https://github.com/KrishGoel/doomscroll"
+    }
+  ],
+  "status": "Completed",
+  "version": "MK-I",
+  "codeName": "Hackathon Project",
+  "license": "MIT"
+}
