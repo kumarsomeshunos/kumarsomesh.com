@@ -1,0 +1,14 @@
+{
+  "title": "AI Agents, Simply Explained (Then We Build One in Python)",
+  "date": "2026-12-05",
+  "summary": "9 minutes",
+  "description": "Everyone is talking about AI agents, but most explanations are vague. Here is the one line version: an AI agent is a language model that can use tools, running in a loop until the job is done.",
+  "imageAlt": "The words \"AI agents, simply explained\" beside a chip circled by the logos of AI tools and Python.",
+  "youtube": "8v4xubC75_s",
+  "links": [
+    {
+      "text": "Watch on YouTube",
+      "href": "https://www.youtube.com/watch?v=8v4xubC75_s"
+    }
+  ]
+}

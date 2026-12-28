@@ -4,6 +4,8 @@
 
 .card img {
   margin-bottom: 9px;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
 }
 
 .card h2,

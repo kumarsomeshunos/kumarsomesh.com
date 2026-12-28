@@ -1,0 +1,14 @@
+{
+  "title": "Why 1 Database Crashes at 1 Million Users | System Design #2",
+  "date": "2026-06-23",
+  "summary": "28 minutes",
+  "description": "Your app survived going viral — but every server is still hitting ONE database. In this system design video, we fix exactly that, and make the whole thing fast, unbreakable, and readable from anywhere on Earth.",
+  "imageAlt": "A diagram of users, servers, a cache and three databases, titled \"Scalable architecture overview\".",
+  "youtube": "4OhPFmO2kWk",
+  "links": [
+    {
+      "text": "Watch on YouTube",
+      "href": "https://www.youtube.com/watch?v=4OhPFmO2kWk"
+    }
+  ]
+}

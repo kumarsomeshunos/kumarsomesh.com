@@ -1,0 +1,14 @@
+{
+  "title": "How I Change My iOS App Without Waiting for App Store Review",
+  "date": "2026-11-16",
+  "summary": "17 minutes",
+  "description": "Every small change to my iOS app used to mean a new build, a new submission and days of waiting for App Store review. So I built an admin panel that lets me update my app instantly, with no new release.",
+  "imageAlt": "An app waiting for review, marked \"Days\", beside a settings switch, marked \"Seconds\".",
+  "youtube": "BBjCzeBMLRc",
+  "links": [
+    {
+      "text": "Watch on YouTube",
+      "href": "https://www.youtube.com/watch?v=BBjCzeBMLRc"
+    }
+  ]
+}

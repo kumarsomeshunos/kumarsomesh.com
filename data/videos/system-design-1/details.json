@@ -1,0 +1,14 @@
+{
+  "title": "Why Your Website Would Crash at 10,000 Users | System Design #1",
+  "date": "2026-06-14",
+  "summary": "14 minutes",
+  "description": "Most developers can build a website. Very few know what happens when it actually gets traffic. In this video, we start with a single HTML file on a laptop and scale it — step by step — into a system that can handle millions of users.",
+  "imageAlt": "The words \"Your site will crash\" above one red server connected to three others.",
+  "youtube": "BKkz-D38EMQ",
+  "links": [
+    {
+      "text": "Watch on YouTube",
+      "href": "https://www.youtube.com/watch?v=BKkz-D38EMQ"
+    }
+  ]
+}
