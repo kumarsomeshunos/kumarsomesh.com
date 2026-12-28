@@ -3,5 +3,6 @@
   { "label": "projects", "href": "/projects" },
   { "label": "videos", "href": "/videos" },
   { "label": "blogs", "href": "/blogs" },
-  { "label": "now", "href": "/now" }
+  { "label": "now", "href": "/now" },
+  { "label": "contact", "href": "/contact" }
 ]

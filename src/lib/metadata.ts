@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/models/site";
-import type { Item, SectionInfo } from "@/models/types";
+import type { Item, PageInfo, SectionInfo } from "@/models/types";
 
 type Page = {
   title: string;
@@ -33,7 +33,7 @@ export const homeMetadata: Metadata = {
   title: { absolute: homeTitle },
 };
 
-export function pageMetadata(page: SectionInfo): Metadata {
+export function pageMetadata(page: PageInfo): Metadata {
   return build(page);
 }
 

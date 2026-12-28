@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getBlogs } from "@/models/blogs";
 import { getNow } from "@/models/now";
 import { getProjects } from "@/models/projects";
-import { site } from "@/models/site";
+import { contact, site } from "@/models/site";
 import { getVideos } from "@/models/videos";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: { path: string; date?: string }[] = [
     { path: "/" },
     { path: now.path },
+    { path: contact.path },
     ...[...collections, ...now.kinds].flatMap(({ path, items }) => [
       { path },
       ...items.map((item) => ({

@@ -1,3 +1,4 @@
+import contactPage from "../../data/contact.json";
 import footerLinks from "../../data/footer-links.json";
 import navigation from "../../data/navigation.json";
 import quotes from "../../data/quotes.json";
@@ -23,6 +24,8 @@ export const site = {
 };
 
 export type Site = typeof site;
+
+export const contact = { ...contactPage, path: "/contact" };
 
 export function getSection(name: keyof typeof sections): SectionInfo {
   return { ...sections[name], path: `/${name}` };

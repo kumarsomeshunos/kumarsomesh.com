@@ -40,12 +40,15 @@ export type Item = Details & {
   text?: string;
 };
 
-export type SectionInfo = {
+export type PageInfo = {
   path: string;
   title: string;
   intro: string;
   /** Shown under the title in search results. */
   description: string;
+};
+
+export type SectionInfo = PageInfo & {
   /** Text for links that lead back to the section. */
   allLabel: string;
 };
