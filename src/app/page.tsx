@@ -1,4 +1,5 @@
 import { CollectionCards } from "@/components/cards/CollectionCards";
+import { Popup } from "@/components/layout/Popup";
 import { Intro } from "@/components/shared/Intro";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Section } from "@/components/shared/Section";
@@ -15,6 +16,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={profile} />
+      <Popup {...site.popup} />
       <Intro title={site.greeting} text={site.intro} />
       {sections.map((section, index) => (
         <Section

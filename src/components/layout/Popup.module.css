@@ -1,0 +1,58 @@
+.popup {
+  width: min(480px, 100% - 48px);
+  max-height: calc(100% - 48px);
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+}
+
+.popup::backdrop {
+  background: rgb(27 34 48 / 45%);
+}
+
+.content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 48px 32px 36px;
+  text-align: center;
+}
+
+.content img {
+  width: 220px;
+  max-width: 100%;
+  margin-bottom: 14px;
+  border: 0;
+}
+
+.content h2 {
+  font-size: 26px;
+}
+
+.content a {
+  margin-top: 8px;
+  padding: 8px 22px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.content a:hover {
+  background: #f1f3f6;
+}
+
+.content button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 22px/1 var(--sans);
+  cursor: pointer;
+}

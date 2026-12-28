@@ -1,3 +1,5 @@
+import popupDetails from "../../data/popup.json";
+import popupImage from "../../data/popup.webp";
 import contactPage from "../../data/contact.json";
 import footerLinks from "../../data/footer-links.json";
 import navigation from "../../data/navigation.json";
@@ -19,6 +21,7 @@ export const site = {
     alt: siteDetails.shareImageAlt,
   },
   notification,
+  popup: { ...popupDetails, image: popupImage },
   navigation: checkList("navigation.json", navigation, ["label", "href"]),
   footerLinks: checkList("footer-links.json", footerLinks, ["label", "href"]),
   socialLinks: checkList("social-links.json", socialLinks, ["label", "href"]),
