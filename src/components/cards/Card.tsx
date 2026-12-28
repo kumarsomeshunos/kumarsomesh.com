@@ -6,7 +6,6 @@ import styles from "./Card.module.css";
 
 type Props = {
   item: Item;
-  label?: string;
   heading?: "h2" | "h3";
   /** Load the photo straight away instead of when it scrolls into view. */
   eager?: boolean;
@@ -14,7 +13,6 @@ type Props = {
 
 export function Card({
   item,
-  label = item.label,
   heading: Heading = "h3",
   eager,
 }: Props) {
@@ -30,7 +28,7 @@ export function Card({
       <Heading>
         <Link href={item.path}>{item.title}</Link>
       </Heading>
-      <p>{label}</p>
+      <p>{item.label}</p>
       <p>{item.summary}</p>
     </li>
   );

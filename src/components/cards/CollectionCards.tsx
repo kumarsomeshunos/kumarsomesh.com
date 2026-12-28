@@ -13,10 +13,10 @@ type Props = {
 
 export function CollectionCards({ collection, limit, heading, eager }: Props) {
   return (
-    <Cards>
+    <Cards columns={collection.columns}>
       {collection.items.slice(0, limit).map((item, index) => (
         <Card
-          key={item.slug}
+          key={item.path}
           item={item}
           heading={heading}
           eager={eager && index < 3}

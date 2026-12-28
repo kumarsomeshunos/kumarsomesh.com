@@ -57,7 +57,11 @@ export type Link = { label: string; href: string };
 
 export type Quote = { text: string; author: string };
 
-export type Collection = SectionInfo & { items: Item[] };
+export type Collection = SectionInfo & {
+  items: Item[];
+  /** How many cards fit in a row. Three when left out. */
+  columns?: 3 | 4;
+};
 
 export type NowKind = Collection & {
   slug: string;
