@@ -228,7 +228,7 @@ YouTube and Resend are ready and wait for a key. Music is a copy until it has a 
 
 ## Testing Strategy
 
-`node --test` checks which links are allowed; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
+`node --test` checks which links are allowed and how busy outside apps are asked again; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
 
 ---
 
@@ -250,8 +250,8 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
 - [ ] Four projects had another project's README as their text, so they show only their short description: genesis, portfolio-website, startup-weekend-jaipur, tedx-mu-jaipur.
-- [ ] Hardly any automated tests: only `src/lib/links.test.mjs`.
-- [ ] Hardcover refuses builds that follow each other too quickly (error 429). Wait a minute and build again.
+- [ ] Hardly any automated tests: only `links.test.mjs` and `retry.test.mjs` in `src/lib`.
+- [ ] Hardcover (429) and Steam (420) sometimes refuse a build because of too many requests, which made a deploy fail on 2026-12-29. `src/lib/retry.ts` now waits and asks up to three more times. If a build still fails with one of these, wait a few minutes and build again.
 
 ---
 
@@ -290,3 +290,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Added dark mode, with a switch in the menu. |
 | 2026-12-29 | Checked the security of the whole site: no keys are visible to visitors. Added a bot check to the contact form, security headers, and a list of allowed links. Cloudflare now refuses encryption older than TLS 1.2. |
 | 2026-12-29 | Read 14 email reports: everything sent through Zoho passed. Fake mail from the domain now goes to spam. Explained the keys in `.env` in more detail. |
+| 2026-12-29 | A deploy failed because Hardcover got too many requests. The site now waits and tries again when Hardcover or Steam is busy. |
