@@ -1,0 +1,47 @@
+# Saves the newest books, movies, games and commits in data/saved. A change is
+# committed to main, which makes Amplify build the site again.
+name: Save data
+
+on:
+  schedule:
+    # Midnight in India. GitHub's clock is on UTC, and it can start late.
+    - cron: "30 18 * * *"
+  # Adds a "Run workflow" button on the Actions page.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: save-data
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run save-data
+        env:
+          HARDCOVER_API: ${{ secrets.HARDCOVER_API }}
+          JELLYFIN_URL: ${{ secrets.JELLYFIN_URL }}
+          JELLYFIN_API_KEY: ${{ secrets.JELLYFIN_API_KEY }}
+          JELLYFIN_USER_ID: ${{ secrets.JELLYFIN_USER_ID }}
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+      # Also runs when one app failed, so the others still get updated.
+      - name: Commit what changed
+        if: ${{ !cancelled() }}
+        run: |
+          git add data/saved
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update saved data"
+          git pull --rebase
+          git push
