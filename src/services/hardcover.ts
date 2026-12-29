@@ -1,8 +1,10 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { cache } from "react";
-import { retryWhenBusy } from "@/lib/retry";
 
 const api = "https://api.hardcover.app/v1/graphql";
 const oneHour = 3600;
+const timeLimit = 20_000;
 
 /** Hardcover's number for a book that is being read. The other one asked for, 3, is read. */
 export const readingNow = 2;
@@ -41,27 +43,23 @@ export type HardcoverBook = {
   };
 };
 
-/**
- * The books being read, then the ones already read, checked once an hour.
- * Needs HARDCOVER_API. Next.js remembers GET requests within a page by itself,
- * but this is a POST, so it needs `cache`.
- */
-export const getReadingList = cache(async (): Promise<HardcoverBook[]> => {
-  const key = process.env.HARDCOVER_API;
-  if (!key) return [];
+export const isConnected = () => Boolean(process.env.HARDCOVER_API);
 
-  const response = await retryWhenBusy(() =>
-    fetch(api, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${key}`,
-      },
-      body: JSON.stringify({ query }),
-      next: { revalidate: oneHour },
-    }),
-  );
-  // Pages that already exist stay online when this fails.
+/** Where scripts/save-books.mjs keeps the books as they were at the last build. */
+export const getSavedBooksPath = () => path.join(process.cwd(), "saved/books.json");
+
+/** Fails when Hardcover does. `send` is there for the script, which is more patient. */
+export async function askForBooks(send: typeof fetch = fetch): Promise<HardcoverBook[]> {
+  const response = await send(api, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.HARDCOVER_API}`,
+    },
+    body: JSON.stringify({ query }),
+    next: { revalidate: oneHour },
+    signal: AbortSignal.timeout(timeLimit),
+  });
   if (!response.ok) {
     throw new Error(`Hardcover answered ${response.status}`);
   }
@@ -71,4 +69,22 @@ export const getReadingList = cache(async (): Promise<HardcoverBook[]> => {
     throw new Error(`Hardcover rejected the query: ${errors[0].message}`);
   }
   return data.me[0].user_books;
+}
+
+/**
+ * The books being read, then the ones already read, checked once an hour.
+ * When Hardcover fails, the saved books are shown instead. Needs HARDCOVER_API.
+ * Next.js remembers GET requests within a page by itself, but this is a POST,
+ * so it needs `cache`.
+ */
+export const getReadingList = cache(async (): Promise<HardcoverBook[]> => {
+  if (!isConnected()) return [];
+  try {
+    return await askForBooks();
+  } catch (error) {
+    const saved = await readFile(getSavedBooksPath(), "utf8").catch(() => undefined);
+    if (!saved) throw error;
+    console.error("Showing the saved books:", error);
+    return JSON.parse(saved);
+  }
 });
