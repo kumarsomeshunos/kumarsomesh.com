@@ -1,0 +1,39 @@
+{
+  "notFound": {
+    "title": "This page doesn't exist",
+    "text": "I've rebuilt this website so many times that some pages didn't survive the move. This could be one of them. Or it's a typo, but I'm happy to take the blame.",
+    "link": "Back to the homepage"
+  },
+  "snooping": [
+    {
+      "addresses": ["wp-", "wordpress", "xmlrpc"],
+      "title": "This isn't WordPress",
+      "text": "It never was. If you're a bot, thanks for checking, see you again in four minutes. If you're a person, I admire the optimism."
+    },
+    {
+      "addresses": [".env", ".git", ".aws", ".ssh", "credentials"],
+      "title": "Nice try",
+      "text": "You were hoping I'd left my passwords lying around. Fair enough, I've met me. But they're not here. The code is public on GitHub anyway, so you can read it without breaking in."
+    },
+    {
+      "addresses": ["phpmyadmin", "mysql", ".sql", ".bak", ".zip", "backup"],
+      "title": "There's no database",
+      "text": "It's a folder of text files, and the whole folder is already on GitHub. You're breaking into an open house."
+    },
+    {
+      "addresses": ["admin", "login", "signin", "dashboard"],
+      "title": "There's nothing to log in to",
+      "text": "The admin panel is me, opening a text file and hoping I didn't forget a comma."
+    },
+    {
+      "addresses": [".php", ".asp", ".cgi"],
+      "title": "Wrong decade",
+      "text": "Nothing here ends in that. Give me time though, I've rebuilt this website in almost everything else."
+    }
+  ],
+  "crashed": {
+    "title": "I broke something",
+    "text": "This one is on me, not on you. Try again. If it still doesn't work, we can both pretend you never saw it.",
+    "button": "Try again"
+  }
+}

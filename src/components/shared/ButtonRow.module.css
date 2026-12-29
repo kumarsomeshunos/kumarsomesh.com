@@ -5,13 +5,18 @@
   margin-top: 20px;
 }
 
-.buttons a {
+.buttons a,
+.buttons button {
   padding: 8px 22px;
   border: 1px solid var(--ink);
+  background: var(--paper);
   color: var(--ink);
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.buttons a:hover {
+.buttons a:hover,
+.buttons button:hover {
   background: var(--soft);
 }
