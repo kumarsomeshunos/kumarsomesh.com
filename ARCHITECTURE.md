@@ -26,7 +26,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 | ----- | ------ | ------- | ----- |
 | Language | TypeScript | 5.9.3 | Strict mode |
 | Framework | Next.js (App Router) | 16.5.3 | Every page is built ahead of time |
-| UI | React | 19.3.1 | Server components, five client components (`NavLink`, `ThemeButton`, `CloseButton`, `PopupDialog`, `ContactForm`) |
+| UI | React | 19.3.1 | Server components, six client components (`NavLink`, `ThemeButton`, `CloseButton`, `PopupDialog`, `ContactForm`, `BotCheck`) |
 | Styling | Plain CSS and CSS modules | — | No CSS framework, system fonts only |
 | Content | JSON and Markdown files | — | In `data/` |
 | Runtime | Node.js | 20.9 or later | Built with 24 |
@@ -76,15 +76,15 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 └── src/
     ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
     ├── models/               Models: one file per kind of content, and types.ts
-    ├── services/             One file per outside app: youtube, hardcover, jellyfin, steam, github, resend
+    ├── services/             One file per outside app: youtube, hardcover, jellyfin, steam, github, resend, turnstile
     ├── components/           Views: one component per file, styles beside it
     │   ├── layout/           Header, notification, pop-up, footer
     │   ├── cards/            Cards and the pages made of them
     │   ├── item/             The page for one item
-    │   ├── contact/          Contact form
+    │   ├── contact/          Contact form and its bot check
     │   ├── updates/          List of updates
     │   └── shared/           Small parts used in several places
-    └── lib/                  Helpers: dates and text, Markdown, page titles, search data, photo sizes
+    └── lib/                  Helpers: dates and text, Markdown, safe links, page titles, search data, photo sizes
 ```
 
 ---
@@ -101,7 +101,7 @@ src/services ──────┘
 ```
 
 - **Controllers (`src/app`)** ask models for data and pass it to components. No data work happens here.
-- **Models (`src/models`)** turn data files and answers from services into the shapes in `types.ts`. Only models read `data/` and call services. The one exception is the contact form's action, a controller, which hands a checked message to `resend.ts`.
+- **Models (`src/models`)** turn data files and answers from services into the shapes in `types.ts`. Only models read `data/` and call services. The one exception is the contact form's action, a controller, which has `turnstile.ts` check for spam programs and hands the message to `resend.ts`.
 - **Services (`src/services`)** talk to one outside app each and know nothing about the site.
 - **Views (`src/components`)** show what they are given. They import types from models, never data.
 - Code files stay under about 120 lines.
@@ -179,6 +179,9 @@ Any other address returns a 404.
 - **Hardcover for books.** Considered Google Books, which is mainly a catalogue, and Goodreads, which has no API any more. Hardcover tracks reading status.
 - **Book descriptions are treated as plain text.** Anyone can edit them on Hardcover, so they can't be allowed to add HTML or links.
 - **Resend for the contact form.** One request with no new package, and a free plan. Its shared sender only delivers to the address the Resend account was made with.
+- **Turnstile for the contact form.** The form had only a hidden field against spam programs, so one could have flooded the inbox. Considered a rate limit in Cloudflare, which doesn't cover the amplify.app address. Turnstile stays hidden unless it has doubts, and needs JavaScript.
+- **Security headers are in `next.config.ts`.** They stop other sites from showing this one in a frame, and list everything a page may load. A new outside script, picture address or embed has to be added there first. Inline scripts are allowed, because the stricter way (a new code for each visit) would mean pages can't be built ahead of time.
+- **Links in Markdown can only go to web pages, email addresses and places on this site** (`src/lib/links.ts`). Commit messages show on the updates page, so a link in one must not be able to run code.
 - **`marked` for Markdown.** Considered `react-markdown`, which brings in many more packages. `marked` has no dependencies and runs only during the build.
 - **Plain CSS.** Considered Tailwind. The design is small enough that a framework would add more than it saves.
 - **The pop-up shows once, only on the homepage.** Google warns that boxes covering a page can hurt its place in search, so it never covers the page someone came from a search to read, other than the homepage.
@@ -198,6 +201,7 @@ Kept in `.env`, which is never committed. The same values have to be set whereve
 | -------- | ------- | -------- | ------- |
 | `HARDCOVER_API` | Shows books | No | No Books pages |
 | `RESEND_API_KEY` | Delivers contact form messages | For the form | The form asks people to email instead |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Keeps spam programs out of the contact form. `.env` has Cloudflare's public test keys, the host needs the real ones. The site key is public and read during the build | For the form | The form asks people to email instead |
 | `GITHUB_TOKEN` | Raises GitHub's limit of 60 requests an hour, which a shared host can use up | No | Asks without a token |
 | `JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER_ID` | Shows movies and shows | No | No Movies pages |
 | `STEAM_API_KEY`, `STEAM_ID` | Shows games | No | No Games pages |
@@ -215,6 +219,7 @@ YouTube and Resend are ready and wait for a key. Music is a copy until it has a 
 | Hardcover (GraphQL) | Books and covers | API key, can expire | Existing pages stay, a new build stops |
 | GitHub | Commits for the updates page | Optional token | Existing pages stay, a new build stops |
 | Resend | Contact form email | API key | The visitor is asked to email instead and keeps their text |
+| Cloudflare Turnstile | Bot check on the contact form | Site key and secret key | The visitor is asked to email instead and keeps their text |
 | YouTube Data API v3 | New videos | API key | Existing pages stay, a new build stops |
 | Jellyfin | Watched movies and shows, and their posters | API key and user id | Existing pages stay, a new build stops |
 | Steam (Web API and store) | Played games, store text and posters | API key; none for the store | Existing pages stay, a new build stops |
@@ -223,7 +228,7 @@ YouTube and Resend are ready and wait for a key. Music is a copy until it has a 
 
 ## Testing Strategy
 
-No automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
+`node --test` checks which links are allowed; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
 
 ---
 
@@ -237,14 +242,14 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 
 ## Technical Debt
 
-- [ ] www.kumarsomesh.com shows the site too instead of sending people to kumarsomesh.com. Every page names kumarsomesh.com as its real address, so search is fine, but a redirect in Amplify would be cleaner.
 - [ ] The songs are a copy and don't update by themselves.
 - [ ] `amplify.jsonc` holds Amplify's Next.js adapter at 1.1.0. Version 1.1.1 writes routing rules Amplify refuses, so the deploy step fails ([issue 229](https://github.com/aws-amplifygen3/amplifygen3/issues/229)). Move to the first version after 1.1.1.
 - [ ] The YouTube and Resend connections were only tested with stand-in answers, because there are no keys yet.
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
 - [ ] Four projects had another project's README as their text, so they show only their short description: genesis, portfolio-website, startup-weekend-jaipur, tedx-mu-jaipur.
-- [ ] No automated tests.
+- [ ] Hardly any automated tests: only `src/lib/links.test.mjs`.
+- [ ] Hardcover refuses builds that follow each other too quickly (error 429). Wait a minute and build again.
 
 ---
 
@@ -281,3 +286,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Every thumbnail is now shown whole with a margin around it, like the posters. |
 | 2026-12-28 | Replaced the dummy albums with real songs, added a pop-up for Plan90, the top banner, a new favicon in the site's style, and better search data. Rewrote the small texts in the owner's voice, and cut the footer down to a quote, other projects and 42. Pages no longer move while they load. Tested every page on phone, tablet and desktop sizes. |
 | 2026-12-28 | Added dark mode, with a switch in the menu. |
+| 2026-12-29 | Checked the security of the whole site: no keys are visible to visitors. Added a bot check to the contact form, security headers, and a list of allowed links. Cloudflare now refuses encryption older than TLS 1.2. |
