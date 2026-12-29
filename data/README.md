@@ -7,7 +7,7 @@ Almost everything you read on the website is in this folder. You don't need to k
 | I want to change | Open |
 | --- | --- |
 | The homepage: greeting, intro, buttons, which sections it shows and how many items | `pages/home.json` |
-| My name, job title, email address or the "page not found" words | `site/general.json` |
+| My name, job title or email address | `site/general.json` |
 | The menu | `site/menu.json` |
 | The banner at the top of every page | `site/banner.json` |
 | The pop-up on the homepage | `site/popup.json`, and its picture `site/popup.webp` |
@@ -18,10 +18,13 @@ Almost everything you read on the website is in this folder. You don't need to k
 | The titles and intros of Projects, Videos, Blogs and Now | `pages/sections.json` |
 | The words on the contact page | `pages/contact.json` |
 | The words on the updates page, and updates written by hand | `pages/updates.json` |
+| The words on error pages, and the jokes for people who try addresses like `/wp-admin` | `pages/errors.json` |
+| The hidden messages: in the console, in the page source, in `/robots.txt` and in `/humans.txt` | `pages/hidden.json` |
 | A project | its folder in `projects/` |
 | A blog post | its folder in `blogs/` |
 | A video | its folder in `videos/` |
 | A song | its folder in `now/music/` |
+| What I think of a book, movie, show, song or game | a file in `now/notes/`, see below |
 | The titles and intros of Books, Movies, Music and Games | `now/kinds.json` |
 | Small words beside books, movies and games, such as "Reading now" | `now/books.json`, `now/movies.json`, `now/games.json` |
 
@@ -72,13 +75,17 @@ Those four are always needed. The rest are optional:
 | `"links": [{ "text": "GitHub", "href": "https://github.com/..." }]` | Show links under the text |
 | `"authors": ["Somesh Kumar", "A friend"]` | Say who else made it |
 | `"technologies": ["Python", "React"]` | Say what it was built with |
-| `"youtube": "8v4xubC75_s"` | Say which YouTube video this is. Only for videos |
+| `"youtube": "8v4xubC75_s"` | Say which YouTube video this is, so it plays on the page. Only for videos |
 
 `status`, `version`, `codeName`, `license` and `tags` are only notes. The website doesn't show them.
 
 The newest date comes first. To remove something, delete its folder, or hide it with `"draft": true`.
 
 **More pictures:** put them in the same folder as `.webp` files, at most 1280 wide, and write `![What it shows](my-picture.webp)` in `content.md`.
+
+## Write a note under a book, movie, show, song or game
+
+Make a file in `now/notes/` named like the page's address. For `/now/books/red-rising`, that is `now/notes/books/red-rising.md`. Write anything in it, in Markdown, and it shows on that page under "What I think". Delete the file to take it off again. The folders are `books`, `movies` (shows too), `music` and `games`.
 
 ## Good to know
 

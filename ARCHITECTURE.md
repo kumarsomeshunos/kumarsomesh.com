@@ -53,7 +53,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 ├── data/                     The site's own content: change it without touching code
 │   ├── README.md             How to change the site, for people who don't code
 │   ├── site/                 Shown on every page, or about the whole site
-│   │   ├── general.json      Name, job title, theme button label, email, YouTube channel, footer words, page not found
+│   │   ├── general.json      Name, job title, theme button label, email, YouTube channel, footer words
 │   │   ├── menu.json         The menu, in this order
 │   │   ├── banner.json       The banner above the menu. No message, no banner
 │   │   ├── popup.json, popup.webp   The pop-up on the homepage and its picture. No title, no pop-up
@@ -65,12 +65,15 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   │   ├── home.json         Greeting, intro, buttons, and the sections with their order and number of items
 │   │   ├── sections.json     Title and short texts for each section
 │   │   ├── contact.json      Words on the contact page
+│   │   ├── errors.json       Words on the error pages, and greetings for addresses such as /wp-admin
+│   │   ├── hidden.json       Messages in the console, the page source, robots.txt and humans.txt
 │   │   └── updates.json      Words on the updates page, the GitHub repository, updates written by hand
 │   ├── projects/<slug>/      One folder per project
 │   ├── blogs/<slug>/         One folder per post
 │   ├── videos/<slug>/        One folder per video
 │   ├── now/kinds.json        Title and short texts for books, movies, music, games
 │   ├── now/books.json, movies.json, games.json   Words shown with each. The items come from outside apps
+│   ├── now/notes/<kind>/<slug>.md   The owner's own words, shown under that book, movie, song or game
 │   ├── saved/                Written by the script every night. Don't edit: changes are overwritten
 │   └── now/music/<slug>/    Songs, copied from Last.fm on 2026-10-19
 │       ├── details.json      Title, date, summary, links and so on
@@ -123,7 +126,7 @@ data/ ──> src/models ──> src/app (pages) ──> src/components ──> 
 - **Pictures** of books, movies and games are saved as `.webp`, at most 500px wide, and downloaded again only when they change. The address of the Jellyfin server never appears in a file, on a page or in the script's log, because the repository and its logs are public. For the same reason only the month something was watched is saved.
 - **Games** come only from Steam: every game with playing time, in whole hours. A game without a poster in the store is left out.
 - **Videos** come from `data/videos` and, with a key, from YouTube. If a folder has the same `youtube` id as an upload, the folder wins, so it can hold a better address, a longer text or `draft: true` to hide the video.
-- **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. New commits appear after the next midnight, and the automatic ones are left out. Commit messages are public on this page. The commits of the six older website repositories, back to September 2023, were copied into the file once, because most of those repositories are private: `portfolio-website-backend`, `portfolio-website-frontend`, `personal-website-frontend`, `kumarsomesh.com-backend`, `kumarsomesh.com-X` and `kumarsomesh.com-XI`. Credits, session links and details of the admin sign-in were left out.
+- **Updates** are the entries in `data/pages/updates.json` plus every commit pushed to the repository, grouped by day. New commits appear after the next midnight, and the automatic ones are left out. Commit messages are public on this page. The commits of the six older website repositories, back to September 2023, were copied into the file once, because most of those repositories are private: `portfolio-website-backend`, `portfolio-website-frontend`, `personal-website-frontend`, `kumarsomesh.com-backend`, `kumarsomesh.com-X` and `kumarsomesh.com-XI`. Credits, session links and details of the admin sign-in were left out.
 
 **To add content:** add a folder (its name becomes the address), or a line to a list file.
 
@@ -156,7 +159,7 @@ Defined in `src/models/types.ts`.
 
 | Interface | Method/Signature | Purpose | Auth |
 | --------- | ---------------- | ------- | ---- |
-| `/` | Page | Homepage, as laid out in `home.json` | None |
+| `/` | Page | Homepage, as laid out in `data/pages/home.json` | None |
 | `/projects`, `/videos`, `/blogs` | Page | Everything in a section | None |
 | `/projects/<slug>`, `/videos/<slug>`, `/blogs/<slug>` | Page | One item | None |
 | `/now` | Page | Books, movies, music and games | None |
@@ -165,9 +168,10 @@ Defined in `src/models/types.ts`.
 | `/contact` | Page | Contact form, email and social links | None |
 | `sendMessage` | Server action | Checks the contact form and emails it | None, hidden field against spam |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
+| `/humans.txt` | File | A joke for whoever looks | None |
 | `/about`, `/books/<slug>`, `/videos/<YouTube id>` | Redirect | Addresses of the previous site, sent to `/`, `/now/books` and the video's page | None |
 
-Any other address returns a 404.
+Any other address returns a 404. Its words depend on the address: `errors.json` has greetings for people looking for an admin page or a password file.
 
 ---
 
@@ -192,9 +196,13 @@ Any other address returns a 404.
 - **Plain CSS.** Considered Tailwind. The design is small enough that a framework would add more than it saves.
 - **The pop-up shows once, only on the homepage.** Google warns that boxes covering a page can hurt its place in search, so it never covers the page someone came from a search to read, other than the homepage.
 - **Pages for single books, movies, songs and games stay out of search** (`noindex`, not in the sitemap). Their text comes from other places, and Google prefers sites with original text. The lists themselves are in.
-- **Search data:** the homepage says whose site it is (`ProfilePage`, `Person`, `WebSite`), posts say who wrote them. No video data, because Google wants the video playing on the page and ours link to YouTube.
+- **Search data:** the homepage says whose site it is (`ProfilePage`, `Person`, `WebSite`), posts say who wrote them. No video data yet. It became possible when videos started playing on the page.
 - **Pictures in a text get a set width.** Without it the browser keeps no room for them, and the text jumps when they arrive.
 - **Dark mode is one list of colours.** Every colour in `globals.css` has a light and a dark value (`light-dark()`). The page follows the visitor's device until they press the half circle in the menu; the browser remembers that choice, and `ThemeScript` brings it back before anything is drawn. Pages always print in light. The pop-up picture sits on white, so dark logos stay readable.
+- **Videos load YouTube only when pressed.** Its player would add a lot of weight to every video page. Until then the page shows our own picture, which is a plain link to YouTube without JavaScript. The player comes from `youtube-nocookie.com`, allowed in `next.config.ts`.
+- **Greetings for snoopers are picked in the browser.** Considered a page for each address, or rewrites. This way every missing address is still a real 404, and Amplify, which has refused routing rules before, needs none.
+- **`robots.txt` is a route of its own,** because the file Next.js writes can't hold a note.
+- **Notes on books, movies, songs and games live apart from `data/saved`,** so the nightly update can't overwrite them. A note whose item is gone is ignored, so that a change in an outside app never breaks a build.
 - **System fonts.** Georgia and Verdana need no download.
 
 ---
@@ -302,3 +310,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | The Plan90 links in the banner and pop-up open a new tab. Corrected the LinkedIn and X links and added First. Compared `data/` with the old site's database once, by hand: added the full AI agents guide and the newer project and post texts without dashes. The site has no connection to that database. |
 | 2026-12-29 | First run of the nightly update on GitHub worked: it reached Hardcover, Jellyfin, Steam and GitHub, and its commit started an Amplify build. |
 | 2026-12-29 | Sorted the loose files in `data/` into `site` and `pages`, gave the menu and banner files plain names, and wrote `data/README.md`, a guide for people who don't code. Added buttons under the homepage intro, set in `pages/home.json`. |
+| 2026-12-29 | Rewrote project cards, project openings and song notes in the owner's voice. Added hidden messages, `humans.txt`, funnier error pages and greetings for snoopers. Videos play on their page. Books, movies, songs and games can have a note in `data/now/notes`. |
