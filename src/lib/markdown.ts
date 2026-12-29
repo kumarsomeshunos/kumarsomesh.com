@@ -1,5 +1,6 @@
 import { Marked, type Tokens } from "marked";
 import { getImageProps, type StaticImageData } from "next/image";
+import { isSafeLink } from "./links";
 import { photoSizes } from "./photo-sizes";
 
 type FindImage = (file: string) => Promise<StaticImageData>;
@@ -43,6 +44,10 @@ export async function renderMarkdown(text: string, findImage: FindImage) {
       heading({ tokens, depth }: Tokens.Heading) {
         const tag = `h${depth + shift}`;
         return `<${tag}>${this.parser.parseInline(tokens)}</${tag}>\n`;
+      },
+      link({ href, tokens }: Tokens.Link) {
+        // False means marked writes the link as usual. Any other address shows as text.
+        return isSafeLink(href) ? false : this.parser.parseInline(tokens);
       },
       image({ href, text }: Tokens.Image) {
         const image = images.get(href)!;
