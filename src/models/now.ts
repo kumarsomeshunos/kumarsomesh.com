@@ -19,23 +19,31 @@ function getItems(kind: string): Promise<Item[]> {
   return sources[kind]?.() ?? readItems(`now/${kind}`).then(arrange);
 }
 
+function isKind(slug: string): slug is keyof typeof nowKinds {
+  return Object.hasOwn(nowKinds, slug);
+}
+
+async function readKind(slug: keyof typeof nowKinds): Promise<NowKind> {
+  return {
+    ...nowKinds[slug],
+    slug,
+    path: `/now/${slug}`,
+    items: await getItems(slug),
+  };
+}
+
 /** A kind with nothing in it is left out. */
 export async function getNow(): Promise<Now> {
-  const kinds = await Promise.all(
-    Object.entries(nowKinds).map(async ([slug, info]) => ({
-      ...info,
-      slug,
-      path: `/now/${slug}`,
-      items: await getItems(slug),
-    })),
-  );
+  const kinds = await Promise.all(Object.keys(nowKinds).filter(isKind).map(readKind));
   return {
     ...getSection("now"),
     kinds: kinds.filter(({ items }) => items.length > 0),
   };
 }
 
+/** Asks only the app this kind comes from, so the others can't break its pages. */
 export async function getNowKind(slug: string): Promise<NowKind> {
-  const { kinds } = await getNow();
-  return kinds.find((kind) => kind.slug === slug) ?? notFound();
+  if (!isKind(slug)) notFound();
+  const kind = await readKind(slug);
+  return kind.items.length > 0 ? kind : notFound();
 }
