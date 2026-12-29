@@ -68,12 +68,14 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   ├── videos/<slug>/        One folder per video
 │   ├── now/kinds.json        Title and short texts for books, movies, music, games
 │   ├── now/books.json, movies.json, games.json   Words shown with each. The items come from outside apps
+│   ├── saved/                Written by the script every night. Don't edit: changes are overwritten
 │   └── now/music/<slug>/    Songs, copied from Last.fm on 2026-10-19
 │       ├── details.json      Title, date, summary, links and so on
 │       ├── content.md        The full text
 │       ├── thumbnail.webp    1280x800, 1280x720 for videos, 500x500 for songs
 │       └── *.webp            Images used in content.md
-├── scripts/save-books.mjs   Runs before every build and saves the books in saved/ (not in git)
+├── .github/workflows/save-data.yml   Saves the newest data at midnight and commits it
+├── scripts/                  save-data.mjs asks the outside apps, save-list.mjs writes what they answer
 └── src/
     ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
     ├── models/               Models: one file per kind of content, and types.ts
@@ -95,14 +97,13 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 The app follows MVC, mapped onto the folders Next.js expects:
 
 ```
-data/ ─────────────┐
-                   ├──> src/models ──> src/app (pages) ──> src/components ──> HTML
-src/services ──────┘
-(outside apps)
+outside apps ──> src/services ──> scripts/save-data.mjs ──> data/saved   (every night)
+
+data/ ──> src/models ──> src/app (pages) ──> src/components ──> HTML    (every build)
 ```
 
 - **Controllers (`src/app`)** ask models for data and pass it to components. No data work happens here.
-- **Models (`src/models`)** turn data files and answers from services into the shapes in `types.ts`. Only models read `data/` and call services. The one exception is the contact form's action, a controller, which has `turnstile.ts` check for spam programs and hands the message to `resend.ts`. `scripts/save-books.mjs` also calls a service, before the build starts.
+- **Models (`src/models`)** turn data files into the shapes in `types.ts`. Only models read `data/`. The only service used while someone visits belongs to the contact form: its action, a controller, has `turnstile.ts` check for spam programs and hands the message to `resend.ts`. The other services are only called by `scripts/save-data.mjs`; models use their types and read what it saved.
 - **Services (`src/services`)** talk to one outside app each and know nothing about the site.
 - **Views (`src/components`)** show what they are given. They import types from models, never data.
 - Code files stay under about 120 lines.
@@ -110,17 +111,16 @@ src/services ──────┘
 **Two kinds of content**
 
 - **From `data/`:** changes show straight away with `npm run dev`. The finished site needs a new `npm run build`. A mistake in a file gives an error that names the file.
-- **From outside apps:** pages are built ahead of time with the answers in them. When someone visits more than an hour after the last check, the page is rebuilt in the background with new answers, and the next visitor gets it. Keys stay on the server.
+- **From outside apps:** GitHub Actions runs `npm run save-data` at midnight in India. It saves the lists and pictures in `data/saved` and commits them if anything changed, which makes Amplify build the site. No page calls an outside app, so none of them can break or slow down a visit or a build. If an app fails or gives an empty list, its old data stays, the others are still saved, and the run is marked as failed so that GitHub sends an email. Start it by hand with "Run workflow" on the repository's Actions page, or with `npm run save-data` on this computer.
 
 **How each source joins in**
 
-- **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out. With no key or no books, the Books pages disappear. Before every build, `scripts/save-books.mjs` saves the list in `saved/books.json`. When Hardcover fails later, the site shows that copy, which is as old as the last deploy.
-- **Each kind of page asks only its own app**, so a problem with one can't break the others. The homepage, the main Now page and the sitemap need all of them.
+- **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out.
 - **Movies and shows** come only from Jellyfin: watched movies, and shows with at least one watched episode, dated by the latest one. Anything watched there becomes public here.
-- **Their posters** go through the site, at `/now/movies/<slug>/poster`, so the address of the Jellyfin server never appears on a page or in this repository. Each is made the first time it is asked for and then kept, because Jellyfin is too slow with posters to make them all during a build. They are shown as they are, about 50 KB each, because Amplify's image resizing answers 403 for pictures that aren't files from the build. `next start` doesn't show this, so check pictures on the live site.
-- **Games** come only from Steam: every game with playing time. Name and time are checked hourly, the store's text and poster weekly, in one request for all games. A game without a poster in the store is left out.
+- **Pictures** of books, movies and games are saved as `.webp`, at most 500px wide, and downloaded again only when they change. The address of the Jellyfin server never appears in a file, on a page or in the script's log, because the repository and its logs are public. For the same reason only the month something was watched is saved.
+- **Games** come only from Steam: every game with playing time, in whole hours. A game without a poster in the store is left out.
 - **Videos** come from `data/videos` and, with a key, from YouTube. If a folder has the same `youtube` id as an upload, the folder wins, so it can hold a better address, a longer text or `draft: true` to hide the video.
-- **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. Commit messages are public on this page. The commits of the six older website repositories, back to September 2023, were copied into the file once, because most of those repositories are private: `portfolio-website-backend`, `portfolio-website-frontend`, `personal-website-frontend`, `kumarsomesh.com-backend`, `kumarsomesh.com-X` and `kumarsomesh.com-XI`. Credits, session links and details of the admin sign-in were left out.
+- **Updates** are the entries in `updates.json` plus every commit pushed to the repository, grouped by day. New commits appear after the next midnight, and the automatic ones are left out. Commit messages are public on this page. The commits of the six older website repositories, back to September 2023, were copied into the file once, because most of those repositories are private: `portfolio-website-backend`, `portfolio-website-frontend`, `personal-website-frontend`, `kumarsomesh.com-backend`, `kumarsomesh.com-X` and `kumarsomesh.com-XI`. Credits, session links and details of the admin sign-in were left out.
 
 **To add content:** add a folder (its name becomes the address), or a line to a list file.
 
@@ -135,7 +135,7 @@ A few things stay in the code: colours and fonts, the favicon, and small interfa
 Defined in `src/models/types.ts`.
 
 - **Details:** what `details.json` holds. `title`, `date` (YYYY-MM-DD), `summary` and `imageAlt` are required. `label` replaces the date on screen. `draft: true` hides the item everywhere.
-- **Item:** Details plus its slug, address and thumbnail. `imageAsIs` skips image resizing, for pictures Amplify can't resize.
+- **Item:** Details plus its slug, address and thumbnail.
 - **Quote:** `text` and `author`, both required.
 - **Link:** `label` and `href`, both required. Used by the menu, footer links and social links.
 - **Update:** `date` and `title`, both required, and `text` in Markdown.
@@ -161,7 +161,6 @@ Defined in `src/models/types.ts`.
 | `/updates` | Page | Every change to the site, by day | None |
 | `/contact` | Page | Contact form, email and social links | None |
 | `sendMessage` | Server action | Checks the contact form and emails it | None, hidden field against spam |
-| `/now/movies/[slug]/poster` | Image | A movie or show's poster, passed on from Jellyfin | None |
 | `/sitemap.xml`, `/robots.txt` | File | For search engines | None |
 | `/about`, `/books/<slug>`, `/videos/<YouTube id>` | Redirect | Addresses of the previous site, sent to `/`, `/now/books` and the video's page | None |
 
@@ -178,6 +177,8 @@ Any other address returns a 404.
 - **The random quote is picked in the browser.** The pages are built ahead of time, so a short script picks the quote before anything is drawn. Without JavaScript the first quote shows.
 - **Images inside the repository.** They used to load from Prismic, Prismock and Unsplash. Local copies are faster and can't disappear.
 - **MVC with services.** One data access file had grown to do every model's job. Splitting it keeps files short, and a section can move to an outside app without touching its page.
+- **Data saved in the repository every night.** Pages used to ask the apps themselves once an hour. Amplify doesn't always keep finished pages, so one visitor could cause dozens of requests, Hardcover refused them, and pages failed. The price is data that can be a day old, and pulling before pushing.
+- **Pictures are made smaller with `sharp`,** the copy that Next.js already installs, so it isn't a dependency of its own.
 - **Hardcover for books.** Considered Google Books, which is mainly a catalogue, and Goodreads, which has no API any more. Hardcover tracks reading status.
 - **Book descriptions are treated as plain text.** Anyone can edit them on Hardcover, so they can't be allowed to add HTML or links.
 - **Resend for the contact form.** One request with no new package, and a free plan. Its shared sender only delivers to the address the Resend account was made with.
@@ -201,12 +202,12 @@ Kept in `.env`, which is never committed. The same values have to be set whereve
 
 | Variable | Purpose | Required | Default |
 | -------- | ------- | -------- | ------- |
-| `HARDCOVER_API` | Shows books | No | No Books pages |
+| `HARDCOVER_API` | Shows books | No | Its saved data stays as it is |
 | `RESEND_API_KEY` | Delivers contact form messages | For the form | The form asks people to email instead |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Keeps spam programs out of the contact form. `.env` has Cloudflare's public test keys, the host needs the real ones. The site key is public and read during the build | For the form | The form asks people to email instead |
 | `GITHUB_TOKEN` | Raises GitHub's limit of 60 requests an hour, which a shared host can use up | No | Asks without a token |
-| `JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER_ID` | Shows movies and shows | No | No Movies pages |
-| `STEAM_API_KEY`, `STEAM_ID` | Shows games | No | No Games pages |
+| `JELLYFIN_URL`, `JELLYFIN_API_KEY`, `JELLYFIN_USER_ID` | Shows movies and shows | No | Its saved data stays as it is |
+| `STEAM_API_KEY`, `STEAM_ID` | Shows games | No | Its saved data stays as it is |
 | `LASTFM_API_KEY`, `LASTFM_USERNAME` | Not used. Last.fm refuses the key: its owner needs a Pro subscription (error 33) | No | Nothing |
 | `YOUTUBE_API_KEY` | Shows new videos without adding a folder | No | Only the videos in `data/videos` show |
 
@@ -218,25 +219,25 @@ YouTube and Resend are ready and wait for a key. Music is a copy until it has a 
 
 | Service | Purpose | Auth | Failure Mode |
 | ------- | ------- | ---- | ------------ |
-| Hardcover (GraphQL) | Books and covers | API key, can expire | The books saved at the last build are shown, a new build stops |
-| GitHub | Commits for the updates page | Optional token | Pages that need it can fail until it answers, a new build stops |
+| Hardcover (GraphQL) | Books and covers | API key, can expire | The saved data stays |
+| GitHub | Commits for the updates page | Optional token | The saved data stays |
 | Resend | Contact form email | API key | The visitor is asked to email instead and keeps their text |
 | Cloudflare Turnstile | Bot check on the contact form | Site key and secret key | The visitor is asked to email instead and keeps their text |
-| YouTube Data API v3 | New videos | API key | Pages that need it can fail until it answers, a new build stops |
-| Jellyfin | Watched movies and shows, and their posters | API key and user id | Pages that need it can fail until it answers, a new build stops |
-| Steam (Web API and store) | Played games, store text and posters | API key; none for the store | Pages that need it can fail until it answers, a new build stops |
+| YouTube Data API v3 | New videos | API key | The saved data stays |
+| Jellyfin | Watched movies and shows, and their posters | API key and user id | The saved data stays |
+| Steam (Web API and store) | Played games, store text and posters | API key; none for the store | The saved data stays |
 
 ---
 
 ## Testing Strategy
 
-`node --test` checks which links are allowed how busy outside apps are asked again, and that saved books are shown when Hardcover fails; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
+`node --test` checks which links are allowed, how busy outside apps are asked again, and that saving a list never loses data; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
 
 ---
 
 ## Deployment & Infrastructure
 
-AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. Live at https://kumarsomesh.com, and at https://kumarsomesh-com.amplify.app, since 2026-12-28. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
+AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. Live at https://kumarsomesh.com, and at https://kumarsomesh-com.amplify.app, since 2026-12-28. Amplify needs only the Turnstile keys, and the Resend key once there is one. A change to them needs a new deploy. The keys for Hardcover, Jellyfin and Steam belong in the GitHub repository's Actions secrets, for the nightly run.
 
 Email for the domain goes through Zoho. Its DMARC record in Cloudflare sends fake mail from `@kumarsomesh.com` to spam (`p=quarantine`), and leaves subdomains alone (`sp=none`), because `first`, `hisaab` and `plan90` send through Resend and no report has shown yet that their mail passes. Copies that a recipient's own system forwards fail the check, so those may land in spam.
 
@@ -252,9 +253,8 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
 - [ ] Four projects had another project's README as their text, so they show only their short description: genesis, portfolio-website, startup-weekend-jaipur, tedx-mu-jaipur.
-- [ ] Hardly any automated tests: only `links.test.mjs` and `retry.test.mjs` in `src/lib`, and `hardcover.test.mjs` in `src/services`.
-- [ ] Hardcover (429) and Steam (420) sometimes refuse a build because of too many requests, which made a deploy fail on 2026-12-29. `src/lib/retry.ts` now waits and asks up to three more times, but only during a build. If a build still fails with one of these, wait a few minutes and build again.
-- [ ] Amplify doesn't always keep finished pages, so a visit can make a page again and fail when its app refuses. Books have a saved copy for this. Steam and Jellyfin don't, so when one of them fails, its own pages, the homepage, the main Now page and the sitemap can fail too.
+- [ ] Hardly any automated tests: only `links.test.mjs` and `retry.test.mjs` in `src/lib`, and `save-list.test.mjs` in `scripts`.
+- [ ] The nightly run hasn't been seen working on GitHub yet: check that it reaches the Jellyfin server and that its commit starts an Amplify build. GitHub can start it late, and turns it off after 60 days without activity in the repository.
 
 ---
 
@@ -295,3 +295,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | Read 14 email reports: everything sent through Zoho passed. Fake mail from the domain now goes to spam. Explained the keys in `.env` in more detail. |
 | 2026-12-29 | A deploy failed because Hardcover got too many requests. The site now waits and tries again when Hardcover or Steam is busy. |
 | 2026-12-29 | Hardcover refused many requests at once, which broke movie, song and game pages too. Each page now asks only its own app, and books have a saved copy for when Hardcover refuses. Visitors no longer wait for a busy app. |
+| 2026-12-29 | GitHub now saves all data from outside apps in the repository at midnight. Pages read only that, so no page calls an outside app any more. This replaced the saved copy of the books. |
