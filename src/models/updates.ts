@@ -1,5 +1,5 @@
 import commits from "../../data/saved/commits.json";
-import updatesFile from "../../data/updates.json";
+import updatesFile from "../../data/pages/updates.json";
 import { formatDay } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
 import type { Commit } from "@/services/github";
@@ -14,7 +14,7 @@ export const updatesPage: PageInfo = { ...page, path: "/updates" };
 /** Updates written in updates.json and the site's commits on GitHub, newest first. */
 export async function getUpdates(): Promise<UpdateDay[]> {
   const updates: Update[] = [
-    ...checkList("updates.json", written, ["date", "title"]),
+    ...checkList("pages/updates.json", written, ["date", "title"]),
     ...commits.map(toUpdate),
   ].sort((a, b) => b.date.localeCompare(a.date));
 

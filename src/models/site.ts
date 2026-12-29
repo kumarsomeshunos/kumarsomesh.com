@@ -1,14 +1,14 @@
-import popupDetails from "../../data/popup.json";
-import popupImage from "../../data/popup.webp";
-import contactPage from "../../data/contact.json";
-import footerLinks from "../../data/footer-links.json";
-import navigation from "../../data/navigation.json";
-import notification from "../../data/notification.json";
-import quotes from "../../data/quotes.json";
-import sections from "../../data/sections.json";
-import shareImage from "../../data/share.png";
-import siteDetails from "../../data/site.json";
-import socialLinks from "../../data/social-links.json";
+import popupDetails from "../../data/site/popup.json";
+import popupImage from "../../data/site/popup.webp";
+import contactPage from "../../data/pages/contact.json";
+import footerLinks from "../../data/site/footer-links.json";
+import navigation from "../../data/site/menu.json";
+import notification from "../../data/site/banner.json";
+import quotes from "../../data/site/quotes.json";
+import sections from "../../data/pages/sections.json";
+import shareImage from "../../data/site/share.png";
+import siteDetails from "../../data/site/general.json";
+import socialLinks from "../../data/site/social-links.json";
 import { checkList } from "./checks";
 import type { SectionInfo } from "./types";
 
@@ -22,10 +22,10 @@ export const site = {
   },
   notification,
   popup: { ...popupDetails, image: popupImage },
-  navigation: checkList("navigation.json", navigation, ["label", "href"]),
-  footerLinks: checkList("footer-links.json", footerLinks, ["label", "href"]),
-  socialLinks: checkList("social-links.json", socialLinks, ["label", "href"]),
-  quotes: checkList("quotes.json", quotes, ["text", "author"]),
+  navigation: checkList("site/menu.json", navigation, ["label", "href"]),
+  footerLinks: checkList("site/footer-links.json", footerLinks, ["label", "href"]),
+  socialLinks: checkList("site/social-links.json", socialLinks, ["label", "href"]),
+  quotes: checkList("site/quotes.json", quotes, ["text", "author"]),
 };
 
 export type Site = typeof site;

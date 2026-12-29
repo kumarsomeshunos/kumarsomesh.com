@@ -1,4 +1,4 @@
-import layout from "../../data/home.json";
+import layout from "../../data/pages/home.json";
 import { getBlogs } from "./blogs";
 import { checkList } from "./checks";
 import { getNow } from "./now";
@@ -16,10 +16,10 @@ const sections: Record<string, () => Promise<Collection>> = {
 /** The homepage's sections, in the order and with the number of items set in home.json. */
 export function getHomeSections(): Promise<Collection[]> {
   return Promise.all(
-    checkList("home.json", layout, ["section", "items"]).map(
+    checkList("pages/home.json", layout, ["section", "items"]).map(
       async ({ section, items }) => {
         if (!sections[section]) {
-          throw new Error(`data/home.json has an unknown section, "${section}"`);
+          throw new Error(`data/pages/home.json has an unknown section, "${section}"`);
         }
         const collection = await sections[section]();
         return { ...collection, items: collection.items.slice(0, items) };

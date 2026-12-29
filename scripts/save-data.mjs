@@ -20,8 +20,8 @@ const require = createRequire(import.meta.url);
 const sharp = createRequire(require.resolve("next/package.json"))("sharp");
 
 const readData = async (file) => JSON.parse(await readFile(`data/${file}`, "utf8"));
-const { repository } = await readData("updates.json");
-const { youtubeChannel } = await readData("site.json");
+const { repository } = await readData("pages/updates.json");
+const { youtubeChannel } = await readData("site/general.json");
 
 const sources = [
   { app: "Hardcover", list: "books", keys: ["HARDCOVER_API"], get: getBooks },
