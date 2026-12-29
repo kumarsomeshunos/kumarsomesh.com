@@ -1,3 +1,4 @@
+import sections from "../../data/pages/sections.json";
 import saved from "../../data/saved/videos.json";
 import { formatMonth } from "@/lib/format";
 import type { Upload } from "@/services/youtube";
@@ -5,6 +6,9 @@ import { readImage, readItems } from "./data-files";
 import { arrange } from "./items";
 import { getSection } from "./site";
 import type { Collection, Item } from "./types";
+
+/** What the button on a video says to people who can't see it. */
+export const playLabel = sections.videos.play;
 
 const uploads: (Upload & { slug: string })[] = saved;
 

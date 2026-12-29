@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Everything a page may load. Cloudflare runs the contact form's bot check and,
+// Everything a page may load. YouTube plays the videos. Cloudflare runs the contact form's bot check and,
 // on the live site, adds its own visitor counter. Next.js and the theme script
 // need inline scripts, and development needs eval.
 const contentSecurityPolicy = [
@@ -11,7 +11,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "connect-src 'self' https://cloudflareinsights.com",
-  "frame-src https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

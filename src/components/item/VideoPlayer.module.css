@@ -1,0 +1,40 @@
+/* The player takes exactly the place of the picture, so nothing moves. */
+.player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  margin: 20px 0;
+  padding: 3%;
+  border: 1px solid var(--ink);
+  background: var(--soft);
+}
+
+.poster {
+  position: relative;
+  display: block;
+}
+
+.button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 72px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+
+.button::before {
+  width: 18px;
+  height: 20px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+}
+
+.poster:hover .button {
+  background: var(--soft);
+}

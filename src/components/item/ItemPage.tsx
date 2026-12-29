@@ -13,10 +13,12 @@ type Props = {
   section: SectionInfo;
   /** The item's full text. */
   html: string;
+  /** Shown in place of the picture. */
+  player?: React.ReactNode;
 };
 
 /** The page for one project, video, post, book, movie, album or game. */
-export function ItemPage({ item, section, html }: Props) {
+export function ItemPage({ item, section, html, player }: Props) {
   const summary = /[.!?]$/.test(item.summary) ? item.summary : `${item.summary}.`;
 
   return (
@@ -26,12 +28,14 @@ export function ItemPage({ item, section, html }: Props) {
       <p className={styles.meta}>
         {item.label}. {summary}
       </p>
-      <Photo
-        src={item.image}
-        alt={item.imageAlt}
-        sizes={photoSizes.article}
-        preload
-      />
+      {player ?? (
+        <Photo
+          src={item.image}
+          alt={item.imageAlt}
+          sizes={photoSizes.article}
+          preload
+        />
+      )}
       <Markdown html={html} />
       <Credits item={item} />
       {item.links && (

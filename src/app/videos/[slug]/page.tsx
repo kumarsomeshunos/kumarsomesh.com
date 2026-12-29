@@ -1,8 +1,9 @@
 import { permanentRedirect } from "next/navigation";
 import { ItemPage } from "@/components/item/ItemPage";
+import { VideoPlayer } from "@/components/item/VideoPlayer";
 import { itemMetadata } from "@/lib/metadata";
 import { findItem, getHtml } from "@/models/items";
-import { getVideos } from "@/models/videos";
+import { getVideos, playLabel } from "@/models/videos";
 
 type Props = PageProps<"/videos/[slug]">;
 
@@ -26,6 +27,20 @@ export default async function VideoPage({ params }: Props) {
 
   const item = findItem(collection, slug);
   return (
-    <ItemPage item={item} section={collection} html={await getHtml(item)} />
+    <ItemPage
+      item={item}
+      section={collection}
+      html={await getHtml(item)}
+      player={
+        item.youtube && (
+          <VideoPlayer
+            id={item.youtube}
+            title={item.title}
+            image={item.image}
+            label={playLabel}
+          />
+        )
+      }
+    />
   );
 }

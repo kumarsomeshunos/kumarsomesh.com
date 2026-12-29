@@ -9,7 +9,8 @@
     "title": "Videos",
     "intro": "System design, AI and the apps I'm building, said out loud to a camera.",
     "description": "Videos by Somesh Kumar on system design, AI agents and building and launching his own apps.",
-    "allLabel": "All videos"
+    "allLabel": "All videos",
+    "play": "Play"
   },
   "blogs": {
     "title": "Blogs",
