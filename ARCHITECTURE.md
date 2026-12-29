@@ -236,6 +236,8 @@ YouTube and Resend are ready and wait for a key. Music is a copy until it has a 
 
 AWS Amplify (app `kumarsomesh-com`, Mumbai region) builds the `main` branch from GitHub, using the settings in `amplify.jsonc`. Live at https://kumarsomesh.com, and at https://kumarsomesh-com.amplify.app, since 2026-12-28. The values in `.env` have to be added to the app's environment variables there, and a change to them needs a new deploy.
 
+Email for the domain goes through Zoho. Its DMARC record in Cloudflare sends fake mail from `@kumarsomesh.com` to spam (`p=quarantine`), and leaves subdomains alone (`sp=none`), because `first`, `hisaab` and `plan90` send through Resend and no report has shown yet that their mail passes. Copies that a recipient's own system forwards fail the check, so those may land in spam.
+
 On this computer: `npm run dev` for development; `npm run build` then `npm run start` for the real thing.
 
 ---
@@ -287,3 +289,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-28 | Replaced the dummy albums with real songs, added a pop-up for Plan90, the top banner, a new favicon in the site's style, and better search data. Rewrote the small texts in the owner's voice, and cut the footer down to a quote, other projects and 42. Pages no longer move while they load. Tested every page on phone, tablet and desktop sizes. |
 | 2026-12-28 | Added dark mode, with a switch in the menu. |
 | 2026-12-29 | Checked the security of the whole site: no keys are visible to visitors. Added a bot check to the contact form, security headers, and a list of allowed links. Cloudflare now refuses encryption older than TLS 1.2. |
+| 2026-12-29 | Read 14 email reports: everything sent through Zoho passed. Fake mail from the domain now goes to spam. Explained the keys in `.env` in more detail. |
