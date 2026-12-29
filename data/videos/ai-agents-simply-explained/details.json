@@ -9,6 +9,18 @@
     {
       "text": "Watch on YouTube",
       "href": "https://www.youtube.com/watch?v=8v4xubC75_s"
+    },
+    {
+      "text": "The code on GitHub",
+      "href": "https://github.com/kumarsomeshunos/what-are-agents-yt"
+    },
+    {
+      "text": "Get a Gemini key",
+      "href": "https://aistudio.google.com/apikey"
+    },
+    {
+      "text": "Get a Tavily key",
+      "href": "https://app.tavily.com"
     }
   ]
 }
