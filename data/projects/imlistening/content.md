@@ -8,10 +8,10 @@ I built **imlistening** because I think faster than I type, and I wanted a dicta
 
 The pipeline is designed to be frictionless, transitioning from raw audio to polished prose in four steps:
 
-1.  **Record** — You tap the mic. The app grabs raw Float32 PCM audio directly from your selected input via `AVAudioEngine` and streams it to the backend as binary WebSocket frames in real time. A second tap sends a `"done"` signal to gracefully end the stream.
-2.  **Transcribe** — The backend catches the raw audio buffer. Instead of relying on external dependencies like ffmpeg, it uses PyTorch interpolation to instantly convert the buffer into a 16 kHz mono numpy array. This is fed directly to a locally-cached OpenAI Whisper model. You dictate the speed vs. accuracy tradeoff by selecting anything from the `tiny` to `large` model.
-3.  **Polish** — This is where the magic happens. The raw transcript is piped into an Ollama-hosted LLM (I default to Gemma 3 4B) using a completely customizable system prompt. The model strips out filler words, fixes your grammar, and restructures your thoughts into clear, articulate text.
-4.  **Deliver** — As the backend works, it streams stage-progress events back over the WebSocket. The Swift client catches these messages via an asynchronous `receive()` loop safely running on the `@MainActor`, instantly updating the UI's live pipeline tracker before dropping the final text into a persistent JSON history.
+1.  **Record**: You tap the mic. The app grabs raw Float32 PCM audio directly from your selected input via `AVAudioEngine` and streams it to the backend as binary WebSocket frames in real time. A second tap sends a `"done"` signal to gracefully end the stream.
+2.  **Transcribe**: The backend catches the raw audio buffer. Instead of relying on external dependencies like ffmpeg, it uses PyTorch interpolation to instantly convert the buffer into a 16 kHz mono numpy array. This is fed directly to a locally-cached OpenAI Whisper model. You dictate the speed vs. accuracy tradeoff by selecting anything from the `tiny` to `large` model.
+3.  **Polish**: This is where the magic happens. The raw transcript is piped into an Ollama-hosted LLM (I default to Gemma 3 4B) using a completely customizable system prompt. The model strips out filler words, fixes your grammar, and restructures your thoughts into clear, articulate text.
+4.  **Deliver**: As the backend works, it streams stage-progress events back over the WebSocket. The Swift client catches these messages via an asynchronous `receive()` loop safely running on the `@MainActor`, instantly updating the UI's live pipeline tracker before dropping the final text into a persistent JSON history.
 
 -----
 
@@ -19,7 +19,7 @@ The pipeline is designed to be frictionless, transitioning from raw audio to pol
 
 ### Minimal, fluid UI
 
-I designed a two-pane SwiftUI window that feels alive but unobtrusive. It features an animated gradient background—drifting blue, purple, and teal blobs—paired with a frameless, transparent title bar where the macOS traffic lights float cleanly over the dark content.
+I designed a two-pane SwiftUI window that feels alive but unobtrusive. It features an animated gradient background (drifting blue, purple, and teal blobs) paired with a frameless, transparent title bar where the macOS traffic lights float cleanly over the dark content.
 
 ### Live pipeline tracker
 

@@ -4,13 +4,13 @@ COVID-19 FAQ RAG Chatbot is an AI-powered chatbot designed to provide accurate a
 
 ## Features
 
-- **Conversational AI** – Human-like responses to COVID-19-related queries
-- **Retrieval-Augmented Generation (RAG)** – Similarity search for the most relevant answers
-- **Context Awareness** – Remembers chat history and summarizes past discussions
-- **Vector Database Integration** – Efficient knowledge retrieval using embeddings
-- **Text Summarization** – Concise summaries of long-form content
-- **Backend Health Monitoring** – Real-time status checks for API and database
-- **File Upload Support** – Upload and process documents
+- **Conversational AI**: Human-like responses to COVID-19-related queries
+- **Retrieval-Augmented Generation (RAG)**: Similarity search for the most relevant answers
+- **Context Awareness**: Remembers chat history and summarizes past discussions
+- **Vector Database Integration**: Efficient knowledge retrieval using embeddings
+- **Text Summarization**: Concise summaries of long-form content
+- **Backend Health Monitoring**: Real-time status checks for API and database
+- **File Upload Support**: Upload and process documents
 
 ## Architecture
 

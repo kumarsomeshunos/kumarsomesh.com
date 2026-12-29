@@ -2,7 +2,7 @@
   "title": "Audient",
   "date": "2025-12-05",
   "summary": "Local-first AI audio transcription and analysis desktop platform",
-  "description": "A privacy-focused, cross-platform desktop application that captures, transcribes, and analyzes audio using local AI models. Runs entirely offline — no cloud dependencies, no data sharing.",
+  "description": "A privacy-focused, cross-platform desktop application that captures, transcribes, and analyzes audio using local AI models. Runs entirely offline: no cloud dependencies, no data sharing.",
   "imageAlt": "The Audient logo, a white microphone on a red circle.",
   "authors": [
     "Somesh Kumar"
