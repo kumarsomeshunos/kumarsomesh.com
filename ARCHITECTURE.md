@@ -51,18 +51,21 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 .
 ├── amplify.jsonc            How AWS Amplify builds the site
 ├── data/                     The site's own content: change it without touching code
-│   ├── site.json             Name, greeting, intro, theme button label, email, YouTube channel, footer words, page not found
-│   ├── home.json             Homepage sections, their order and how many items each shows
-│   ├── sections.json         Title and short texts for each section
-│   ├── navigation.json       The menu, in this order
-│   ├── notification.json     The banner in the menu bar. No message, no banner
-│   ├── popup.json, popup.webp   The pop-up on the homepage and its picture. No title, no pop-up
-│   ├── contact.json          Words on the contact page
-│   ├── updates.json          Words on the updates page, the GitHub repository, updates written by hand
-│   ├── footer-links.json     Links to other projects, in the footer
-│   ├── social-links.json     Social links, on the contact page and in the search data
-│   ├── quotes.json           Quotes for the footer
-│   ├── share.png             Picture shown when the homepage is shared
+│   ├── README.md             How to change the site, for people who don't code
+│   ├── site/                 Shown on every page, or about the whole site
+│   │   ├── general.json      Name, job title, theme button label, email, YouTube channel, footer words, page not found
+│   │   ├── menu.json         The menu, in this order
+│   │   ├── banner.json       The banner above the menu. No message, no banner
+│   │   ├── popup.json, popup.webp   The pop-up on the homepage and its picture. No title, no pop-up
+│   │   ├── social-links.json Social links, on the contact page and in the search data
+│   │   ├── footer-links.json Links to other projects, in the footer
+│   │   ├── quotes.json       Quotes for the footer
+│   │   └── share.png         Picture shown when the homepage is shared
+│   ├── pages/                Words of one page each
+│   │   ├── home.json         Greeting, intro, buttons, and the sections with their order and number of items
+│   │   ├── sections.json     Title and short texts for each section
+│   │   ├── contact.json      Words on the contact page
+│   │   └── updates.json      Words on the updates page, the GitHub repository, updates written by hand
 │   ├── projects/<slug>/      One folder per project
 │   ├── blogs/<slug>/         One folder per post
 │   ├── videos/<slug>/        One folder per video
@@ -137,7 +140,7 @@ Defined in `src/models/types.ts`.
 - **Details:** what `details.json` holds. `title`, `date` (YYYY-MM-DD), `summary` and `imageAlt` are required. `label` replaces the date on screen. `draft: true` hides the item everywhere.
 - **Item:** Details plus its slug, address and thumbnail.
 - **Quote:** `text` and `author`, both required.
-- **Link:** `label` and `href`, both required. Used by the menu, footer links and social links.
+- **Link:** `label` and `href`, both required. Used by the menu, homepage buttons, footer links and social links.
 - **Update:** `date` and `title`, both required, and `text` in Markdown.
 - **Notification:** `message`, `link` (`label` and `href`, can be empty) and `close`, the button's name for screen readers.
 - **Popup:** `title`, `text`, `imageAlt`, `link` (`label` and `href`) and `close`, the button's name for screen readers. Changing the title shows it again to everyone.
@@ -298,3 +301,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | GitHub now saves all data from outside apps in the repository at midnight. Pages read only that, so no page calls an outside app any more. This replaced the saved copy of the books. |
 | 2026-12-29 | The Plan90 links in the banner and pop-up open a new tab. Corrected the LinkedIn and X links and added First. Compared `data/` with the old site's database once, by hand: added the full AI agents guide and the newer project and post texts without dashes. The site has no connection to that database. |
 | 2026-12-29 | First run of the nightly update on GitHub worked: it reached Hardcover, Jellyfin, Steam and GitHub, and its commit started an Amplify build. |
+| 2026-12-29 | Sorted the loose files in `data/` into `site` and `pages`, gave the menu and banner files plain names, and wrote `data/README.md`, a guide for people who don't code. Added buttons under the homepage intro, set in `pages/home.json`. |
