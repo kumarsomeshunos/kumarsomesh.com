@@ -73,6 +73,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │       ├── content.md        The full text
 │       ├── thumbnail.webp    1280x800, 1280x720 for videos, 500x500 for songs
 │       └── *.webp            Images used in content.md
+├── scripts/save-books.mjs   Runs before every build and saves the books in saved/ (not in git)
 └── src/
     ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
     ├── models/               Models: one file per kind of content, and types.ts
@@ -101,7 +102,7 @@ src/services ──────┘
 ```
 
 - **Controllers (`src/app`)** ask models for data and pass it to components. No data work happens here.
-- **Models (`src/models`)** turn data files and answers from services into the shapes in `types.ts`. Only models read `data/` and call services. The one exception is the contact form's action, a controller, which has `turnstile.ts` check for spam programs and hands the message to `resend.ts`.
+- **Models (`src/models`)** turn data files and answers from services into the shapes in `types.ts`. Only models read `data/` and call services. The one exception is the contact form's action, a controller, which has `turnstile.ts` check for spam programs and hands the message to `resend.ts`. `scripts/save-books.mjs` also calls a service, before the build starts.
 - **Services (`src/services`)** talk to one outside app each and know nothing about the site.
 - **Views (`src/components`)** show what they are given. They import types from models, never data.
 - Code files stay under about 120 lines.
@@ -113,7 +114,8 @@ src/services ──────┘
 
 **How each source joins in**
 
-- **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out. With no key or no books, the Books pages disappear.
+- **Books** come only from Hardcover: public books marked as being read or read. The want-to-read list is not shown, and a book without a cover is left out. With no key or no books, the Books pages disappear. Before every build, `scripts/save-books.mjs` saves the list in `saved/books.json`. When Hardcover fails later, the site shows that copy, which is as old as the last deploy.
+- **Each kind of page asks only its own app**, so a problem with one can't break the others. The homepage, the main Now page and the sitemap need all of them.
 - **Movies and shows** come only from Jellyfin: watched movies, and shows with at least one watched episode, dated by the latest one. Anything watched there becomes public here.
 - **Their posters** go through the site, at `/now/movies/<slug>/poster`, so the address of the Jellyfin server never appears on a page or in this repository. Each is made the first time it is asked for and then kept, because Jellyfin is too slow with posters to make them all during a build. They are shown as they are, about 50 KB each, because Amplify's image resizing answers 403 for pictures that aren't files from the build. `next start` doesn't show this, so check pictures on the live site.
 - **Games** come only from Steam: every game with playing time. Name and time are checked hourly, the store's text and poster weekly, in one request for all games. A game without a poster in the store is left out.
@@ -216,19 +218,19 @@ YouTube and Resend are ready and wait for a key. Music is a copy until it has a 
 
 | Service | Purpose | Auth | Failure Mode |
 | ------- | ------- | ---- | ------------ |
-| Hardcover (GraphQL) | Books and covers | API key, can expire | Existing pages stay, a new build stops |
-| GitHub | Commits for the updates page | Optional token | Existing pages stay, a new build stops |
+| Hardcover (GraphQL) | Books and covers | API key, can expire | The books saved at the last build are shown, a new build stops |
+| GitHub | Commits for the updates page | Optional token | Pages that need it can fail until it answers, a new build stops |
 | Resend | Contact form email | API key | The visitor is asked to email instead and keeps their text |
 | Cloudflare Turnstile | Bot check on the contact form | Site key and secret key | The visitor is asked to email instead and keeps their text |
-| YouTube Data API v3 | New videos | API key | Existing pages stay, a new build stops |
-| Jellyfin | Watched movies and shows, and their posters | API key and user id | Existing pages stay, a new build stops |
-| Steam (Web API and store) | Played games, store text and posters | API key; none for the store | Existing pages stay, a new build stops |
+| YouTube Data API v3 | New videos | API key | Pages that need it can fail until it answers, a new build stops |
+| Jellyfin | Watched movies and shows, and their posters | API key and user id | Pages that need it can fail until it answers, a new build stops |
+| Steam (Web API and store) | Played games, store text and posters | API key; none for the store | Pages that need it can fail until it answers, a new build stops |
 
 ---
 
 ## Testing Strategy
 
-`node --test` checks which links are allowed and how busy outside apps are asked again; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
+`node --test` checks which links are allowed how busy outside apps are asked again, and that saved books are shown when Hardcover fails; nothing else has automated tests yet. `npm run build` checks types and fails if an item has a missing file or image. All 131 pages were checked by script at five screen widths (320 to 1440) on 2026-12-28, along with the pop-up and the contact form (with a stand-in for Resend). No page moves while it loads (layout shift of 0 at 390 and 1280 wide).
 
 ---
 
@@ -250,8 +252,9 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 - [ ] Eight projects had no image and use a dummy photo: banking-system, contactsapp, ediimg, ieee-breached-3-0, imdb-clone, obe-tool-for-manipal, scripts, server-setup-script.
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
 - [ ] Four projects had another project's README as their text, so they show only their short description: genesis, portfolio-website, startup-weekend-jaipur, tedx-mu-jaipur.
-- [ ] Hardly any automated tests: only `links.test.mjs` and `retry.test.mjs` in `src/lib`.
-- [ ] Hardcover (429) and Steam (420) sometimes refuse a build because of too many requests, which made a deploy fail on 2026-12-29. `src/lib/retry.ts` now waits and asks up to three more times. If a build still fails with one of these, wait a few minutes and build again.
+- [ ] Hardly any automated tests: only `links.test.mjs` and `retry.test.mjs` in `src/lib`, and `hardcover.test.mjs` in `src/services`.
+- [ ] Hardcover (429) and Steam (420) sometimes refuse a build because of too many requests, which made a deploy fail on 2026-12-29. `src/lib/retry.ts` now waits and asks up to three more times, but only during a build. If a build still fails with one of these, wait a few minutes and build again.
+- [ ] Amplify doesn't always keep finished pages, so a visit can make a page again and fail when its app refuses. Books have a saved copy for this. Steam and Jellyfin don't, so when one of them fails, its own pages, the homepage, the main Now page and the sitemap can fail too.
 
 ---
 
@@ -291,3 +294,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | Checked the security of the whole site: no keys are visible to visitors. Added a bot check to the contact form, security headers, and a list of allowed links. Cloudflare now refuses encryption older than TLS 1.2. |
 | 2026-12-29 | Read 14 email reports: everything sent through Zoho passed. Fake mail from the domain now goes to spam. Explained the keys in `.env` in more detail. |
 | 2026-12-29 | A deploy failed because Hardcover got too many requests. The site now waits and tries again when Hardcover or Steam is busy. |
+| 2026-12-29 | Hardcover refused many requests at once, which broke movie, song and game pages too. Each page now asks only its own app, and books have a saved copy for when Hardcover refuses. Visitors no longer wait for a busy app. |

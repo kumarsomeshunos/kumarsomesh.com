@@ -33,8 +33,8 @@ async function ask(url: string, revalidate: number) {
   ).catch((cause) => {
     throw new Error("Steam didn't answer", { cause });
   });
-  // Pages that already exist stay online when this fails. The address holds
-  // the key, so it stays out of the message.
+  // This stops a build. On the live site, the page being made fails. The
+  // address holds the key, so it stays out of the message.
   if (!response.ok) throw new Error(`Steam answered ${response.status}`);
   return response.json();
 }

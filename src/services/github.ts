@@ -18,7 +18,7 @@ export async function getCommits(repository: string, page = 1): Promise<Commit[]
       next: { revalidate: oneHour },
     },
   );
-  // Pages that already exist stay online when this fails.
+  // This stops a build. On the live site, the page being made fails.
   if (!response.ok) {
     throw new Error(`GitHub answered ${response.status} for ${repository}`);
   }

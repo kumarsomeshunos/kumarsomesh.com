@@ -25,7 +25,7 @@ async function ask(path: string, options: RequestInit) {
   }).catch((cause) => {
     throw new Error("Jellyfin didn't answer", { cause });
   });
-  // Pages that already exist stay online when this fails.
+  // This stops a build. On the live site, the page being made fails.
   if (!response.ok) throw new Error(`Jellyfin answered ${response.status}`);
   return response;
 }

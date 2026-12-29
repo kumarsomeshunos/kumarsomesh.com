@@ -23,7 +23,7 @@ async function request<T>(
     headers: { "X-Goog-Api-Key": key },
     next: { revalidate: oneHour },
   });
-  // Pages that already exist stay online when this fails.
+  // This stops a build. On the live site, the page being made fails.
   if (!response.ok) {
     throw new Error(`YouTube answered ${response.status} for ${resource}`);
   }
