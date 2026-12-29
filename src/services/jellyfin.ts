@@ -1,8 +1,6 @@
-const oneHour = 3600;
-/** A hung server has to fail in good time, so that builds don't wait for it. */
-const timeLimit = 20_000;
+import type { WithPicture } from "./picture";
 
-export type JellyfinItem = {
+type JellyfinItem = {
   Id: string;
   Name: string;
   Overview?: string;
@@ -14,72 +12,85 @@ export type JellyfinItem = {
 
 type Episode = { SeriesId?: string; UserData: JellyfinItem["UserData"] };
 
+export type Watched = {
+  title: string;
+  year?: number;
+  isShow: boolean;
+  description: string;
+  imdb?: string;
+  /** Such as "2026-12". */
+  month: string;
+};
+
 /** Needs JELLYFIN_URL, JELLYFIN_API_KEY and JELLYFIN_USER_ID. */
-async function ask(path: string, options: RequestInit) {
-  const response = await fetch(process.env.JELLYFIN_URL + path, {
-    ...options,
+function ask(path: string, send: typeof fetch) {
+  return send(process.env.JELLYFIN_URL + path, {
     headers: {
       Authorization: `MediaBrowser Token="${process.env.JELLYFIN_API_KEY}"`,
     },
-    signal: AbortSignal.timeout(timeLimit),
-  }).catch((cause) => {
-    throw new Error("Jellyfin didn't answer", { cause });
   });
-  // This stops a build. On the live site, the page being made fails.
-  if (!response.ok) throw new Error(`Jellyfin answered ${response.status}`);
-  return response;
 }
 
-async function getItems<T>(filters: Record<string, string>): Promise<T[]> {
+async function getItems<T>(filters: Record<string, string>, send: typeof fetch): Promise<T[]> {
   const query = new URLSearchParams({
     userId: process.env.JELLYFIN_USER_ID ?? "",
     recursive: "true",
     ...filters,
   });
-  const response = await ask(`/Items?${query}`, { next: { revalidate: oneHour } });
+  const response = await ask(`/Items?${query}`, send);
+  if (!response.ok) throw new Error(`answered ${response.status}`);
   return (await response.json()).Items;
 }
 
-const isConnected = () => Boolean(process.env.JELLYFIN_API_KEY);
-
-export async function getWatchedMovies(): Promise<JellyfinItem[]> {
-  if (!isConnected()) return [];
-  return getItems({
-    includeItemTypes: "Movie",
-    filters: "IsPlayed",
-    fields: "Overview,ProviderIds",
-  });
+function getMovies(send: typeof fetch): Promise<JellyfinItem[]> {
+  return getItems(
+    { includeItemTypes: "Movie", filters: "IsPlayed", fields: "Overview,ProviderIds" },
+    send,
+  );
 }
 
 /** Shows with at least one watched episode, dated by the latest one. */
-export async function getWatchedShows(): Promise<JellyfinItem[]> {
-  if (!isConnected()) return [];
-  const episodes = await getItems<Episode>({
-    includeItemTypes: "Episode",
-    filters: "IsPlayed",
-    sortBy: "DatePlayed",
-    enableImages: "false",
-  });
+async function getShows(send: typeof fetch): Promise<JellyfinItem[]> {
+  const episodes = await getItems<Episode>(
+    {
+      includeItemTypes: "Episode",
+      filters: "IsPlayed",
+      sortBy: "DatePlayed",
+      enableImages: "false",
+    },
+    send,
+  );
   // Oldest first, so the latest episode of each show is the one that stays.
   const latest = new Map(episodes.map((e) => [e.SeriesId, e.UserData]));
   latest.delete(undefined);
   if (latest.size === 0) return [];
 
-  const shows = await getItems<JellyfinItem>({
-    ids: [...latest.keys()].join(),
-    fields: "Overview,ProviderIds",
-  });
+  const shows = await getItems<JellyfinItem>(
+    { ids: [...latest.keys()].join(), fields: "Overview,ProviderIds" },
+    send,
+  );
   return shows.map((show) => ({ ...show, UserData: latest.get(show.Id)! }));
 }
 
-/**
- * Large enough to stay sharp on the page for one movie or show. The tag changes
- * with the poster, so a new one is noticed.
- */
-export async function getPoster({ Id, ImageTags }: JellyfinItem): Promise<ArrayBuffer> {
-  const response = await ask(
-    `/Items/${Id}/Images/Primary?tag=${ImageTags?.Primary}&maxWidth=500&quality=80&format=Webp`,
-    { cache: "force-cache" },
-  );
-  return response.arrayBuffer();
+/** Watched movies and shows, the latest first. One without a poster or a date is left out. */
+export async function getWatched(send = fetch): Promise<WithPicture<Watched>[]> {
+  const [movies, shows] = await Promise.all([getMovies(send), getShows(send)]);
+  return [
+    ...movies.map((item) => ({ item, isShow: false })),
+    ...shows.map((item) => ({ item, isShow: true })),
+  ]
+    .filter(({ item }) => item.ImageTags?.Primary && item.UserData.LastPlayedDate)
+    .sort((a, b) => getDate(b.item).localeCompare(getDate(a.item)))
+    .map(({ item, isShow }) => ({
+      title: item.Name,
+      year: item.ProductionYear,
+      isShow,
+      description: item.Overview ?? "",
+      imdb: item.ProviderIds.Imdb,
+      month: getDate(item).slice(0, 7),
+      picture: item.ImageTags!.Primary!,
+      getPicture: () => ask(`/Items/${item.Id}/Images/Primary?maxWidth=500&quality=90`, send),
+    }));
 }
+
+const getDate = (item: JellyfinItem) => item.UserData.LastPlayedDate!;

@@ -1,0 +1,314 @@
+[
+  {
+    "date": "2026-12-29T07:08:15Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-29T07:08:15Z",
+    "message": "Try again when Hardcover or Steam is busy"
+  },
+  {
+    "date": "2026-12-29T06:54:01Z",
+    "message": "Note the stricter email rule"
+  },
+  {
+    "date": "2026-12-29T05:05:43Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-29T05:05:43Z",
+    "message": "Add a bot check to the contact form"
+  },
+  {
+    "date": "2026-12-29T05:05:43Z",
+    "message": "Add security headers"
+  },
+  {
+    "date": "2026-12-29T05:05:43Z",
+    "message": "Only allow safe links in Markdown"
+  },
+  {
+    "date": "2026-12-28T15:24:03Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T15:24:03Z",
+    "message": "Add dark mode"
+  },
+  {
+    "date": "2026-12-28T14:57:19Z",
+    "message": "Keep the search description plain"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Rewrite the small texts"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Stop pages from moving while they load"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Simplify the footer, greeting and contact page"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Show Plan90 in the top banner"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Add a pop-up for Plan90"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Redirect addresses from the previous site"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Keep single books, movies, songs and games out of search"
+  },
+  {
+    "date": "2026-12-28T14:52:20Z",
+    "message": "Tell search engines more about the site"
+  },
+  {
+    "date": "2026-12-28T14:52:19Z",
+    "message": "Add a favicon that matches the site"
+  },
+  {
+    "date": "2026-12-28T14:52:19Z",
+    "message": "Show real songs"
+  },
+  {
+    "date": "2026-12-28T14:29:23Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T14:29:23Z",
+    "message": "Show every thumbnail with a margin"
+  },
+  {
+    "date": "2026-12-28T14:26:41Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T14:26:41Z",
+    "message": "Add older updates back to 2023"
+  },
+  {
+    "date": "2026-12-28T14:22:19Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T14:22:19Z",
+    "message": "Show posters for movies, shows and games"
+  },
+  {
+    "date": "2026-12-28T14:22:19Z",
+    "message": "Fix movie pictures on Amplify"
+  },
+  {
+    "date": "2026-12-28T14:10:38Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T14:10:38Z",
+    "message": "Show games from Steam"
+  },
+  {
+    "date": "2026-12-28T14:10:38Z",
+    "message": "Show movies and shows from Jellyfin"
+  },
+  {
+    "date": "2026-12-28T14:10:38Z",
+    "message": "Allow Hindi letters in addresses"
+  },
+  {
+    "date": "2026-12-28T13:56:43Z",
+    "message": "Document Amplify setup"
+  },
+  {
+    "date": "2026-12-28T13:56:35Z",
+    "message": "Fix Amplify deploys"
+  },
+  {
+    "date": "2026-12-28T13:53:23Z",
+    "message": "Document new keys"
+  },
+  {
+    "date": "2026-12-28T13:49:39Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T13:49:39Z",
+    "message": "Add contact form"
+  },
+  {
+    "date": "2026-12-28T13:49:39Z",
+    "message": "Add notification banner"
+  },
+  {
+    "date": "2026-12-28T13:47:49Z",
+    "message": "Add updates page with GitHub history"
+  },
+  {
+    "date": "2026-12-28T13:46:01Z",
+    "message": "Fit the menu on one line on phones"
+  },
+  {
+    "date": "2026-12-28T13:44:56Z",
+    "message": "Set the home layout from data"
+  },
+  {
+    "date": "2026-12-28T13:44:28Z",
+    "message": "Keep the menu at the top while scrolling"
+  },
+  {
+    "date": "2026-12-28T13:44:28Z",
+    "message": "Add contact page"
+  },
+  {
+    "date": "2026-12-28T13:44:02Z",
+    "message": "Show books from Hardcover"
+  },
+  {
+    "date": "2026-12-28T13:43:43Z",
+    "message": "Split code into models, services and views"
+  },
+  {
+    "date": "2026-12-28T07:53:02Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T07:53:02Z",
+    "message": "Pull new videos from YouTube"
+  },
+  {
+    "date": "2026-12-28T07:53:02Z",
+    "message": "Read menu and footer from data, with a random quote"
+  },
+  {
+    "date": "2026-12-28T07:53:00Z",
+    "message": "Add real videos"
+  },
+  {
+    "date": "2026-12-28T07:44:53Z",
+    "message": "Note what stays in the code"
+  },
+  {
+    "date": "2026-12-28T07:43:02Z",
+    "message": "Update project documents"
+  },
+  {
+    "date": "2026-12-28T07:43:02Z",
+    "message": "Add quotes"
+  },
+  {
+    "date": "2026-12-28T07:43:02Z",
+    "message": "Move all site text into data folder"
+  },
+  {
+    "date": "2026-12-28T07:42:59Z",
+    "message": "Ignore AGENTS.md"
+  },
+  {
+    "date": "2026-12-28T06:51:26Z",
+    "message": "Give every page its own title"
+  },
+  {
+    "date": "2026-12-28T06:51:26Z",
+    "message": "Clarify commit rule"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Add CLAUDE.md and ARCHITECTURE.md"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Limit image sizes"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Read content from data folder"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Move dummy now items into data folder"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Move dummy videos into data folder"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Add real blog posts"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Add real projects"
+  },
+  {
+    "date": "2026-12-28T06:47:13Z",
+    "message": "Install marked"
+  },
+  {
+    "date": "2026-12-28T06:40:15Z",
+    "message": "Add skip link and focus styles"
+  },
+  {
+    "date": "2026-12-28T06:40:15Z",
+    "message": "Add sitemap and robots file"
+  },
+  {
+    "date": "2026-12-28T06:40:15Z",
+    "message": "Add page metadata and structured data"
+  },
+  {
+    "date": "2026-12-28T06:40:15Z",
+    "message": "Add photo descriptions"
+  },
+  {
+    "date": "2026-12-28T06:40:15Z",
+    "message": "Add favicon"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add page not found"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add now pages"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add projects, videos and blogs pages"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add homepage"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add photo cards"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add layout, header and footer"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add dummy content"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Add dummy images"
+  },
+  {
+    "date": "2026-12-28T06:38:49Z",
+    "message": "Set up Next.js"
+  }
+]

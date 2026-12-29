@@ -1,0 +1,432 @@
+[
+  {
+    "slug": "the-terminal-list-2022",
+    "title": "The Terminal List",
+    "year": 2022,
+    "isShow": true,
+    "description": "Navy SEAL Commander James Reece turns to vengeance as he investigates the mysterious forces behind the murder of his entire platoon. Free from the military's command structure, Reece applies the lessons he's learned from nearly two decades of warfare to hunt down the people responsible.",
+    "imdb": "tt11743610",
+    "month": "2026-12",
+    "picture": "3c6134a0cd5a7262399d4868484afbc0"
+  },
+  {
+    "slug": "visionquest-2026",
+    "title": "VisionQuest",
+    "year": 2026,
+    "isShow": true,
+    "description": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+    "imdb": "tt23112594",
+    "month": "2026-11",
+    "picture": "b05f145864e33e21e2babef3004fdc51"
+  },
+  {
+    "slug": "avengers-endgame-2019",
+    "title": "Avengers: Endgame",
+    "year": 2019,
+    "isShow": false,
+    "description": "After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos. With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos' actions and restore order to the universe once and for all, no matter what consequences may be in store.",
+    "imdb": "tt4154796",
+    "month": "2026-11",
+    "picture": "1de918d3685ccb603e8d08b1547a6e29"
+  },
+  {
+    "slug": "dark-matter-2024",
+    "title": "Dark Matter",
+    "year": 2024,
+    "isShow": true,
+    "description": "Jason Dessen is abducted into an alternate version of his life. To get back to his real family, he embarks on a harrowing journey to save them from the most terrifying foe imaginable: himself.",
+    "imdb": "tt19231492",
+    "month": "2026-11",
+    "picture": "4b0facfb61f972650bdeae3f57ad0483"
+  },
+  {
+    "slug": "godzilla-minus-one-2023",
+    "title": "Godzilla Minus One",
+    "year": 2023,
+    "isShow": false,
+    "description": "In postwar Japan, Godzilla brings new devastation to an already scorched landscape. With no military intervention or government help in sight, the survivors must join together in the face of despair and fight back against an unrelenting horror.",
+    "imdb": "tt23289160",
+    "month": "2026-11",
+    "picture": "63d29deef30d94b838559329429fe2dc"
+  },
+  {
+    "slug": "diary-of-a-wimpy-kid-2010",
+    "title": "Diary of a Wimpy Kid",
+    "year": 2010,
+    "isShow": false,
+    "description": "Greg Heffley is headed for big things, but first he has to survive the scariest, most humiliating experience of any kid’s life – middle school! That won’t be easy, considering he’s surrounded by hairy-freckled morons, wedgie-loving bullies and a moldy slice of cheese with nuclear cooties!",
+    "imdb": "tt1196141",
+    "month": "2026-11",
+    "picture": "99c776a9ead58c41b7ecb1e68ef95b0d"
+  },
+  {
+    "slug": "jab-we-met-2007",
+    "title": "Jab We Met",
+    "year": 2007,
+    "isShow": false,
+    "description": "A depressed wealthy businessman and a spunky carefree young woman embark on an unexpected journey that changes their lives.",
+    "imdb": "tt1093370",
+    "month": "2026-10",
+    "picture": "3737445d41b714244a62aed2f0080342"
+  },
+  {
+    "slug": "hunkkaar-the-roar-2026",
+    "title": "Hunkkaar: The Roar",
+    "year": 2026,
+    "isShow": true,
+    "description": "When a teenager accuses a revered cult leader of sexual assault, it sparks a national conflict. As the truth unravels, the line between faith and justice blurs.",
+    "imdb": "tt44934375",
+    "month": "2026-10",
+    "picture": "8a5ba3179dfc912ae1668e72fc5e87cd"
+  },
+  {
+    "slug": "section-375-2019",
+    "title": "Section 375",
+    "year": 2019,
+    "isShow": false,
+    "description": "A filmmaker stands trial when a costume assistant on his movie accuses him of rape.",
+    "imdb": "tt8144834",
+    "month": "2026-10",
+    "picture": "5f6a1a41424ed5284e9faf46dd6d17e2"
+  },
+  {
+    "slug": "lanterns-2026",
+    "title": "Lanterns",
+    "year": 2026,
+    "isShow": true,
+    "description": "Two intergalactic cops, new recruit John Stewart and Lantern legend Hal Jordan, are drawn into a dark, Earth-based mystery as they investigate a murder in the American heartland.",
+    "imdb": "tt26545992",
+    "month": "2026-10",
+    "picture": "128a01c8e6a0c605659bf5a2f064c1cc"
+  },
+  {
+    "slug": "loki-2021",
+    "title": "Loki",
+    "year": 2021,
+    "isShow": true,
+    "description": "After stealing the Tesseract during the events of “Avengers: Endgame,” an alternate version of Loki is brought to the mysterious Time Variance Authority, a bureaucratic organization that exists outside of time and space and monitors the timeline. They give Loki a choice: face being erased from existence due to being a “time variant” or help fix the timeline and stop a greater threat.",
+    "imdb": "tt9140554",
+    "month": "2026-10",
+    "picture": "bb066102c46921f62b6dac61e67683f3"
+  },
+  {
+    "slug": "drishyam-2-2022",
+    "title": "Drishyam 2",
+    "year": 2022,
+    "isShow": false,
+    "description": "7 years after the case related to Vijay Salgaonkar and his family was closed, a series of unexpected events bring truth to light that threatens to change everything for the Salgaonkars. Can Vijay save his family this time?",
+    "imdb": "tt15501640",
+    "month": "2026-10",
+    "picture": "b3b881bad6db6ef5696f7a5015fefe82"
+  },
+  {
+    "slug": "air-2023",
+    "title": "Air",
+    "year": 2023,
+    "isShow": false,
+    "description": "Discover the game-changing partnership between a then undiscovered Michael Jordan and Nike's fledgling basketball division which revolutionized the world of sports and culture with the Air Jordan brand.",
+    "imdb": "tt16419074",
+    "month": "2026-09",
+    "picture": "7b13b154b8a5d302376c16f690fe6586"
+  },
+  {
+    "slug": "weapons-2025",
+    "title": "Weapons",
+    "year": 2025,
+    "isShow": false,
+    "description": "When all but one child from the same class mysteriously vanish on the same night at exactly the same time, a community is left questioning who or what is behind their disappearance.",
+    "imdb": "tt26581740",
+    "month": "2026-09",
+    "picture": "aed5806e1998d5ea82a86b6bcbc19990"
+  },
+  {
+    "slug": "the-last-of-us-2023",
+    "title": "The Last of Us",
+    "year": 2023,
+    "isShow": true,
+    "description": "Twenty years after modern civilization has been destroyed, Joel, a hardened survivor, is hired to smuggle Ellie, a 14-year-old girl, out of an oppressive quarantine zone. What starts as a small job soon becomes a brutal, heartbreaking journey, as they both must traverse the United States and depend on each other for survival.",
+    "imdb": "tt3581920",
+    "month": "2026-09",
+    "picture": "21758517f2ab3f120130e1e0a423928f"
+  },
+  {
+    "slug": "prisoners-2013",
+    "title": "Prisoners",
+    "year": 2013,
+    "isShow": false,
+    "description": "After his six-year-old daughter is abducted, a desperate father takes justice into his own hands when he loses faith in the detective leading the investigation, setting both men on a collision course as the search descends into obsession and moral compromise.",
+    "imdb": "tt1392214",
+    "month": "2026-09",
+    "picture": "7dbb66997f0b8ca3567d62258beb23e9"
+  },
+  {
+    "slug": "the-whisper-man-2026",
+    "title": "The Whisper Man",
+    "year": 2026,
+    "isShow": false,
+    "description": "When his young son vanishes, a widower enlists help from his estranged father, a retired detective who put away the serial killer now linked to the case.",
+    "imdb": "tt11561116",
+    "month": "2026-09",
+    "picture": "4728571e5baa546d8eb41acd0ce39479"
+  },
+  {
+    "slug": "it-welcome-to-derry-2025",
+    "title": "IT: Welcome to Derry",
+    "year": 2025,
+    "isShow": true,
+    "description": "In 1962, amid a spate of unexplained disappearances of local children, a group of misfit friends begin to suspect a long-buried ancient evil lurking. As the kids set out to determine what's really going on, a rising unease prompts several townspeople to work together to restore peace – all while a U.S. military operation seeks to exploit Derry for its own objectives.",
+    "imdb": "tt19244304",
+    "month": "2026-09",
+    "picture": "08eaeefd2219be59259d5c2c9548c322"
+  },
+  {
+    "slug": "sterling-point-2026",
+    "title": "Sterling Point",
+    "year": 2026,
+    "isShow": true,
+    "description": "After discovering she's inherited a remote island in Canada from the estranged grandfather she was never allowed to meet, 17-year-old Annie Jacobson decides to investigate, pulling her into a world of buried secrets, unexpected sisterhood, and the complicated family history she was never meant to find.",
+    "imdb": "tt35618070",
+    "month": "2026-09",
+    "picture": "0aa10da0cb5ce8977f608d733951044e"
+  },
+  {
+    "slug": "love-story-2026",
+    "title": "Love Story",
+    "year": 2026,
+    "isShow": true,
+    "description": "An anthology of sweeping true love stories that captured the world’s attention.",
+    "imdb": "tt15232564",
+    "month": "2026-08",
+    "picture": "80bdf3ef3c6cf44ee4f9e1d7e7dea052"
+  },
+  {
+    "slug": "where-the-crawdads-sing-2022",
+    "title": "Where the Crawdads Sing",
+    "year": 2022,
+    "isShow": false,
+    "description": "Abandoned by her family, Kya raises herself all alone in the marshes outside of her small town. When her former boyfriend is found dead, Kya is instantly branded by the local townspeople and law enforcement as the prime suspect for his murder.",
+    "imdb": "tt9411972",
+    "month": "2026-08",
+    "picture": "84c76d687ab7b3c5a865feb488a521ef"
+  },
+  {
+    "slug": "liberal-arts-2012",
+    "title": "Liberal Arts",
+    "year": 2012,
+    "isShow": false,
+    "description": "Newly single, 35, and uninspired by his job, Jesse Fisher worries that his best days are behind him. But no matter how much he buries his head in a book, life keeps pulling Jesse back. When his favorite college professor invites him to campus to speak at his retirement dinner, Jesse jumps at the chance.",
+    "imdb": "tt1872818",
+    "month": "2026-08",
+    "picture": "854f05fb4d88fde6a816f4b4601eb5d8"
+  },
+  {
+    "slug": "marvels-the-punisher-2017",
+    "title": "Marvel's The Punisher",
+    "year": 2017,
+    "isShow": true,
+    "description": "A former Marine out to punish the criminals responsible for his family's murder finds himself ensnared in a military conspiracy.",
+    "imdb": "tt5675620",
+    "month": "2026-08",
+    "picture": "2e07747e78ceb1c81098155c9ed35311"
+  },
+  {
+    "slug": "no-strings-attached-2011",
+    "title": "No Strings Attached",
+    "year": 2011,
+    "isShow": false,
+    "description": "Emma is a busy doctor who sets up a seemingly perfect arrangement when she offers her best friend Adam a relationship with one rule: No strings attached. But when a fling becomes a thing, can sex friends stay best friends?",
+    "imdb": "tt1411238",
+    "month": "2026-07",
+    "picture": "100e10a0f8213c25fc7c8974bf9638ad"
+  },
+  {
+    "slug": "my-liberation-notes-2022",
+    "title": "My Liberation Notes",
+    "year": 2022,
+    "isShow": true,
+    "description": "Three siblings, exhausted by the monotony of day-to-day adulthood, seek to find fulfillment and freedom from their unremarkable lives.",
+    "imdb": "tt15146130",
+    "month": "2026-07",
+    "picture": "6f9f235a5bd9690cdef51b7f61309099"
+  },
+  {
+    "slug": "the-hangover-2009",
+    "title": "The Hangover",
+    "year": 2009,
+    "isShow": false,
+    "description": "When three friends finally come to after a raucous night of bachelor-party revelry, they find a baby in the closet and a tiger in the bathroom. But they can't seem to locate their best friend, Doug – who's supposed to be tying the knot. Launching a frantic search for Doug, the trio perseveres through a nasty hangover to try to make it to the church on time.",
+    "imdb": "tt1119646",
+    "month": "2026-07",
+    "picture": "6deac1b9a4295204d122d8e93a386cf5"
+  },
+  {
+    "slug": "laila-majnu-2018",
+    "title": "Laila Majnu",
+    "year": 2018,
+    "isShow": false,
+    "description": "Laila is a free-spirited girl from a conservative family who firmly believes in living for the present. Qais, a spoilt brat, falls head over heels in love with her. Their families, however, are warring over property, which leads to self-destruction, pain and bleeding hearts.",
+    "imdb": "tt8011276",
+    "month": "2026-07",
+    "picture": "55edc3d60db34c97779a9bd858c8d730"
+  },
+  {
+    "slug": "stuck-in-love-2013",
+    "title": "Stuck in Love",
+    "year": 2013,
+    "isShow": false,
+    "description": "An acclaimed writer, his ex-wife, and their teenaged children come to terms with the complexities of love in all its forms over the course of one tumultuous year.",
+    "imdb": "tt2205697",
+    "month": "2026-07",
+    "picture": "ea50b5ff5ac68144fe0b047decb7bf60"
+  },
+  {
+    "slug": "modern-family-2009",
+    "title": "Modern Family",
+    "year": 2009,
+    "isShow": true,
+    "description": "The Pritchett-Dunphy-Tucker clan is a wonderfully large and blended family. They give us an honest and often hilarious look into the sometimes warm, sometimes twisted, embrace of the modern family.",
+    "imdb": "tt1442437",
+    "month": "2026-07",
+    "picture": "637843c8bddb83367bc7f8f72848e965"
+  },
+  {
+    "slug": "smiling-friends-2020",
+    "title": "Smiling Friends",
+    "year": 2020,
+    "isShow": true,
+    "description": "Smiling Friends Inc. is a small company whose main purpose is to bring happiness and make people smile. The series follows the day-to-day lives and misadventures of its representatives, the lazy, cynical Charlie, and the cheerful, optimistic Pim, as they try to cheer up and comfort the troubled people who call their company's hotline. They receive seemingly simple requests but the jobs turn out to be more complicated than they seem, making it difficult to bring happiness to the world.",
+    "imdb": "tt12074628",
+    "month": "2026-07",
+    "picture": "7283ce33b11c7f46da4cf03120901161"
+  },
+  {
+    "slug": "the-boroughs-2026",
+    "title": "The Boroughs",
+    "year": 2026,
+    "isShow": true,
+    "description": "In a seemingly perfect retirement community, a crew of unlikely heroes must stop an otherworldly threat from stealing the one thing they don't have: time.",
+    "imdb": "tt27557289",
+    "month": "2026-07",
+    "picture": "59ffd8f41ce789b52e7f712a634141a7"
+  },
+  {
+    "slug": "black-mirror-2011",
+    "title": "Black Mirror",
+    "year": 2011,
+    "isShow": true,
+    "description": "Twisted tales run wild in this mind-bending anthology series that reveals humanity's worst traits, greatest innovations and more.",
+    "imdb": "tt2085059",
+    "month": "2026-07",
+    "picture": "5ed423a8e03e4dd6bc8fcb6228d05ae7"
+  },
+  {
+    "slug": "avatar-fire-and-ash-2025",
+    "title": "Avatar: Fire and Ash",
+    "year": 2025,
+    "isShow": false,
+    "description": "In the wake of the devastating war against the RDA and the loss of their eldest son, Jake Sully and Neytiri face a new threat on Pandora: the Ash People, a violent and power-hungry Na'vi tribe led by the ruthless Varang. Jake's family must fight for their survival and the future of Pandora in a conflict that pushes them to their emotional and physical limits.",
+    "imdb": "tt1757678",
+    "month": "2026-06",
+    "picture": "0458323465fbe7ecc28b1598da2ba66d"
+  },
+  {
+    "slug": "made-in-india-a-titan-story-2026",
+    "title": "Made in India: A Titan Story",
+    "year": 2026,
+    "isShow": true,
+    "description": "In a market ruled by smuggling and foreign brands, a determined Indian man Xerxes Desai, with the help of his team, dares to build a world-class watch from scratch. Battling rejection, failure, and global humiliation, they transform Titan into a symbol of national pride and innovation.",
+    "imdb": "tt35674465",
+    "month": "2026-06",
+    "picture": "000330a24cd570493bfd463d219d66cf"
+  },
+  {
+    "slug": "the-intern-2015",
+    "title": "The Intern",
+    "year": 2015,
+    "isShow": false,
+    "description": "70-year-old widower Ben Whittaker has discovered that retirement isn't all it's cracked up to be. Seizing an opportunity to get back in the game, he becomes a senior intern at an online fashion site, founded and run by Jules Ostin.",
+    "imdb": "tt2361509",
+    "month": "2026-06",
+    "picture": "894803bc4c17ed8d3d1cba72f0156ad2"
+  },
+  {
+    "slug": "due-date-2010",
+    "title": "Due Date",
+    "year": 2010,
+    "isShow": false,
+    "description": "Peter Highman must scramble across the US in five days to be present for the birth of his first child. He gets off to a bad start when his wallet and luggage are stolen, and put on the 'no-fly' list. Peter embarks on a terrifying journey when he accepts a ride from an actor.",
+    "imdb": "tt1231583",
+    "month": "2026-06",
+    "picture": "9d05f90b275f0df6f3228e8900e7d0a3"
+  },
+  {
+    "slug": "project-hail-mary-2026",
+    "title": "Project Hail Mary",
+    "year": 2026,
+    "isShow": false,
+    "description": "A science teacher wakes up alone on a spaceship. As his memory returns, he uncovers a mission to stop a mysterious substance killing Earth's sun and that an unexpected friendship may be the key.",
+    "imdb": "tt12042730",
+    "month": "2026-06",
+    "picture": "6550d2677d66094be99541d2d6884797"
+  },
+  {
+    "slug": "khakee-the-bihar-chapter-2022",
+    "title": "Khakee: The Bihar Chapter",
+    "year": 2022,
+    "isShow": true,
+    "description": "As a righteous cop pursues a merciless criminal in Bihar, he finds himself navigating a deadly chase and a moral battle mired in corruption.",
+    "imdb": "tt23037654",
+    "month": "2026-06",
+    "picture": "6c5e750ca4223737bc889ba2afa639c9"
+  },
+  {
+    "slug": "the-upside-2019",
+    "title": "The Upside",
+    "year": 2019,
+    "isShow": false,
+    "description": "Phillip is a wealthy quadriplegic who needs a caretaker to help him with his day-to-day routine in his New York penthouse. He decides to hire Dell, a struggling parolee who's trying to reconnect with his ex and his young son. Despite coming from two different worlds, an unlikely friendship starts to blossom.",
+    "imdb": "tt1987680",
+    "month": "2026-05",
+    "picture": "77d368bd140c338ee721c620d91ed497"
+  },
+  {
+    "slug": "girls-will-be-girls-2024",
+    "title": "Girls Will Be Girls",
+    "year": 2024,
+    "isShow": false,
+    "description": "In a strict boarding school nestled in the Himalayas, 16-year-old Mira discovers desire and romance. But her sexual, rebellious awakening is disrupted by her mother who never got to come of age herself.",
+    "imdb": "tt18277182",
+    "month": "2026-05",
+    "picture": "81a69a1489cab8b341b7591891df7827"
+  },
+  {
+    "slug": "the-drama-2026",
+    "title": "The Drama",
+    "year": 2026,
+    "isShow": false,
+    "description": "A happily engaged couple is put to the test when an unexpected turn sends their wedding week off the rails.",
+    "imdb": "tt33071426",
+    "month": "2026-05",
+    "picture": "eb5161136ca5c0a9e7b8d715def813b7"
+  },
+  {
+    "slug": "its-complicated-2009",
+    "title": "It's Complicated",
+    "year": 2009,
+    "isShow": false,
+    "description": "Ten years after their divorce, Jane and Jake Adler unite for their son's college graduation and unexpectedly end up sleeping together. But Jake is married, and Jane is embarking on a new romance with her architect. Now, she has to sort out her life—just when she thought she had it all figured out.",
+    "imdb": "tt1230414",
+    "month": "2026-05",
+    "picture": "57a4c4245f1218c9bc3fd55abd7ff42f"
+  },
+  {
+    "slug": "crazy-stupid-love-2011",
+    "title": "Crazy, Stupid, Love.",
+    "year": 2011,
+    "isShow": false,
+    "description": "Cal Weaver is living the American dream. He has a good job, a beautiful house, great children and a beautiful wife, named Emily. Cal's seemingly perfect life unravels, however, when he learns that Emily has been unfaithful and wants a divorce. Over 40 and suddenly single, Cal is adrift in the fickle world of dating. Enter, Jacob Palmer, a self-styled player who takes Cal under his wing and teaches him how to be a hit with the ladies.",
+    "imdb": "tt1570728",
+    "month": "2026-05",
+    "picture": "4425cc08915a2cb9d3ce9131eef12b5a"
+  }
+]

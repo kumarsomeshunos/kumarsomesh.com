@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "cities-skylines",
+    "id": 255710,
+    "title": "Cities: Skylines",
+    "hours": 66,
+    "description": "Cities: Skylines is a modern take on the classic city simulation. The game introduces new game play elements to realize the thrill and hardships of creating and maintaining a real city whilst expanding on some well-established tropes of the city building experience.",
+    "month": "2026-09",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/library_600x900_2x.jpg?t=1797529722"
+  },
+  {
+    "slug": "stumble-guys",
+    "id": 1677740,
+    "title": "Stumble Guys",
+    "hours": 0,
+    "description": "Ready for the chaos? Stumble Guys is a 32-player, fast-paced multiplayer party royale where players dash, jump, and fall across hilarious obstacle courses in a fun race to be the last one standing.",
+    "month": "2025-04",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677740/library_600x900_2x.jpg?t=1795767234"
+  },
+  {
+    "slug": "counter-strike-2",
+    "id": 730,
+    "title": "Counter-Strike 2",
+    "hours": 0,
+    "description": "For over two decades, Counter-Strike has offered an elite competitive experience, one shaped by millions of players from across the globe. And now the next chapter in the CS story is about to begin. This is Counter-Strike 2.",
+    "month": "2025-03",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_600x900_2x.jpg?t=1793054556"
+  },
+  {
+    "slug": "unpacking",
+    "id": 1135690,
+    "title": "Unpacking",
+    "hours": 6,
+    "description": "Unpacking is a zen puzzle game about the familiar experience of pulling possessions out of boxes and fitting them into a new home. Part block-fitting puzzle, part home decoration, you are invited to create a satisfying living space while learning clues about the life you’re unpacking.",
+    "month": "2025-03",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1135690/library_600x900_2x.jpg?t=1789426289"
+  },
+  {
+    "slug": "euro-truck-simulator-2",
+    "id": 227300,
+    "title": "Euro Truck Simulator 2",
+    "hours": 2,
+    "description": "Travel across Europe as king of the road, a trucker who delivers important cargo across impressive distances! With dozens of cities to explore, your endurance, skill and speed will all be pushed to their limits.",
+    "month": "2025-03",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/library_600x900_2x.jpg?t=1797325380"
+  },
+  {
+    "slug": "emergency",
+    "id": 850170,
+    "title": "EMERGENCY",
+    "hours": 0,
+    "description": "Save lives – be a hero! Join forces against the chaos in the newest title of the award-winning EMERGENCY series. Take up your shift as incident commander and coordinate with other players to fight fires, arrest gangsters and rescue injured civilians. Your city needs you!",
+    "month": "2024-06",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/850170/library_600x900_2x.jpg?t=1776168432"
+  },
+  {
+    "slug": "urbek-city-builder-prologue",
+    "id": 1785820,
+    "title": "Urbek City Builder: Prologue",
+    "hours": 2,
+    "description": "Urbek City Builder: Prologue is a free city building game where you can build your own neighbourhoods: from nightlife district to industrial district. Don't exhaust your natural resources before you have an educated population to build more efficient structures.\r\nTry it yourself for free!",
+    "month": "2023-06",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1785820/library_600x900_2x.jpg?t=1756048143"
+  },
+  {
+    "slug": "farm-manager-2021-prologue",
+    "id": 1415410,
+    "title": "Farm Manager 2021: Prologue",
+    "hours": 0,
+    "description": "Get ready for a logistic challenge in the new and even better Farm Manager 2021: Prologue! Plan your field work according to the seasons, look after the animals, take care of machines and staff satisfaction and react to the changing weather.",
+    "month": "2022-12",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1415410/library_600x900_2x.jpg?t=1753804344"
+  },
+  {
+    "slug": "terraformers-first-steps-on-mars",
+    "id": 1557040,
+    "title": "Terraformers: First steps on Mars",
+    "hours": 0,
+    "description": "Terraformers: First Steps on Mars is a free prologue of Terraformers, featuring an exclusive challenge to lead humanity's first attempt at settling the Red Planet.",
+    "month": "2022-12",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1557040/library_600x900_2x.jpg?t=1727787225"
+  },
+  {
+    "slug": "espresso-tycoon-prologue-underwater",
+    "id": 1904980,
+    "title": "Espresso Tycoon Prologue: Underwater",
+    "hours": 1,
+    "description": "A completely FREE underwater mission from the Espresso Tycoon - a coffee shop simulator. Build your own cafe from scratch, hire staff, create the most delicious recipes in the whole Pacific Ocean and make customers happy! Decorate, manage, and build a successful coffee business in Sydney!",
+    "month": "2022-12",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904980/library_600x900_2x.jpg?t=1753203753"
+  },
+  {
+    "slug": "world-of-warships",
+    "id": 552990,
+    "title": "World of Warships",
+    "hours": 1,
+    "description": "Immerse yourself in thrilling naval battles and assemble an armada of over 800 ships from the first half of the 20th century — from stealthy destroyers to gigantic battleships. Change the look of your ship, choose upgrades to suit your play style, and go into battle with other players!",
+    "month": "2022-08",
+    "picture": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552990/8182581e9191da4379b27a57580d84a055179902/library_capsule_2x.jpg?t=1796842849"
+  }
+]

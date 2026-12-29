@@ -1,40 +1,39 @@
-import { formatMonth, toSlug } from "@/lib/format";
-import { getChannelVideos, type YouTubeVideo } from "@/services/youtube";
-import { readItems } from "./data-files";
+import saved from "../../data/saved/videos.json";
+import { formatMonth } from "@/lib/format";
+import type { Upload } from "@/services/youtube";
+import { readImage, readItems } from "./data-files";
 import { arrange } from "./items";
-import { getSection, site } from "./site";
+import { getSection } from "./site";
 import type { Collection, Item } from "./types";
+
+const uploads: (Upload & { slug: string })[] = saved;
 
 /** Videos come from data/videos and from YouTube. A folder's details win. */
 export async function getVideos(): Promise<Collection> {
-  const [videos, uploads] = await Promise.all([
-    readItems("videos"),
-    getChannelVideos(site.youtubeChannel),
-  ]);
+  const videos = await readItems("videos");
   const known = new Set(videos.map((video) => video.youtube));
-  const newUploads = uploads.filter(({ id }) => !known.has(id)).map(toItem);
+  const newUploads = await Promise.all(
+    uploads.filter(({ id }) => !known.has(id)).map(toItem),
+  );
   return {
     ...getSection("videos"),
     items: arrange([...videos, ...newUploads]),
   };
 }
 
-function toItem({ id, snippet, contentDetails }: YouTubeVideo): Item {
-  const { title, description, publishedAt, thumbnails } = snippet;
-  const { url, width, height } = (thumbnails.maxres ?? thumbnails.medium)!;
-  const slug = toSlug(title);
-
+async function toItem(upload: Upload & { slug: string }): Promise<Item> {
+  const { id, slug, title, description, date, duration } = upload;
   return {
     slug,
     path: `/videos/${slug}`,
     youtube: id,
     title,
-    date: publishedAt.slice(0, 10),
-    label: formatMonth(publishedAt),
-    summary: toLength(contentDetails.duration),
+    date,
+    label: formatMonth(date),
+    summary: toLength(duration),
     description: description.split("\n\n")[0].replace(/\s+/g, " "),
     imageAlt: `Thumbnail of the video "${title}".`,
-    image: { src: url, width, height },
+    image: await readImage("saved/videos", `${slug}.webp`),
     links: [
       { text: "Watch on YouTube", href: `https://www.youtube.com/watch?v=${id}` },
     ],

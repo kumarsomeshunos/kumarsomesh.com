@@ -1,65 +1,32 @@
+import saved from "../../data/saved/movies.json";
 import words from "../../data/now/movies.json";
-import { escapeMarkdown, formatMonth, toSlug } from "@/lib/format";
-import {
-  getPoster,
-  getWatchedMovies,
-  getWatchedShows,
-  type JellyfinItem,
-} from "@/services/jellyfin";
-import { arrange } from "./items";
+import { escapeMarkdown, formatMonth } from "@/lib/format";
+import type { Watched } from "@/services/jellyfin";
+import { readImage } from "./data-files";
 import type { Item } from "./types";
 
-/** Watched movies and shows come only from Jellyfin. One without a poster is left out. */
-export async function getMovies(): Promise<Item[]> {
-  const [movies, shows] = await Promise.all([getWatchedMovies(), getWatchedShows()]);
-  return arrange([
-    ...movies.filter(isComplete).map((movie) => toItem(movie, words.movie)),
-    ...shows.filter(isComplete).map((show) => toItem(show, words.show)),
-  ]);
+/** Watched movies and shows come only from Jellyfin, the latest first. */
+export function getMovies(): Promise<Item[]> {
+  return Promise.all(saved.map(toItem));
 }
 
-/**
- * The poster for one movie or show. The site passes these on itself, so that
- * the address of the Jellyfin server never appears on a page.
- */
-export async function getMoviePoster(slug: string): Promise<ArrayBuffer | undefined> {
-  const all = await Promise.all([getWatchedMovies(), getWatchedShows()]);
-  const wanted = decodeURIComponent(slug);
-  const found = all.flat().find((item) => getSlug(item) === wanted);
-  return found && getPoster(found);
-}
-
-function isComplete({ ImageTags, UserData }: JellyfinItem) {
-  return Boolean(ImageTags?.Primary && UserData.LastPlayedDate);
-}
-
-/** The year tells remakes apart, and a movie from a show with the same name. */
-function getSlug({ Name, ProductionYear }: JellyfinItem) {
-  return toSlug(`${Name} ${ProductionYear ?? ""}`);
-}
-
-function toItem(item: JellyfinItem, kind: string): Item {
-  const { Name, Overview = "", ProductionYear, ProviderIds, UserData } = item;
-  const slug = getSlug(item);
-  const path = `/now/movies/${slug}`;
-  const date = UserData.LastPlayedDate!;
-
+async function toItem(watched: Watched & { slug: string }): Promise<Item> {
+  const { slug, title, year, isShow, description, imdb, month } = watched;
+  const kind = isShow ? words.show : words.movie;
   return {
     slug,
-    path,
-    title: Name,
-    date,
-    label: `${words.watched} ${formatMonth(date)}`,
-    summary: [kind, ProductionYear].filter(Boolean).join(", "),
-    description: Overview || undefined,
-    imageAlt: `${words.poster} ${Name}.`,
-    image: { src: `${path}/poster`, width: 500, height: 750 },
-    // Amplify only resizes files from the build and pictures on other sites.
-    imageAsIs: true,
-    links: ProviderIds.Imdb
-      ? [{ text: words.link, href: `https://www.imdb.com/title/${ProviderIds.Imdb}/` }]
+    path: `/now/movies/${slug}`,
+    title,
+    date: month,
+    label: `${words.watched} ${formatMonth(month)}`,
+    summary: [kind, year].filter(Boolean).join(", "),
+    description: description || undefined,
+    imageAlt: `${words.poster} ${title}.`,
+    image: await readImage("saved/movies", `${slug}.webp`),
+    links: imdb
+      ? [{ text: words.link, href: `https://www.imdb.com/title/${imdb}/` }]
       : undefined,
     // Written by strangers, so it is only trusted as plain text.
-    text: escapeMarkdown(Overview),
+    text: escapeMarkdown(description),
   };
 }

@@ -30,7 +30,6 @@ export function ItemPage({ item, section, html }: Props) {
         src={item.image}
         alt={item.imageAlt}
         sizes={photoSizes.article}
-        unoptimized={item.imageAsIs}
         preload
       />
       <Markdown html={html} />

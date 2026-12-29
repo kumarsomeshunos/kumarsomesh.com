@@ -34,8 +34,6 @@ export type Item = Details & {
   path: string;
   label: string;
   image: StaticImageData;
-  /** Show the image as it is, because Amplify can't make smaller copies of it. */
-  imageAsIs?: boolean;
   /** The full text, for items that have no content.md. */
   text?: string;
 };

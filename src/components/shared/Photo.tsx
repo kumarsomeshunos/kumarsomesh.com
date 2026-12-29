@@ -3,7 +3,7 @@ import styles from "./Photo.module.css";
 
 type Props = Pick<
   ImageProps,
-  "src" | "alt" | "sizes" | "loading" | "preload" | "unoptimized"
+  "src" | "alt" | "sizes" | "loading" | "preload"
 >;
 
 export function Photo(props: Props) {

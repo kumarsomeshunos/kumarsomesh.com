@@ -8,7 +8,7 @@ import { getMovies } from "./movies";
 import { getSection } from "./site";
 import type { Item, Now, NowKind } from "./types";
 
-/** The kinds that come from outside apps. Any other has its items in data/now. */
+/** The kinds that come from data/saved. Any other has its items in data/now. */
 const sources: Record<string, () => Promise<Item[]>> = {
   books: getBooks,
   movies: getMovies,
@@ -41,7 +41,6 @@ export async function getNow(): Promise<Now> {
   };
 }
 
-/** Asks only the app this kind comes from, so the others can't break its pages. */
 export async function getNowKind(slug: string): Promise<NowKind> {
   if (!isKind(slug)) notFound();
   const kind = await readKind(slug);
