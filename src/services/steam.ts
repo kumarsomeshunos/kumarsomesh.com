@@ -1,3 +1,5 @@
+import { retryWhenBusy } from "@/lib/retry";
+
 const oneHour = 3600;
 const oneWeek = 7 * 24 * oneHour;
 const timeLimit = 20_000;
@@ -23,10 +25,12 @@ export type StorePage = {
 };
 
 async function ask(url: string, revalidate: number) {
-  const response = await fetch(url, {
-    next: { revalidate },
-    signal: AbortSignal.timeout(timeLimit),
-  }).catch((cause) => {
+  const response = await retryWhenBusy(() =>
+    fetch(url, {
+      next: { revalidate },
+      signal: AbortSignal.timeout(timeLimit),
+    }),
+  ).catch((cause) => {
     throw new Error("Steam didn't answer", { cause });
   });
   // Pages that already exist stay online when this fails. The address holds

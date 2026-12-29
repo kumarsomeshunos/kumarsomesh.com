@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { retryWhenBusy } from "@/lib/retry";
 
 const api = "https://api.hardcover.app/v1/graphql";
 const oneHour = 3600;
@@ -49,15 +50,17 @@ export const getReadingList = cache(async (): Promise<HardcoverBook[]> => {
   const key = process.env.HARDCOVER_API;
   if (!key) return [];
 
-  const response = await fetch(api, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
-    },
-    body: JSON.stringify({ query }),
-    next: { revalidate: oneHour },
-  });
+  const response = await retryWhenBusy(() =>
+    fetch(api, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${key}`,
+      },
+      body: JSON.stringify({ query }),
+      next: { revalidate: oneHour },
+    }),
+  );
   // Pages that already exist stay online when this fails.
   if (!response.ok) {
     throw new Error(`Hardcover answered ${response.status}`);
