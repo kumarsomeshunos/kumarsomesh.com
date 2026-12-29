@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { photoSizes } from "@/lib/photo-sizes";
 import { breadcrumbs } from "@/lib/structured-data";
-import type { Item, SectionInfo } from "@/models/types";
+import type { Item, Note, SectionInfo } from "@/models/types";
 import { JsonLd } from "../shared/JsonLd";
 import { Photo } from "../shared/Photo";
 import { Credits } from "./Credits";
@@ -15,10 +15,11 @@ type Props = {
   html: string;
   /** Shown in place of the picture. */
   player?: React.ReactNode;
+  note?: Note;
 };
 
 /** The page for one project, video, post, book, movie, album or game. */
-export function ItemPage({ item, section, html, player }: Props) {
+export function ItemPage({ item, section, html, player, note }: Props) {
   const summary = /[.!?]$/.test(item.summary) ? item.summary : `${item.summary}.`;
 
   return (
@@ -37,6 +38,12 @@ export function ItemPage({ item, section, html, player }: Props) {
         />
       )}
       <Markdown html={html} />
+      {note && (
+        <section className={styles.note}>
+          <h2>{note.title}</h2>
+          <Markdown html={note.html} />
+        </section>
+      )}
       <Credits item={item} />
       {item.links && (
         <p className={styles.links}>

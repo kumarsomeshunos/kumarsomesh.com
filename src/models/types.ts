@@ -62,6 +62,9 @@ export type UpdateDay = {
   updates: { title: string; html?: string }[];
 };
 
+/** The owner's own words about something they read, watched, heard or played. */
+export type Note = { title: string; html: string };
+
 export type Quote = { text: string; author: string };
 
 export type Collection = SectionInfo & {

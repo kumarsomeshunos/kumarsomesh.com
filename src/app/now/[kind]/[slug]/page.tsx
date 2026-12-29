@@ -1,6 +1,7 @@
 import { ItemPage } from "@/components/item/ItemPage";
 import { itemMetadata } from "@/lib/metadata";
 import { findItem, getHtml } from "@/models/items";
+import { getNote } from "@/models/notes";
 import { getNow, getNowKind } from "@/models/now";
 
 type Props = PageProps<"/now/[kind]/[slug]">;
@@ -27,6 +28,11 @@ export default async function NowItemPage({ params }: Props) {
   const collection = await getNowKind(kind);
   const item = findItem(collection, slug);
   return (
-    <ItemPage item={item} section={collection} html={await getHtml(item)} />
+    <ItemPage
+      item={item}
+      section={collection}
+      html={await getHtml(item)}
+      note={await getNote(kind, item)}
+    />
   );
 }

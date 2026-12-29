@@ -17,6 +17,10 @@
   font-size: 13px;
 }
 
+.note h2 {
+  margin: 30px 0 10px;
+}
+
 @media (max-width: 600px) {
   .article {
     padding-top: 40px;
