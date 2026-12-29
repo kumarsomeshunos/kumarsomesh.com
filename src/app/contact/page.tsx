@@ -13,7 +13,11 @@ export default function ContactPage() {
     <>
       <Intro title={contact.title} text={contact.intro} />
       <Section title={contact.form.title}>
-        <ContactForm words={contact.form} send={sendMessage} />
+        <ContactForm
+          words={contact.form}
+          send={sendMessage}
+          siteKey={process.env.TURNSTILE_SITE_KEY}
+        />
       </Section>
       <Section title={contact.email}>
         <p>

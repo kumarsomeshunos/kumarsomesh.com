@@ -26,8 +26,12 @@
   resize: vertical;
 }
 
+.send {
+  display: grid;
+  justify-items: start;
+}
+
 .form button {
-  justify-self: start;
   padding: 8px 22px;
   border: 1px solid var(--ink);
   border-radius: 0;

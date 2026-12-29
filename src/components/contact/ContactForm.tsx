@@ -3,15 +3,18 @@
 import { useActionState } from "react";
 import type { contact } from "@/models/site";
 import type { FormState } from "@/models/types";
+import { BotCheck } from "./BotCheck";
 import styles from "./ContactForm.module.css";
 
 type Props = {
   words: (typeof contact)["form"];
   send: (previous: FormState, form: FormData) => Promise<FormState>;
+  siteKey?: string;
 };
 
-export function ContactForm({ words, send }: Props) {
-  const [{ result, message }, action, sending] = useActionState(send, {});
+export function ContactForm({ words, send, siteKey }: Props) {
+  const [answer, action, sending] = useActionState(send, {});
+  const { result, message } = answer;
 
   return (
     <form action={action} className={styles.form}>
@@ -49,7 +52,10 @@ export function ContactForm({ words, send }: Props) {
             />
           </label>
           <input name="website" className={styles.trap} tabIndex={-1} autoComplete="off" aria-hidden />
-          <button disabled={sending}>{sending ? words.sending : words.send}</button>
+          <div className={styles.send}>
+            {siteKey && <BotCheck siteKey={siteKey} answer={answer} />}
+            <button disabled={sending}>{sending ? words.sending : words.send}</button>
+          </div>
         </>
       )}
       <p role="status">{result && words[result]}</p>
