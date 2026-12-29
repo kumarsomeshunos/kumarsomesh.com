@@ -1,6 +1,6 @@
-Prismock is a self-hosted dynamic asset delivery network built for developers and teams who need full control over their media pipeline. It accepts raw file uploads, stores them securely in Cloudflare R2 edge storage, and serves them with on-the-fly image processing, CDN-level caching, and enterprise-grade SSO authentication.
+Prismock is where my images live. I upload a file, it goes into Cloudflare R2 storage, and Prismock serves it back converted, cached and behind a proper login (SSO) where it needs one. There are companies that do this for you. I built my own, because of course I did.
 
-> **Fun fact:** Every image on this page is served by Prismock itself. This project page is dogfooding its own infrastructure: the screenshots you see below are hosted on the same Prismock instance that powers my personal servers.
+> **Fun fact:** every image on this page used to be served by Prismock itself. Then I rebuilt this website and moved them in here, where they load faster. Prismock and I are still on good terms.
 
 ## Features
 

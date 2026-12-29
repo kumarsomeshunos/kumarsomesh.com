@@ -1,7 +1,8 @@
 {
   "title": "WeConnect",
   "date": "2024-02-09",
-  "summary": "Connecting People, One Click at a Time",
+  "summary": "Profiles, friends, likes and comments. My social network before first.",
+  "description": "WeConnect is a social media web app by Somesh Kumar and a classmate, with profiles, friends, likes and comments.",
   "imageAlt": "The WeConnect logo on turquoise.",
   "authors": [
     "Somesh Kumar"

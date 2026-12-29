@@ -1,6 +1,6 @@
 ## Overview
 
-Project USL's "Personal Mentor" is an intelligent learning assistant architected from scratch. It generates personalized, time-bound learning paths and quizzes, aggregating resources from multiple platforms to guide structured upskilling.
+Project USL's "Personal Mentor" plans your learning for you. Tell it what you want to learn and by when, and it puts together a learning path with quizzes, using material from several places. Doing the learning is still your job.
 
 ## Features
 

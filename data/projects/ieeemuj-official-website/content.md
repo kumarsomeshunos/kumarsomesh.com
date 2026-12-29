@@ -1,1 +1,1 @@
-Although I didn't build the website from scratch, I teamed up with two others to implement several new features. These included sorting committee members by year and preserving data from previous members. This collaborative effort ensured the website remained relevant and valuable for its users.
+I didn't build this website from scratch. Three of us added new features to it, such as sorting committee members by year and keeping the data of the earlier ones, so that nobody disappears when a new committee takes over.

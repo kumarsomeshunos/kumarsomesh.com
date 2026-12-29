@@ -1,6 +1,6 @@
 ## Overview
 
-COVID-19 FAQ RAG Chatbot is an AI-powered chatbot designed to provide accurate and up-to-date answers to frequently asked questions about COVID-19. It leverages **Retrieval-Augmented Generation (RAG)** to fetch information from a knowledge base and generate human-like responses.
+This chatbot answers common questions about COVID-19. It uses **Retrieval-Augmented Generation (RAG)**, which means it looks the answer up in a knowledge base first and only then starts talking.
 
 ## Features
 

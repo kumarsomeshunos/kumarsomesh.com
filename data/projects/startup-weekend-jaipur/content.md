@@ -1,1 +1,1 @@
-I led a team to create a website that helps event planners. Our admin panel makes sending emails and signing up easier. People can enter events securely with QR codes, and signing up is faster, making Startup Weekend paperless! The tech stack we used was Python for the backend and admin panel, while the frontend was built on React.
+I led the team behind this one. The planners got an admin panel for emails and sign-ups, and everyone else got in with a QR code, so Startup Weekend went paperless. Python ran the backend and the admin panel, and the frontend was React.

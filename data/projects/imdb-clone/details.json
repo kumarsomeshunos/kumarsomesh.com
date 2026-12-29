@@ -1,7 +1,8 @@
 {
   "title": "IMDB Clone",
   "date": "2024-02-09",
-  "summary": "Tracks the movies I've watched in one list.",
+  "summary": "My own list of watched movies, because one website wasn't enough.",
+  "description": "A web app by Somesh Kumar that keeps the movies he has watched in one list.",
   "imageAlt": "A wooden pier reaching into a green lake, with mountains behind.",
   "authors": [
     "Somesh Kumar"

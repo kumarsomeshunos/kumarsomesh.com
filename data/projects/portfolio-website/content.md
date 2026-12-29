@@ -1,1 +1,3 @@
-Check out my cool stuff (projects, blogs, and interactive things) on my dynamic website powered by the latest tech (Node LTS, Next.js 14). Dive in, handle content easily, and see what I've been into lately in the "Last Listened" section. Are you into tech? You can also see the Python and Bash scripts behind it all!
+This is one of the websites that came before this one. It ran on Node and Next.js 14, held my projects and blogs, and had a "Last Listened" section, so people could judge my music live. It also showed the Python and Bash scripts behind it.
+
+I was very proud of it. Then I rebuilt it. I always rebuild it.

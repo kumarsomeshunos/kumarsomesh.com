@@ -1,4 +1,4 @@
-Dutch is a full-stack expense-splitting PWA built for friends, flatmates, and travel groups. It lets you create shared expenses, split costs six ways, track balances, and settle up, all without a native app install.
+Someone always pays for dinner, and someone always forgets. Dutch remembers. It's an expense splitting app for friends, flatmates and travel groups: add what you spent, split it in one of six ways, see who owes what and settle up. It installs from the browser, so there's no app store involved.
 
 ## Screenshots
 

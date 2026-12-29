@@ -1,1 +1,1 @@
-In our fifth-semester Software Engineering project, Kashish and I worked together to make this banking app. While it wasn't super complicated, we learned a lot about planning, designing, and making it work. We used Java for everything, getting better at the language and how it's used in real projects.
+Kashish and I built this banking app for our fifth-semester Software Engineering project. It wasn't super complicated, but we learned a lot about planning it, designing it and making it work. It's all Java, and no real money was harmed.

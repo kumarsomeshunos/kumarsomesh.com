@@ -1,7 +1,8 @@
 {
   "title": "CryptX",
   "date": "2024-02-12",
-  "summary": "The platform behind our club's Randomize(); cryptic hunt event.",
+  "summary": "Riddles and a live leaderboard, for our club's Randomize(); hunt.",
+  "description": "CryptX is the platform behind the Randomize(); cryptic hunt event, built by Somesh Kumar and two others.",
   "imageAlt": "The CryptX logo, two silver arrows crossing on black.",
   "authors": [
     "Somesh Kumar"

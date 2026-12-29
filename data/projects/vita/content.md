@@ -1,6 +1,6 @@
 ## Overview
 
-V.I.T.A (Vital Intake Tracking Assistant) is a Flutter-based health and nutrition app that tracks food intake, calories, water consumption, and fitness goals. It features on-device image recognition powered by MobileNetV2 (TensorFlow Lite), barcode scanning, multi-source food database search, and automated backup/restore.
+V.I.T.A (Vital Intake Tracking Assistant) keeps track of what you eat, what you drink and what you promised yourself about fitness. It's a Flutter app that recognises food from a photo, right on the phone (MobileNetV2, TensorFlow Lite). It also scans barcodes, searches several food databases and backs everything up, so you can't lose the evidence.
 
 ## Features
 

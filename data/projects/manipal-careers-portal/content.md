@@ -1,1 +1,1 @@
-I led a team of developers to create the Manipal Jaipur Careers Portal. It's easy to use for both academic and non-academic applications. Our team made it simple for HR to see applicant profiles, photos, resumes, and manage statuses. This made hiring easier and reduced paperwork a lot.
+I led the team that built the Manipal Jaipur Careers Portal, for academic and non-academic jobs. HR can see each applicant's profile, photo and resume and keep track of where every application stands. It made hiring easier and got rid of a lot of paper.

@@ -1,7 +1,8 @@
 {
   "title": "ContactsApp",
   "date": "2024-02-09",
-  "summary": "One of my first web apps, for keeping a list of contacts.",
+  "summary": "One of my first web apps. It remembers people so I don't have to.",
+  "description": "A web app for keeping a list of contacts, one of the first that Somesh Kumar built.",
   "imageAlt": "An open laptop beside a handwritten notebook on a wooden desk.",
   "authors": [
     "Somesh Kumar"

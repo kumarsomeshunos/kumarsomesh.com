@@ -1,4 +1,4 @@
-Caffeine is a minimal, single-file Windows application that lives in your system tray and keeps your screen awake. No more wiggling your mouse during long presentations, downloads, or remote sessions.
+Caffeine is a tiny, single-file Windows app that sits in your system tray and keeps your screen awake. No more wiggling the mouse during long presentations, downloads or remote sessions to prove to your computer that you still exist.
 
 ## Features
 

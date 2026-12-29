@@ -1,1 +1,3 @@
-I made bash scripts to boost my server, automating tasks like finding and downloading media for Plex and Jellyfin (even when the connection is weak!), moving files in batches with custom names, and setting up dynamic DNS for easier access (no static IP needed!). This project shows my skill in automation and my interest in making server management easier.
+These are the Bash scripts that keep my server going. They find and download media for Plex and Jellyfin (even on a weak connection), move files in batches and rename them, and set up dynamic DNS, because I don't have a static IP.
+
+I could do all of it by hand. I would rather spend a weekend making sure I never have to.

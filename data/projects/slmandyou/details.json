@@ -1,7 +1,7 @@
 {
   "title": "SLMAndYou",
   "date": "2025-11-10",
-  "summary": "Run Small Language Models locally on your Android device",
+  "summary": "A language model in your pocket. It's small, but so is the pocket.",
   "description": "A Flutter-based Android application that lets you run Small Language Models (SLMs) locally on-device using GGUF model files, with configurable generation parameters, real-time token streaming, and hardware monitoring.",
   "imageAlt": "An illustrated machine labelled \"SLMAndYou, local small language models\".",
   "authors": [

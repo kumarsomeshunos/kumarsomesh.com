@@ -1,7 +1,7 @@
 {
   "title": "first",
   "date": "2026-09-11",
-  "summary": "A small social network with a classic soul, that speaks to the fediverse",
+  "summary": "A small social network that looks like 2006, on purpose.",
   "description": "A complete social network built from scratch (accounts, feed, stories, messages, private accounts) with a deliberately mid-2000s look, an installable phone app, and ActivityPub federation so people on Mastodon, Pixelfed or Threads can follow you.",
   "imageAlt": "The word \"first.\" above \"A social network with a classic soul.\"",
   "authors": [

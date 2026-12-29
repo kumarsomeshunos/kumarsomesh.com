@@ -1,6 +1,6 @@
 ## Overview
 
-Audient is a privacy-first desktop application that captures, transcribes, and analyzes audio using local AI models. All processing happens on-device, so your audio never leaves your machine. Built with Electron + React for the UI and FastAPI for the backend, it leverages Llama 3.2, Faster Whisper, and Sherpa-ONNX for fully offline intelligence.
+Audient records audio, writes down what was said and answers questions about it, all on your own computer. Nothing you say leaves the machine, so your secrets are exactly as safe as your laptop. It's Electron and React at the front, FastAPI at the back, and Llama 3.2, Faster Whisper and Sherpa-ONNX doing the listening.
 
 ## Features
 

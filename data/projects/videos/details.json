@@ -1,7 +1,7 @@
 {
   "title": "Videos",
   "date": "2026-10-12",
-  "summary": "Share a video with a link. Captions, a transcript and AI-written titles included.",
+  "summary": "Loom stopped me at 25 videos, so I built my own.",
   "description": "A private, invite-only place to upload a video and get a link anyone can open, with a Loom-style player, automatic captions and a clickable transcript, and an AI step that polishes the captions and writes the title and description. I built it to send proposal videos to people, after Loom capped me at 25 videos.",
   "imageAlt": "A video player with captions beside the words \"Share a video with a link.\"",
   "authors": [

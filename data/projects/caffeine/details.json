@@ -1,7 +1,7 @@
 {
   "title": "Caffeine",
   "date": "2026-05-20",
-  "summary": "Keep your screen awake, effortlessly.",
+  "summary": "Keeps your screen awake, so you can stop wiggling the mouse.",
   "description": "A lightweight Windows system tray application that prevents your screen from sleeping, with a built-in Pomodoro timer and Stay Green mode.",
   "imageAlt": "The Caffeine window with a Keep Awake switch turned on.",
   "authors": [

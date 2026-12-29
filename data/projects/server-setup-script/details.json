@@ -1,7 +1,8 @@
 {
   "title": "Server Setup Script",
   "date": "2024-02-11",
-  "summary": "Automates SSH login, RDP access, users and window managers.",
+  "summary": "Sets up a new server, so I only had to suffer once.",
+  "description": "A script by Somesh Kumar that sets up a server: SSH login, RDP access, users and window managers.",
   "imageAlt": "The face of an alarm clock, close up.",
   "authors": [
     "Somesh Kumar"

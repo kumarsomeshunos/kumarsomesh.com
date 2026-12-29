@@ -1,7 +1,8 @@
 {
   "title": "Startup Weekend Jaipur",
   "date": "2024-02-11",
-  "summary": "A website that helps event planners, with secure QR code entry.",
+  "summary": "Sign-ups, emails and QR code entry, and not one sheet of paper.",
+  "description": "The Startup Weekend Jaipur website, with sign-ups and secure QR code entry, built by a team led by Somesh Kumar.",
   "imageAlt": "Google for Startups and Techstars Startup Weekend Jaipur logos.",
   "authors": [
     "Somesh Kumar"

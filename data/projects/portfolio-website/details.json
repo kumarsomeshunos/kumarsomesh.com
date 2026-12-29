@@ -1,7 +1,8 @@
 {
   "title": "Portfolio Website",
   "date": "2024-02-12",
-  "summary": "My dynamic website, powered by Node LTS and Next.js 14.",
+  "summary": "An older version of this website. There are several.",
+  "description": "An earlier version of Somesh Kumar's personal website, built with Node and Next.js 14.",
   "imageAlt": "A dark homepage that begins \"Hello, I'm Somesh Kumar\".",
   "authors": [
     "Somesh Kumar"

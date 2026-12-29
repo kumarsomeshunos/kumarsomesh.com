@@ -1,6 +1,6 @@
 ## Overview
 
-SLMAndYou is a Flutter application that enables running Small Language Models (SLMs) directly on your Android device, fully offline, with no cloud dependency. It loads GGUF-format models via llama.cpp and streams token-by-token responses in real time.
+SLMAndYou runs Small Language Models (SLMs) right on your Android phone, fully offline. It loads GGUF models through llama.cpp and shows the answer piece by piece, as the model comes up with it. Switch on flight mode and it still has opinions.
 
 ## Features
 

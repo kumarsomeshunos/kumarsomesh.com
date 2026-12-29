@@ -1,6 +1,6 @@
 ## Overview
 
-Automated Code Testing System is an enterprise-grade solution engineered for **Thomson Reuters**. The application ingests code directly from GitHub repositories, automates test case generation, and leverages Large Language Models (LLMs) to debug errors, significantly reducing manual code review cycles.
+This one takes code straight from GitHub, writes test cases for it and uses large language models (LLMs) to work out what broke. It was built for **Thomson Reuters**, to cut down on reviewing code by hand.
 
 ## Features
 

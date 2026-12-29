@@ -1,7 +1,7 @@
 {
   "title": "Prismock",
   "date": "2026-04-22",
-  "summary": "Self-Hosted Dynamic Asset Delivery Network",
+  "summary": "Where my images live, because I'd rather host things myself.",
   "description": "A self-hosted asset delivery network that accepts raw media uploads, stores them in edge-accessible object storage, and serves files with on-the-fly WebP conversion, CDN caching, and SSO authentication.",
   "imageAlt": "The Prismock landing page with soft blue, green and purple shapes.",
   "authors": [

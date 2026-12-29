@@ -1,7 +1,7 @@
 {
   "title": "imlistening",
   "date": "2026-04-22",
-  "summary": "Speak naturally. Get polished prose. A real-time AI dictation pipeline for macOS.",
+  "summary": "I talk, it types, and it fixes my grammar on the way.",
   "description": "imlistening is a native macOS dictation tool that turns raw speech into clean, grammatically correct prose in under a second. Tap the mic, speak freely, and the app streams your audio over a WebSocket to a local Python backend, where OpenAI Whisper transcribes it and an Ollama-hosted LLM polishes every sentence before returning the final text to a minimal, animated SwiftUI interface. No cloud accounts. No subscriptions. Fully local.",
   "imageAlt": "The word \"imlistening\" over a sound wave, with a microphone icon.",
   "authors": [

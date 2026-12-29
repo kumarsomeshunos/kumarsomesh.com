@@ -1,7 +1,8 @@
 {
   "title": "Doom Scroll",
   "date": "2024-02-12",
-  "summary": "Because learning shouldn't feel like a chore",
+  "summary": "Reels, except you learn something. Built in 36 hours.",
+  "description": "Doom Scroll is a hackathon app by Somesh Kumar and friends: a feed of short lessons in the style of Instagram Reels.",
   "imageAlt": "A phone whose screen rolls out like paper, reading \"Doom Scrrol\".",
   "authors": [
     "Somesh Kumar"

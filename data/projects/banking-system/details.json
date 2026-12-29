@@ -1,7 +1,8 @@
 {
   "title": "Banking System",
   "date": "2024-02-12",
-  "summary": "A banking app built in Java for our Software Engineering project.",
+  "summary": "A bank, written in Java. Please don't put real money in it.",
+  "description": "A banking app in Java that Somesh Kumar built for a Software Engineering course.",
   "imageAlt": "A closed laptop on a white desk beside a book and a small calendar.",
   "authors": [
     "Somesh Kumar"

@@ -1,7 +1,8 @@
 {
   "title": "EdiImg",
   "date": "2024-02-12",
-  "summary": "Image Manipulation Software",
+  "summary": "An image editor in Python. Photoshop hasn't called.",
+  "description": "EdiImg is a simple desktop image editor in Python, built by Somesh Kumar and a classmate.",
   "imageAlt": "Snowy mountains reflected in a still lake under dark clouds.",
   "authors": [
     "Somesh Kumar"
