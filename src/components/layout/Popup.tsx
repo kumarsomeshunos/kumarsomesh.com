@@ -16,7 +16,9 @@ export function Popup({ title, text, image, imageAlt, link, close }: Site["popup
         <Image src={image} alt={imageAlt} sizes="220px" />
         <h2 id="popup-title">{title}</h2>
         <p>{text}</p>
-        <a href={link.href}>{link.label}</a>
+        <a href={link.href} target="_blank">
+          {link.label}
+        </a>
       </div>
     </PopupDialog>
   );

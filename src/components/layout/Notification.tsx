@@ -21,7 +21,9 @@ export function Notification({ message, link, close }: Site["notification"]) {
           {link.href && (
             <>
               {" "}
-              <Link href={link.href}>{link.label}</Link>
+              <Link href={link.href} target="_blank">
+                {link.label}
+              </Link>
             </>
           )}
         </p>
