@@ -254,7 +254,7 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 - [ ] Three posts are hidden as drafts because they had no real text: digitalocean-200, new-to-books, portfolio-website.
 - [ ] Four projects had another project's README as their text, so they show only their short description: genesis, portfolio-website, startup-weekend-jaipur, tedx-mu-jaipur.
 - [ ] Hardly any automated tests: only `links.test.mjs` and `retry.test.mjs` in `src/lib`, and `save-list.test.mjs` in `scripts`.
-- [ ] The nightly run hasn't been seen working on GitHub yet: check that it reaches the Jellyfin server and that its commit starts an Amplify build. GitHub can start it late, and turns it off after 60 days without activity in the repository.
+- [ ] GitHub can start the nightly run late, and turns it off after 60 days without activity in the repository.
 
 ---
 
@@ -297,3 +297,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | Hardcover refused many requests at once, which broke movie, song and game pages too. Each page now asks only its own app, and books have a saved copy for when Hardcover refuses. Visitors no longer wait for a busy app. |
 | 2026-12-29 | GitHub now saves all data from outside apps in the repository at midnight. Pages read only that, so no page calls an outside app any more. This replaced the saved copy of the books. |
 | 2026-12-29 | The Plan90 links in the banner and pop-up open a new tab. Corrected the LinkedIn and X links and added First. Compared `data/` with the old site's database once, by hand: added the full AI agents guide and the newer project and post texts without dashes. The site has no connection to that database. |
+| 2026-12-29 | First run of the nightly update on GitHub worked: it reached Hardcover, Jellyfin, Steam and GitHub, and its commit started an Amplify build. |
