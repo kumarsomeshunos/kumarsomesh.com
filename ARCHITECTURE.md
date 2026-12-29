@@ -60,7 +60,7 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   ├── contact.json          Words on the contact page
 │   ├── updates.json          Words on the updates page, the GitHub repository, updates written by hand
 │   ├── footer-links.json     Links to other projects, in the footer
-│   ├── social-links.json     Social links, in the footer and on the contact page
+│   ├── social-links.json     Social links, on the contact page and in the search data
 │   ├── quotes.json           Quotes for the footer
 │   ├── share.png             Picture shown when the homepage is shared
 │   ├── projects/<slug>/      One folder per project
@@ -261,7 +261,7 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 ## Known Bugs
 
 - [ ] An address with a broken `%` code, such as `/projects/%zz`, gives a 500 error instead of a 404. It comes from Next.js, not from our code.
-- [ ] The AI agents video on YouTube promises a full guide at `/videos/ai-agents-simply-explained`. The page exists, but the guide is not on it yet.
+- [ ] `first.kumarsomesh.com` shows "deployment paused" (seen 2026-12-29), so both links to First lead nowhere until its hosting is back.
 - [ ] Several older project links no longer work (domains that expired, repositories that are private or gone).
 - [ ] The Prismock write-up says its images are served by Prismock. They are now local copies.
 
@@ -296,3 +296,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | A deploy failed because Hardcover got too many requests. The site now waits and tries again when Hardcover or Steam is busy. |
 | 2026-12-29 | Hardcover refused many requests at once, which broke movie, song and game pages too. Each page now asks only its own app, and books have a saved copy for when Hardcover refuses. Visitors no longer wait for a busy app. |
 | 2026-12-29 | GitHub now saves all data from outside apps in the repository at midnight. Pages read only that, so no page calls an outside app any more. This replaced the saved copy of the books. |
+| 2026-12-29 | The Plan90 links in the banner and pop-up open a new tab. Corrected the LinkedIn and X links and added First. Compared `data/` with the old site's database once, by hand: added the full AI agents guide and the newer project and post texts without dashes. The site has no connection to that database. |
