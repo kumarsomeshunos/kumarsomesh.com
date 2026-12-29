@@ -1,6 +1,15 @@
-[
-  { "section": "projects", "items": 3 },
-  { "section": "videos", "items": 3 },
-  { "section": "blogs", "items": 3 },
-  { "section": "now", "items": 4 }
-]
+{
+  "greeting": "Hi",
+  "intro": "I'm a software engineer. I write Python, build generative AI pipelines and take things apart to see how they work. Most of them go back together.",
+  "buttons": [
+    { "label": "Plan90", "href": "https://plan90.app" },
+    { "label": "First", "href": "https://first.kumarsomesh.com/profile?u=kumarsomesh" },
+    { "label": "YouTube", "href": "https://www.youtube.com/@kumar.somesh" }
+  ],
+  "sections": [
+    { "section": "projects", "items": 3 },
+    { "section": "videos", "items": 3 },
+    { "section": "blogs", "items": 3 },
+    { "section": "now", "items": 4 }
+  ]
+}

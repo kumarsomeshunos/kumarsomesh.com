@@ -1,4 +1,4 @@
-import layout from "../../data/pages/home.json";
+import homePage from "../../data/pages/home.json";
 import { getBlogs } from "./blogs";
 import { checkList } from "./checks";
 import { getNow } from "./now";
@@ -11,6 +11,14 @@ const sections: Record<string, () => Promise<Collection>> = {
   videos: getVideos,
   blogs: getBlogs,
   now: getLatestOfEachKind,
+};
+
+const { sections: layout, ...top } = homePage;
+
+/** The words and buttons at the top of the homepage. */
+export const homeTop = {
+  ...top,
+  buttons: checkList("pages/home.json", top.buttons, ["label", "href"]),
 };
 
 /** The homepage's sections, in the order and with the number of items set in home.json. */

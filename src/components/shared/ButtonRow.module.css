@@ -1,0 +1,17 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.buttons a {
+  padding: 8px 22px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.buttons a:hover {
+  background: var(--soft);
+}
