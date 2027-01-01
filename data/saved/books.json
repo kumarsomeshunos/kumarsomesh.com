@@ -1,5 +1,16 @@
 [
   {
+    "slug": "sense-and-sensibility",
+    "title": "Sense and Sensibility",
+    "authors": [
+      "Jane Austen"
+    ],
+    "description": "Marianne Dashwood wears her heart on her sleeve, and when she falls in love with the dashing but unsuitable John Willoughby she ignores her sister Elinor's warning that her impulsive behaviour leaves her open to gossip and innuendo.\n\nMeanwhile Elinor, always sensitive to social convention, is struggling to conceal her own romantic disappointment, even from those closest to her.\n\nThrough their parallel experience of love, and its threatened loss, the sisters learn that sense must mix with sensibility if they are to find personal happiness in a society where status and money govern the rules of love.",
+    "isReading": true,
+    "month": "2027-01",
+    "picture": "https://assets.hardcover.app/edition/30537314/9798682c-0375-46d9-8f44-502c793d6d24.jpg"
+  },
+  {
     "slug": "red-rising",
     "title": "Red Rising",
     "authors": [
