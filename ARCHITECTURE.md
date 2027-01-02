@@ -204,6 +204,7 @@ Any other address returns a 404. Its words depend on the address: `errors.json` 
 - **Videos load YouTube only when pressed.** Its player would add a lot of weight to every video page. Until then the page shows our own picture, which is a plain link to YouTube without JavaScript. The player comes from `youtube-nocookie.com`, allowed in `next.config.ts`.
 - **Greetings for snoopers are picked in the browser.** Considered a page for each address, or rewrites. This way every missing address is still a real 404, and Amplify, which has refused routing rules before, needs none.
 - **`robots.txt` is a route of its own,** because the file Next.js writes can't hold a note.
+- **Links to other websites open in a new tab.** One rule, `linkTarget` in `src/lib/links.ts`, decides for components and Markdown alike. A new link to an address from `data/` should use it.
 - **The nightly run archives banners and pop-ups.** Considered asking the owner to copy the old one first, which is easy to forget. It is in `data/saved` because the nightly run already commits that folder. A version replaced before midnight is only in the Git history.
 - **Notes on books, movies, songs and games live apart from `data/saved`,** so the nightly update can't overwrite them. A note whose item is gone is ignored, so that a change in an outside app never breaks a build.
 - **System fonts.** Georgia and Verdana need no download.
@@ -315,3 +316,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | Sorted the loose files in `data/` into `site` and `pages`, gave the menu and banner files plain names, and wrote `data/README.md`, a guide for people who don't code. Added buttons under the homepage intro, set in `pages/home.json`. |
 | 2026-12-29 | Rewrote project cards, project openings and song notes in the owner's voice. Added hidden messages, `humans.txt`, funnier error pages and greetings for snoopers. Videos play on their page. Books, movies, songs and games can have a note in `data/now/notes`. |
 | 2027-01-02 | Every version of the banner and pop-up is now kept in `data/saved/archive`, added by the nightly run. |
+| 2027-01-02 | New banner about the apps that are down. Every link to another website now opens in a new tab. |

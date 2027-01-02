@@ -103,7 +103,8 @@ One that is replaced before midnight is not in the archive. GitHub still has it,
 
 - **Turn off the banner:** make its `message` empty, like this: `""`. Someone who closed it sees it again only when the message changes.
 - **Turn off the pop-up:** make its `title` empty. It shows once to each visitor, and again when the title changes.
-- **Buttons on the homepage:** each one is a line in `buttons` with a `label` and an `href`. Add as many as you like, or leave none: `"buttons": []`. Links to other sites open in a new tab.
+- **Buttons on the homepage:** each one is a line in `buttons` with a `label` and an `href`. Add as many as you like, or leave none: `"buttons": []`.
+- **Links:** anything that leads to another website opens in a new tab by itself.
 - **Order:** the menu, buttons, links and homepage sections show in the order they have in the file.
 - **In `.json` files,** keep the quotes around words, and put a comma between entries but not after the last one. Change the words on the right of the colon, not the names on the left.
 - **Every picture is `.webp`,** except `site/share.png`.
