@@ -7,10 +7,12 @@ import { getBooks } from "../src/services/hardcover.ts";
 import { getWatched } from "../src/services/jellyfin.ts";
 import { getGames } from "../src/services/steam.ts";
 import { getUploads } from "../src/services/youtube.ts";
+import { archive } from "./archive.mjs";
 import { saveList } from "./save-list.mjs";
 
 // Asks every outside app for its data and saves it in data/saved, which is all
-// the site reads. GitHub runs this at midnight: .github/workflows/save-data.yml
+// the site reads. Also keeps a copy of each banner and pop-up in its archive.
+// GitHub runs this at midnight: .github/workflows/save-data.yml
 
 const folder = "data/saved";
 const timeLimit = 60_000;
@@ -64,7 +66,24 @@ async function save({ list, get, width = 500 }) {
   );
 }
 
+async function archiveMessages() {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  const banner = await readData("site/banner.json");
+  const popup = await readData("site/popup.json");
+  const picture = await readFile("data/site/popup.webp");
+  const to = `${folder}/archive`;
+  await archive(to, "banners", { title: banner.message, details: banner }, today);
+  await archive(to, "popups", { title: popup.title, details: popup, picture }, today);
+}
+
 await mkdir(folder, { recursive: true });
+try {
+  await archiveMessages();
+  console.log("Banner and pop-up: archived");
+} catch (error) {
+  console.error(`The banner or pop-up wasn't archived: ${error.message}`);
+  process.exitCode = 1;
+}
 for (const source of sources) {
   if (!source.keys.every((key) => process.env[key])) {
     console.log(`${source.app}: no key, so its data stays as it was`);

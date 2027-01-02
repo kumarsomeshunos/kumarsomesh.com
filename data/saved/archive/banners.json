@@ -1,0 +1,11 @@
+[
+  {
+    "date": "2026-12-28",
+    "message": "I made an app that turns your goals into a 90 day plan.",
+    "link": {
+      "label": "Meet Plan90",
+      "href": "https://plan90.app"
+    },
+    "close": "Close notification"
+  }
+]

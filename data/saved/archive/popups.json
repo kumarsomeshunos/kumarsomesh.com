@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-12-28",
+    "title": "Ninety days. One plan.",
+    "text": "Plan90 turns your goals into a plan you can follow, one day at a time.",
+    "imageAlt": "Plan90",
+    "link": {
+      "label": "Get Plan90 on iPhone",
+      "href": "https://plan90.app"
+    },
+    "close": "Close",
+    "picture": "popups/1-ninety-days-one-plan.webp"
+  }
+]
