@@ -11,6 +11,7 @@ Almost everything you read on the website is in this folder. You don't need to k
 | The menu | `site/menu.json` |
 | The banner at the top of every page | `site/banner.json` |
 | The pop-up on the homepage | `site/popup.json`, and its picture `site/popup.webp` |
+| Every banner and pop-up I've had so far | `saved/archive/`, only to look at |
 | My social links | `site/social-links.json` |
 | The links to my other projects, in the footer | `site/footer-links.json` |
 | The quotes in the footer | `site/quotes.json` |
@@ -86,6 +87,17 @@ The newest date comes first. To remove something, delete its folder, or hide it 
 ## Write a note under a book, movie, show, song or game
 
 Make a file in `now/notes/` named like the page's address. For `/now/books/red-rising`, that is `now/notes/books/red-rising.md`. Write anything in it, in Markdown, and it shows on that page under "What I think". Delete the file to take it off again. The folders are `books`, `movies` (shows too), `music` and `games`.
+
+## Old banners and pop-ups
+
+To post a new one, just write over the old one in `site/banner.json` or `site/popup.json`. Every night, a program copies what is there to `saved/archive/`, unless that version is there already:
+
+- `banners.json` and `popups.json` list every version, newest first. `date` is the day it was saved.
+- `popups/` has the picture of each pop-up.
+
+To use an old one again, copy its words back to `site/`, without `date` and `picture`. For a pop-up, also copy its picture over `site/popup.webp`.
+
+One that is replaced before midnight is not in the archive. GitHub still has it, under "History" of the file.
 
 ## Good to know
 

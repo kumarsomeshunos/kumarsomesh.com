@@ -75,13 +75,14 @@ Somesh Kumar's personal website for kumarsomesh.com: a very simple, very fast si
 │   ├── now/books.json, movies.json, games.json   Words shown with each. The items come from outside apps
 │   ├── now/notes/<kind>/<slug>.md   The owner's own words, shown under that book, movie, song or game
 │   ├── saved/                Written by the script every night. Don't edit: changes are overwritten
+│   ├── saved/archive/        Every banner and pop-up so far, newest first. No page reads it
 │   └── now/music/<slug>/    Songs, copied from Last.fm on 2026-10-19
 │       ├── details.json      Title, date, summary, links and so on
 │       ├── content.md        The full text
 │       ├── thumbnail.webp    1280x800, 1280x720 for videos, 500x500 for songs
 │       └── *.webp            Images used in content.md
 ├── .github/workflows/save-data.yml   Saves the newest data at midnight and commits it
-├── scripts/                  save-data.mjs asks the outside apps, save-list.mjs writes what they answer
+├── scripts/                  save-data.mjs asks the outside apps, save-list.mjs writes what they answer, archive.mjs keeps old banners and pop-ups
 └── src/
     ├── app/                  Controllers: one short file per page, sitemap, robots file, styles
     ├── models/               Models: one file per kind of content, and types.ts
@@ -147,6 +148,7 @@ Defined in `src/models/types.ts`.
 - **Update:** `date` and `title`, both required, and `text` in Markdown.
 - **Notification:** `message`, `link` (`label` and `href`, can be empty) and `close`, the button's name for screen readers.
 - **Popup:** `title`, `text`, `imageAlt`, `link` (`label` and `href`) and `close`, the button's name for screen readers. Changing the title shows it again to everyone.
+- **Archived banner or pop-up:** the same fields, plus `date`, the day it was saved, and for a pop-up `picture`, its file in `data/saved/archive`.
 - **Message:** what a visitor writes in the contact form. It is emailed and never stored.
 - **PageInfo:** a page's address, title, intro and search description.
 - **SectionInfo:** PageInfo plus the text of links back to the section.
@@ -202,6 +204,7 @@ Any other address returns a 404. Its words depend on the address: `errors.json` 
 - **Videos load YouTube only when pressed.** Its player would add a lot of weight to every video page. Until then the page shows our own picture, which is a plain link to YouTube without JavaScript. The player comes from `youtube-nocookie.com`, allowed in `next.config.ts`.
 - **Greetings for snoopers are picked in the browser.** Considered a page for each address, or rewrites. This way every missing address is still a real 404, and Amplify, which has refused routing rules before, needs none.
 - **`robots.txt` is a route of its own,** because the file Next.js writes can't hold a note.
+- **The nightly run archives banners and pop-ups.** Considered asking the owner to copy the old one first, which is easy to forget. It is in `data/saved` because the nightly run already commits that folder. A version replaced before midnight is only in the Git history.
 - **Notes on books, movies, songs and games live apart from `data/saved`,** so the nightly update can't overwrite them. A note whose item is gone is ignored, so that a change in an outside app never breaks a build.
 - **System fonts.** Georgia and Verdana need no download.
 
@@ -311,3 +314,4 @@ On this computer: `npm run dev` for development; `npm run build` then `npm run s
 | 2026-12-29 | First run of the nightly update on GitHub worked: it reached Hardcover, Jellyfin, Steam and GitHub, and its commit started an Amplify build. |
 | 2026-12-29 | Sorted the loose files in `data/` into `site` and `pages`, gave the menu and banner files plain names, and wrote `data/README.md`, a guide for people who don't code. Added buttons under the homepage intro, set in `pages/home.json`. |
 | 2026-12-29 | Rewrote project cards, project openings and song notes in the owner's voice. Added hidden messages, `humans.txt`, funnier error pages and greetings for snoopers. Videos play on their page. Books, movies, songs and games can have a note in `data/now/notes`. |
+| 2027-01-02 | Every version of the banner and pop-up is now kept in `data/saved/archive`, added by the nightly run. |
