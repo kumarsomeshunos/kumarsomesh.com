@@ -31,6 +31,7 @@ export function VideoPlayer({ id, title, image, label }: Props) {
     <a
       className={styles.poster}
       href={`https://www.youtube.com/watch?v=${id}`}
+      target="_blank"
       aria-label={`${label}: ${title}`}
       onClick={(event) => {
         // Pressed with a key held down, it opens YouTube in a new tab as usual.

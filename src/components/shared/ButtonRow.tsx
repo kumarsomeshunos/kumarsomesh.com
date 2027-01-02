@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkTarget } from "@/lib/links";
 import type { Link as LinkType } from "@/models/types";
 import styles from "./ButtonRow.module.css";
 
@@ -9,7 +10,7 @@ export function ButtonRow({ links }: { links: LinkType[] }) {
   return (
     <div className={styles.buttons}>
       {links.map(({ label, href }) => (
-        <Link key={href} href={href} target={href.startsWith("http") ? "_blank" : undefined}>
+        <Link key={href} href={href} target={linkTarget(href)}>
           {label}
         </Link>
       ))}

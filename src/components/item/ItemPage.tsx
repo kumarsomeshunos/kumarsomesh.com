@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkTarget } from "@/lib/links";
 import { photoSizes } from "@/lib/photo-sizes";
 import { breadcrumbs } from "@/lib/structured-data";
 import type { Item, Note, SectionInfo } from "@/models/types";
@@ -48,7 +49,7 @@ export function ItemPage({ item, section, html, player, note }: Props) {
       {item.links && (
         <p className={styles.links}>
           {item.links.map(({ text, href }) => (
-            <a key={href} href={href}>
+            <a key={href} href={href} target={linkTarget(href)}>
               {text}
             </a>
           ))}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { linkTarget } from "@/lib/links";
 import type { Site } from "@/models/site";
 import styles from "./Popup.module.css";
 import { PopupDialog } from "./PopupDialog";
@@ -16,7 +17,7 @@ export function Popup({ title, text, image, imageAlt, link, close }: Site["popup
         <Image src={image} alt={imageAlt} sizes="220px" />
         <h2 id="popup-title">{title}</h2>
         <p>{text}</p>
-        <a href={link.href} target="_blank">
+        <a href={link.href} target={linkTarget(link.href)}>
           {link.label}
         </a>
       </div>

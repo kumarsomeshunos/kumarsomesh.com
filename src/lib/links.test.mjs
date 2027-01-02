@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isSafeLink } from "./links.ts";
+import { isSafeLink, linkTarget } from "./links.ts";
 
 test("keeps links to web pages, email addresses and this site", () => {
   for (const href of ["https://example.com", "HTTP://example.com", "mailto:a@example.com", "/blogs", "#top"]) {
@@ -19,5 +19,17 @@ test("refuses links that can run code", () => {
     "vbscript:msgbox(1)",
   ]) {
     assert.equal(isSafeLink(href), false, href);
+  }
+});
+
+test("opens other websites in a new tab", () => {
+  for (const href of ["https://example.com", "HTTP://example.com", "https://first.kumarsomesh.com", "https://kumarsomesh.com.example.com"]) {
+    assert.equal(linkTarget(href), "_blank", href);
+  }
+});
+
+test("opens this site, email addresses and places on the page in the same tab", () => {
+  for (const href of ["/blogs", "#top", "mailto:a@example.com", "https://kumarsomesh.com", "https://www.kumarsomesh.com/blogs"]) {
+    assert.equal(linkTarget(href), undefined, href);
   }
 });

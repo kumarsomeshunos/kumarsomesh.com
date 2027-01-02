@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkTarget } from "@/lib/links";
 import type { Site } from "@/models/site";
 import { CloseButton } from "./CloseButton";
 import styles from "./Notification.module.css";
@@ -21,7 +22,7 @@ export function Notification({ message, link, close }: Site["notification"]) {
           {link.href && (
             <>
               {" "}
-              <Link href={link.href} target="_blank">
+              <Link href={link.href} target={linkTarget(link.href)}>
                 {link.label}
               </Link>
             </>
